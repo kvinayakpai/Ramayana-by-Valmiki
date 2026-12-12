@@ -43,6 +43,8 @@ These are in `SA_TEXT_FIX` in `tools/parse_book.py`.
 
 On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 2231) the translation prints a Sanskrit word inside an English sentence, for example “vocational pursuits or वार्ता” on p. 650. The PDF keeps those 27 words as separate pieces of the Sanskrit font, so they had dropped out of the English and been shown as a stray note. They are now put back in their place in the sentence, at the position the PDF's own letter spacing gives (`tools/find_inline_gaps.py`, `tools/inline_gaps.json`).
 
+Two of those places had the English word that the book prints between two Sanskrit words moved to after them: p.139 now reads “(सरसो यौति or याति) and hallowed” and p.2024 “formula—प्रभुशक्ति, उत्साहशक्ति and मन्त्रशक्ति or the three Vedas)”, as printed (EN_TEXT_FIX). A search of every English block for the same pattern found no others; मन्त्रनाशक्ति on p.650 is printed so and kept.
+
 ## Audit passes (2026-12-12)
 
 `tools/audit.py` looks for content gaps, verse numbers or daṇḍas leaking into the wrong text, rare characters and duplicates. Every finding was checked against the page image:
@@ -116,3 +118,7 @@ Checked: pp. 1460–2011, the whole kāṇḍa. Starred footnotes now sit under 
 - 6.101.36 (p.1899): the page prints a word space in महद् भवेत् that the text layer lacks; restored (SA_TEXT_FIX).
 
 Left as printed, open: 6.36.20 (p.1587) is the last line on its page and lacks the virama of यद् and the u-signs of गुल्मे and बहुभिः in both the text layer and the page image.
+
+## Page-by-page proofread, Uttarakāṇḍa
+
+Checked so far: pp. 2012–2030. No differences in the verses so far. Printed forms kept as they stand: रथोष्ट्रश्च (7.6.48, checked on a close crop of p.2030).

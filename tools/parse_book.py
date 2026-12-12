@@ -141,6 +141,9 @@ EN_TEXT_FIX = {
     '2.91.11': ('द्विः परिमृज्य the sage', 'द्विः परिमृज्य, the sage'),      # p.614: comma after the inline Sanskrit
     '6.63.7': ('threefold duties', 'threefold† duties'),     # p.1705: the dagger is set in Helvetica, outside the text font
     '6.63.9': ('appointed time,', 'appointed time,‡'),       # p.1705: the same for the double dagger
+    '1.24.7-14': ('(सरसो यौति याति) or and', '(सरसो यौति or याति) and'),   # p.139: the English "or" is printed between the two Sanskrit words
+    '7.33.14': ('full moon. `', 'full moon.'),   # a stray mark in the text layer after the block's last word; the committed data never had it
+    '7.5.1-15': ('formula— प्रभुशक्ति, उत्साहशक्ति मन्त्रशक्ति and or', 'formula—प्रभुशक्ति, उत्साहशक्ति and मन्त्रशक्ति or'),   # p.2024: the same for "and"
 }
 
 def reading_order(page):
