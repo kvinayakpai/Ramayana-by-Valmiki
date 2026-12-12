@@ -33,3 +33,5 @@ Proofread pass 1: tools/proofread.py traces all 167,365 printed lines of pp.59-2
 Next: English letter check (odd characters, spelling variants of names against the page), sampled page images per kanda.
 2026-12-12 (later): English ṁ/Ṁ and dotted capitals read as printed; heading no longer taken as a 4.67 note. Names index 1732. Line trace back to 645 unmatched lines, all on title/front-matter pages, the p.1191 caption and p.1425.
 2026-12-12: 27 Sanskrit words printed inside the English translation put back (13 pages); English line-end dashes closed up; site name shown as Vālmīki Rāmāyaṇa only.
+2026-12-12: Audit passes (tools/audit.py): 0 gaps. 19 line-end hyphens before a capital (plus 2 in footnotes) had a space put in ("Self- Knowledge"); closed up as printed, parser fixed. Stray backtick at 7.33.14 (a loose accent on p.2130) dropped. Everything else it flags is as printed (checked on page images; see OVERRIDES.md). Line trace still 645 unmatched lines, all on title/front-matter pages and p.1425. Names index 1733.
+Next: sampled page-image proofread per kanda; Bālakāṇḍa translation from canto 51.

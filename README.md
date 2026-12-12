@@ -32,6 +32,7 @@ The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit 
 7. `tools/transliterate.py` writes the Kannada and IAST versions, and `tools/build_index.py` writes `data/index.json` for the site.
 8. `tools/build_names.py` writes the index of names. A word counts as a name when the book never prints it in lower case and it either has a diacritic or is capitalised mid-sentence at least three times; a short list of ordinary English words is left out. Spellings are not merged.
 9. `tools/proofread.py` traces every printed line of every page into the site's data and lists any line it cannot find, with its page.
+10. `tools/audit.py` runs the audit passes: content gaps, verse numbers or daṇḍas in the wrong text, rare characters and duplicates. Each finding is checked against the page image; what was fixed and what was left as printed is in `OVERRIDES.md`.
 
 ## Kandas
 

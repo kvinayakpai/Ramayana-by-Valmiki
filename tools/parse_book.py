@@ -149,8 +149,8 @@ def join_en(parts):
         if not p: continue
         if para and out:
             out += '\n' + p
-        elif out.endswith('-') and p[:1].islower():
-            out += p                      # line-end hyphen kept as printed
+        elif out.endswith('-') and (p[:1].islower() or (p[:1].isupper() and out[-2:-1].isalnum())):
+            out += p                      # line-end hyphen kept as printed (Self-Knowledge, Time-Spirit)
         elif out.endswith('—'):
             out += p                      # the book sets the dash closed up; a line ending in one gets no space
         elif out:

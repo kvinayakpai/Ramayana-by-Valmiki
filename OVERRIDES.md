@@ -42,3 +42,11 @@ These are in `SA_TEXT_FIX` in `tools/parse_book.py`.
 ## Sanskrit words inside the English translation (2026-12-12)
 
 On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 2231) the translation prints a Sanskrit word inside an English sentence, for example “vocational pursuits or वार्ता” on p. 650. The PDF keeps those 27 words as separate pieces of the Sanskrit font, so they had dropped out of the English and been shown as a stray note. They are now put back in their place in the sentence, at the position the PDF's own letter spacing gives (`tools/find_inline_gaps.py`, `tools/inline_gaps.json`).
+
+## Audit passes (2026-12-12)
+
+`tools/audit.py` looks for content gaps, verse numbers or daṇḍas leaking into the wrong text, rare characters and duplicates. Every finding was checked against the page image:
+
+- **Line-end hyphens before a capital** (19 places, for example "Self-Knowledge" p. 248, "Commander-in-Chief" p. 1671, "Time-Spirit" pp. 898, 918, 969, 1573, 1738, "3-Chandas" p. 107): the page breaks the line after the hyphen, and a space had been put in ("Self- Knowledge"). The space is taken out, as printed. Two footnotes on pp. 303 and 340 had the same fault. `join_en` in `tools/parse_book.py` now joins these without a space.
+- **7.33.14** (p. 2130): a loose accent mark printed above "whose" in the last line had been read as a backtick at the end of the verse. It is dropped.
+- Left as printed: the same Sanskrit verse at 3.4.12 and 3.4.26 (pp. 722 and 723 both print it); "weeping/and" in a footnote (p. 1303); "Vidyuddaṃṣṭra" with the dot below (p. 1776); English sentences that run on from one verse's block into the next (3.59.7–8, 7.45.7–13), which the book sets that way.
