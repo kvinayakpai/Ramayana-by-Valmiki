@@ -53,7 +53,7 @@ On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 223
 
 ## Page-by-page proofread, Bālakāṇḍa (2026-12-12)
 
-The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa, pp. 59–282. The other six kāṇḍas are still to be proofread. Findings:
+The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa, pp. 59–282, and Ayodhyākāṇḍa is in progress (see below). The rest of Ayodhyākāṇḍa and the other five kāṇḍas are still to be proofread. Findings:
 
 - **Quote marks in the Sanskrit font** (pp. 89, 105, 209, 1163 and 1923 checked): the Sanskrit font prints its two quote characters as single quotes, ‘…’. They had been read as double quotes. Every Sanskrit quotation in a footnote or inside the English now reads with single quotes, as printed; ‘‘चतुश्शता … ’’ on p. 89 is printed with two of them.
 - **Dotted ellipses in two footnote quotations** (p. 105 “निधाय ...... दृषद्भिरभिहन्यात्”, p. 209 “मधुपर्कः ........... ॥”): the dots are set slightly above the line and had been dropped. `page_notes` in `tools/parse_book.py` now puts them back in place, and the Sanskrit, Hindi and Kannada drafts of the two notes carry them too.
@@ -68,3 +68,10 @@ The page-by-page proofread of the Sanskrit against the page images has covered e
 - Left as printed (pp. 202-240): खङ्गतूण p203, सपिर्जलं (footnote) p209, एवमुक्त स्तथा p215, हुंभारवोत्सृष्टाः p220, भग्नद्रंष्ट्र p221, चित्यमाल्यांगरागश्च p229, संजह्रुस्ताः p233 (the ह्र glyph).
 - p.241, 1.62.25: a virama set before the र-stroke had been decoded as ग्रय; it is ग्र्य as printed (वाग्भिरग्र्याभिः). `tools/decode_sanskrit.py` now treats a virama before the र-stroke like a half glyph. A decode of every Sanskrit line in the book with the old and new decoder differs on this one line only.
 - Left as printed (pp. 241-282): इन्द्रियैरजितै p246, the colophon षट्षष्ठितमः p252, the colophon सप्तषष्टितमःसर्गः without a space p254, नाम जायत and पुत्रेप्सुं p261, नन्दिवर्धसुतः p263, बह्नेरिवार्चिषः p269, जामदग्न्येयं p272, जामदग्नयोऽसौ p278; in the p.277 footnote the text layer has no space after the danda in सह।जग्राह, and the print's gap there is narrow, so it is left as is.
+
+## Page-by-page proofread, Ayodhyākāṇḍa (in progress)
+
+Checked so far: pp. 283–330. Findings:
+
+- p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); restored (SA_TEXT_FIX).
+- Left as printed (pp. 283-330): कथयन्नास्त p284, ह्यस्त p287, क्षिप्रममर्षितः p310, कैकयी p317, कुब्जाः वक्राः p320, सत्यवाक्शुचिः without a space p327.
