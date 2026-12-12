@@ -304,6 +304,7 @@ def parse(dump, first, last, kanda):
         cur = dict(kanda=kanda, canto=n, page_start=page, heading_sa='', heading_en='', title_en=[],
                    verses_sa={}, verses_en={}, verse_pages={}, colophon_sa='', colophon_en=[], notes=[], page_end=page)
         cantos.append(cur)
+    star_pending, star_target = [], None
     for p in range(first, last + 1):
         page = merge_inline_sa(merge_lone_marks(json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8'))))
         base = {}
@@ -311,7 +312,14 @@ def parse(dump, first, last, kanda):
             if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
                 base[l['col']] = min(base.get(l['col'], 1e9), l['x0'])
         page = note_punct(page)
+        if star_pending:
+            (star_target or cur)['notes'] += star_pending
         notes_here = page_notes(page)
+        # a starred footnote belongs to the canto whose line carries the star, which on a page
+        # where a new canto begins is not always the first canto on the page
+        star_pending = notes_here if any(n_['text'].startswith('*') for n_ in notes_here) else []
+        if star_pending: notes_here = []
+        star_target = None
         for l in reading_order(page):
             k = kind(l)
             if state.get('after_heading') and cur is not None and l['fam'] == 'en' and l['col'] == 2 and l['y'] < 650:
@@ -359,6 +367,10 @@ def parse(dump, first, last, kanda):
             cur['page_end'] = p
             if notes_here:
                 cur['notes'] += notes_here; notes_here = []
+            if star_pending:
+                if star_target is None: star_target = cur
+                if k in ('sa_verse', 'en_text') and l['col'] in (0, 1) and '*' in l['text']:
+                    cur['notes'] += star_pending; star_pending = []
             if k == 'en_canto':
                 cur['heading_en'] = clean(unbold(l['text'])); state['in_title'] = True; continue
             if k == 'en_title' and cur['colophon_en']:
@@ -414,6 +426,8 @@ def parse(dump, first, last, kanda):
                     cur['verses_en'][key] = body
                     en_buf = []
                 continue
+    if star_pending:
+        (star_target or cur)['notes'] += star_pending
     if sa_buf: issues.append('Sanskrit lines left without a verse number at the end: %r' % sa_buf)
     if en_buf: issues.append('English lines left without a verse number at the end: %r' % en_buf[:3])
     for c in cantos:
