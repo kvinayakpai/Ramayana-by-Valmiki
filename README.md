@@ -12,7 +12,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
-| `index.html`, `site/` | The reading site: open `index.html` through any web server; it reads `data/` and shows each canto verse by verse |
+| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Tatva Jalam Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव in Devanāgarī, ಕನ್ನಡ in Kannada letters; the translation is the book's English under every tab. `index.html` opens it. |
 | `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
 | `data/names.json` | Index of names: each name as the book's English prints it, with the English blocks where it appears, made by `tools/build_names.py` |
 | `tools/` | The scripts that read the book (see below) |
@@ -45,3 +45,12 @@ The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit 
 | 7 | Uttarakāṇḍa | 111 | 2012–2303 |
 
 The canto counts are the book's own closing lines. The book also prints a few interpolated cantos (प्रक्षिप्तः सर्गः) between numbered ones; they are kept, labelled after the canto before them (for example `3.56a`), and marked `interpolated` in `data/cantos`; the data files say which kandas are done so far (`_state.txt`).
+
+## The viewer and the Gītā viewer
+
+The viewer follows the layout of the Tatva Jalam Bhagavadgita viewer (`viewer.html` in the Bhagavadgita repo) and uses its stylesheet (`site/viewer.css`). What differs:
+
+- No Map, Bridge or concept tiers: those come from the Gītā's concept graph and commentary, and this book has neither. Browse lists the names the book prints instead, and Focus shows every verse where a name appears.
+- No हिंदी tab: the book has no Hindi translation.
+- No commentary toggle: the book has a translation only, so the toggle shows or hides the book's English translation.
+- Chat uses the reader's own Anthropic API key, stored in the browser under the same name as the Gītā viewer's, so a key entered there works here. For each question it finds the verses of the book's English translation that match it and asks the model to answer only from those verses, with references. The verses it searched are listed under each answer.

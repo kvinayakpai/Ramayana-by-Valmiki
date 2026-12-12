@@ -1,0 +1,497 @@
+
+:root{
+  --bg:#f4ead8; --bg-2:#ebdfc7; --ink:#1f1a13; --ink-soft:#4a3f30; --ink-fade:#7a6c54;
+  --rule:#d6c599; --rule-soft:#e6d8b0; --paper:#fbf5e6; --paper-2:#f6ecd2;
+  --hl:#f9d57a;
+
+  --t-paramartha:#8b1e1a; --t-tattva:#a83f1a; --t-kshetra:#b8702a;
+  --t-guna:#c69e2a;       --t-yoga:#7b8d2e;    --t-sadhana:#3f7a4a;
+  --t-antahkarana:#2f6e7a;--t-dharma:#3a4a7a;  --t-dosha:#5a3e6a;
+  --t-phala:#7a1e5a;      --t-yajna:#6a2e2e;   --t-pratika:#3e3a32;
+
+  --e-is-a:#5a5a5a;       --e-includes:#3a6a3a; --e-leads-to:#2e6a7a;
+  --e-opposite-of:#8a3a3a; --e-antidote-to:#3a6a7a; --e-arises-from:#7a4a2a;
+  --e-predicates-on:#4a3a7a; --e-transforms-into:#7a5a3a;
+--rust:#9e3a1a;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;min-height:100svh;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(ellipse at 20% -10%, #f9efd9 0%, transparent 55%),
+    radial-gradient(ellipse at 110% 110%, #ead9b3 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+.app{
+  position:relative;z-index:1;
+  max-width:840px;margin:0 auto;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+}
+
+/* ============ HEADER ============ */
+header.top{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;gap:8px;
+  padding:max(10px,env(safe-area-inset-top,0)) 14px 10px;
+  background:#f4ead8;
+  border-bottom:1px solid var(--rule);
+}
+header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+header .brand .name{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;line-height:1.2;
+  white-space:normal;word-break:break-word;
+}
+header .brand .name em{font-style:italic;color:var(--ink-soft);font-weight:500}
+header .brand .crumb{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-fade);white-space:nowrap;flex:0 0 auto;
+}
+body.lang-dev header .brand .name,
+body.lang-hi  header .brand .name{ font-family:'Noto Sans Devanagari',sans-serif; font-size:14px; }
+body.lang-kn  header .brand .name{ font-family:'Noto Sans Kannada',sans-serif; font-size:14px; }
+header .lang{
+  display:flex;gap:0;background:var(--paper);border:1px solid var(--rule);
+  border-radius:8px;overflow:hidden;font-size:11px;letter-spacing:.06em;
+}
+header .lang button{
+  background:transparent;border:0;color:var(--ink-soft);
+  padding:6px 8px;cursor:pointer;font:inherit;
+}
+header .lang button.on{background:var(--ink);color:var(--paper)}
+header .lang button + button{border-left:1px solid var(--rule)}
+
+/* ============ SUBHEADER / VIEW TABS ============ */
+.subhead{
+  display:flex;gap:0;border-bottom:1px solid var(--rule);background:#f4ead8;
+  position:sticky;top:46px;z-index:9;
+}
+.subhead button{
+  flex:1;padding:10px 4px;background:transparent;border:0;
+  font:inherit;color:var(--ink-fade);font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+}
+.subhead button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+
+/* ============ SEARCH ============ */
+.search{padding:10px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft);position:sticky;top:84px;z-index:8}
+.search input{
+  width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);font:inherit;font-size:13px;color:var(--ink);
+}
+.search input:focus{outline:0;border-color:var(--ink-soft)}
+
+/* ============ MAIN ============ */
+main{flex:1;padding:8px 0 80px}
+#view-map{padding-bottom:24px;min-height:0}
+
+/* ============ BROWSE ============ */
+.tier-section{padding:10px 14px 4px}
+.tier-section .tier-head{
+  display:flex;align-items:baseline;gap:8px;margin-bottom:6px;
+}
+.tier-section .tier-dot{
+  display:inline-block;width:10px;height:10px;border-radius:50%;
+}
+.tier-section .tier-name{
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
+}
+.tier-section .tier-gloss{font-size:11px;color:var(--ink-fade);letter-spacing:.04em}
+.tier-section .tier-count{font-size:11px;color:var(--ink-fade);margin-left:auto}
+ul.entry-list{list-style:none;margin:0;padding:0 14px 16px}
+ul.entry-list li{
+  padding:9px 10px;margin:4px 0;border-radius:8px;
+  background:var(--paper);border:1px solid var(--rule-soft);
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  cursor:pointer;transition:transform .08s, border-color .08s;
+}
+ul.entry-list li:hover{border-color:var(--rule);transform:translateY(-1px)}
+ul.entry-list li .label{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--ink);
+}
+ul.entry-list li .sub{font-size:11px;color:var(--ink-fade);margin-top:2px}
+ul.entry-list li .ref{font-size:10px;color:var(--ink-fade);letter-spacing:.04em}
+ul.entry-list li.dev .label,
+body.lang-dev ul.entry-list li .label{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:18px}
+body.lang-hi ul.entry-list li .label{font-family:'Noto Sans Devanagari',serif;font-size:18px}
+body.lang-kn ul.entry-list li .label{font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:18px}
+.hl{background:var(--hl);padding:0 1px;border-radius:2px}
+
+/* ============ FOCUS ============ */
+.focus-card{
+  margin:10px 14px;padding:14px 16px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--rule);
+}
+.focus-card .tier-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-fade);
+}
+.focus-card .tier-badge::before{
+  content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+}
+.focus-card h1{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;
+  margin:6px 0 2px;line-height:1.1;
+}
+body.lang-dev .focus-card h1{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:30px}
+body.lang-hi  .focus-card h1{font-family:'Noto Sans Devanagari',serif;font-size:30px}
+body.lang-kn  .focus-card h1{font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:30px}
+.focus-card .subtitle{font-size:13px;color:var(--ink-soft);font-style:italic;margin-bottom:8px}
+.focus-card .note{font-size:14px;line-height:1.5;color:var(--ink);margin:8px 0}
+.focus-card .madhva{
+  font-size:13px;line-height:1.45;color:var(--ink-soft);
+  padding:8px 10px;background:var(--paper-2);border-left:3px solid var(--t-paramartha);
+  border-radius:0 6px 6px 0;margin-top:8px;
+}
+.focus-card .madhva .madhva-prefix{font-weight:600;color:var(--t-paramartha)}
+.focus-card .refs{font-size:11px;letter-spacing:.06em;color:var(--ink-fade);margin-top:10px}
+.ch-grid{display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px 0}
+.ch-btn-all{min-width:40px;font-size:11px;letter-spacing:.04em}
+.ch-btn{min-width:32px;padding:4px 8px;border:1px solid var(--rule);border-radius:4px;
+  background:var(--paper);color:var(--ink);font-size:13px;cursor:pointer;font-family:inherit}
+.ch-btn.active{background:var(--rust);color:#fff;border-color:var(--rust)}
+.ch-list-wrap{padding:12px 16px 40px}
+.ch-hd{font-size:15px;font-weight:700;color:var(--ink);margin:8px 0 4px}
+.ch-sub{font-size:11px;letter-spacing:.06em;color:var(--ink-fade);text-transform:uppercase;margin-bottom:10px}
+.ch-section-hd{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink-fade);
+  text-transform:uppercase;margin:16px 0 6px;border-top:1px solid var(--rule);padding-top:12px}
+.ch-concept-row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:5px 0;border-bottom:1px solid var(--rule)}
+.ch-concept-label{font-size:14px;color:var(--rust);cursor:pointer;font-weight:500}
+.ch-concept-label:hover{text-decoration:underline}
+.ch-verses{font-size:11px;color:var(--ink-fade);letter-spacing:.04em}
+.sl-card{background:var(--card-bg,#fdf8f0);border:1px solid var(--rule);border-radius:6px;
+  padding:10px 12px;margin-bottom:8px}
+.sl-ref{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--rust);margin-bottom:4px}
+.sl-verse{font-size:14px;line-height:1.7;color:var(--ink);white-space:pre-wrap;margin-bottom:6px}
+.sl-verse.kn{font-family:"Noto Sans Kannada","Tiro Kannada",serif}
+.sl-concepts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.sl-concept-chip{font-size:11px;background:var(--rust);color:#fff;border-radius:10px;
+  padding:2px 8px;cursor:pointer}
+.sl-concept-chip:hover{opacity:.85}
+.focus-card .bannanje-private{
+  margin-top:14px;padding:10px 14px;
+  border-left:3px dashed var(--ink-fade);
+  background:rgba(0,0,0,0.02);
+  font-size:13px;line-height:1.5;color:var(--ink-soft);border-radius:0 6px 6px 0;
+}
+.focus-card .bannanje-private .bp-header{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-fade);
+  margin-bottom:6px;font-style:italic;
+}
+.focus-card .bannanje-private .bp-verse{margin:8px 0;padding-left:6px;border-left:2px solid var(--rule-soft)}
+.focus-card .bannanje-private .bp-verse-ref{font-weight:600;color:var(--ink);font-size:11px;letter-spacing:.04em;margin-bottom:2px}
+.focus-card .bannanje-private .bp-bhashya{white-space:pre-wrap}
+.focus-card .bannanje-private .bp-source{font-size:10px;color:var(--ink-fade);letter-spacing:.04em;margin-top:4px}
+body.lang-kn .focus-card .bannanje-private{font-family:'Noto Sans Kannada','Tiro Kannada',serif}
+
+
+/* Shloka rendered INSIDE the focus card, between note/madhva and refs.
+   Italicized in IAST mode; native script in dev/kn modes. Indented + ruled
+   on the left to read as a quoted verse callout. */
+.focus-card .focus-shloka{
+  margin:12px 0 6px;padding:10px 14px;
+  border-left:3px solid var(--rule);
+  background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+  border-radius:0 6px 6px 0;
+}
+.focus-card .focus-shloka .shloka-script{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:17px;line-height:1.55;
+  white-space:pre-wrap;color:var(--ink);
+}
+body.lang-kn .focus-card .focus-shloka .shloka-script{font-family:'Noto Sans Kannada','Tiro Kannada',serif}
+body.lang-en .focus-card .focus-shloka .shloka-script{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;
+}
+.focus-card .focus-shloka .shloka-ref{
+  font-size:10px;color:var(--ink-fade);margin-top:6px;
+  letter-spacing:.06em;text-align:right;
+}
+
+.shloka{
+  margin:0 14px 12px;padding:14px 16px;border-radius:10px;
+  background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+  border:1px solid var(--rule);
+}
+.shloka .shloka-script{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:18px;line-height:1.6;white-space:pre-wrap;
+  color:var(--ink);
+}
+body.lang-kn .shloka .shloka-script{font-family:'Noto Sans Kannada','Tiro Kannada',serif}
+body.lang-en .shloka .shloka-script{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px}
+.shloka .shloka-ref{font-size:11px;color:var(--ink-fade);margin-top:6px;letter-spacing:.06em;text-align:right}
+/* Shloka attribution */
+.sl-source{font-size:10px;color:var(--ink-fade);letter-spacing:.03em;margin-top:5px;font-style:italic}
+.focus-shloka .shloka-attr{font-size:10px;color:var(--ink-fade);letter-spacing:.03em;margin-top:4px;font-style:italic}
+
+.relations{margin:0 14px 80px}
+.relations h2{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:16px;
+  margin:14px 0 6px;color:var(--ink-soft);
+  letter-spacing:.04em;
+}
+.relations ul{list-style:none;margin:0;padding:0}
+.relations li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+  padding:8px 10px;margin:3px 0;border-radius:6px;
+  background:var(--paper);border:1px solid var(--rule-soft);cursor:pointer;
+  transition:transform .08s, border-color .08s;
+}
+.relations li:hover{border-color:var(--rule);transform:translateX(2px)}
+.relations li .edge-type{
+  font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 6px;border-radius:3px;color:#fff;font-weight:500;
+}
+.relations li .edge-label{font-size:13px;color:var(--ink-soft)}
+.relations li .other{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--ink);text-align:right;
+}
+body.lang-dev .relations li .other{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:17px}
+body.lang-hi  .relations li .other{font-family:'Noto Sans Devanagari',serif;font-size:17px}
+body.lang-kn  .relations li .other{font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:17px}
+
+/* ============ BRIDGE — Viṣṇu-sahasranāma chips ============ */
+.relations .vsn-row{margin:6px 0 0}
+.relations .vsn-chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 4px}
+.vsn-chip{
+  display:inline-flex;align-items:baseline;gap:6px;
+  padding:6px 10px;border-radius:14px;
+  background:#f0e3c4;border:1px solid #c8b486;
+  color:#5a3e22;font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;
+  font-size:14px;font-weight:600;text-decoration:none;
+  transition:background .08s, transform .08s, border-color .08s;
+}
+.vsn-chip:hover{background:#e8d8b0;border-color:#a8945c;transform:translateY(-1px)}
+.vsn-chip .ref{font-family:'Cormorant Garamond',serif;font-size:11px;color:#8b6f3e;font-weight:500;letter-spacing:.04em}
+body.lang-kn .vsn-chip{font-family:'Noto Sans Kannada','Tiro Kannada',serif}
+body.lang-en .vsn-chip{font-family:'Cormorant Garamond',serif;font-style:italic}
+
+/* ============ MAP (canvas-based) ============ */
+.map-canvas-wrap{position:relative;width:100%;height:520px;overflow:hidden;background:var(--paper);border-radius:8px;border:1px solid var(--rule);box-sizing:border-box}
+#map-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;border-radius:8px}
+#map-canvas:active{cursor:grabbing}
+.map-minimap{position:absolute;bottom:12px;right:12px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--paper);opacity:.85}
+.map-zoom-btns{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:4px}
+.map-zoom-btns button{width:30px;height:30px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.map-zoom-btns button:hover{background:var(--paper-2);border-color:var(--rust);color:var(--rust)}
+.map-tooltip{position:absolute;pointer-events:none;background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:6px 10px;font-size:12px;max-width:200px;opacity:0;transition:opacity .15s;white-space:pre-line;z-index:10;line-height:1.5}
+.map-tooltip.visible{opacity:1}
+
+/* ============ MAP EMPTY STATE ============ */
+.map-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: 12px;
+  max-width: 480px;
+  margin: 40px auto;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  box-sizing: border-box;
+}
+.map-empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.map-empty-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.map-empty-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+body.lang-kn .map-empty-title { font-family: 'Noto Sans Kannada', 'Tiro Kannada', serif; font-size: 20px; }
+body.lang-hi .map-empty-title { font-family: 'Noto Sans Devanagari', serif; font-size: 20px; }
+body.lang-dev .map-empty-title { font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif; font-size: 20px; }
+
+/* ============ FOOTER ============ */
+footer{
+  position:fixed;bottom:0;left:0;right:0;
+  padding:8px 14px max(8px,env(safe-area-inset-bottom,0));
+  background:rgba(244,234,216,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule);
+  font-size:10px;color:var(--ink-fade);letter-spacing:.06em;text-align:center;
+}
+
+/* ============ CHAT ============ */
+#view-chat{display:flex;flex-direction:column;height:calc(100vh - 120px);padding:0}
+#view-chat[hidden]{display:none}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:12px}
+.chat-bubble{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.chat-bubble.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-radius:16px 16px 4px 16px}
+.chat-bubble.bot{align-self:flex-start;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:16px 16px 16px 4px}
+.chat-typing{align-self:flex-start;display:flex;gap:5px;align-items:center;padding:12px 16px;background:var(--paper);border:1px solid var(--rule);border-radius:16px 16px 16px 4px}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:var(--rust);display:inline-block;animation:chat-bounce 1.2s infinite}
+.chat-typing span:nth-child(2){animation-delay:.2s}
+.chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes chat-bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+.chat-input-wrap{padding:10px 14px 14px;border-top:1px solid var(--rule);display:flex;gap:8px;align-items:flex-end;background:var(--bg)}
+.chat-input-wrap textarea{flex:1;border:1px solid var(--rule);border-radius:12px;padding:9px 13px;font-family:inherit;font-size:14px;resize:none;background:var(--paper);color:var(--ink);outline:none;line-height:1.6;max-height:120px}
+.chat-input-wrap textarea:focus{border-color:var(--rust)}
+.chat-send{background:var(--rust);color:#fff;border:none;border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.chat-send:disabled{background:#ccc;cursor:not-allowed}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 2px}
+.chat-suggestion{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--ink-soft);cursor:pointer;font-family:inherit;line-height:1.4}
+.chat-suggestion:hover{border-color:var(--rust);color:var(--rust)}
+.chat-empty{color:var(--ink-soft);font-size:14px;line-height:1.7;padding:4px 0 10px}
+.chat-reset{background:none;border:none;color:var(--ink-fade);font-size:12px;cursor:pointer;padding:0 0 8px;font-family:inherit}
+.chat-error{background:#fff0ed;border:1px solid #f0a090;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--rust);margin:0 0 8px}
+.chat-mic{background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.chat-mic.recording{background:var(--rust);color:#fff;animation:mic-pulse 1s infinite}
+@keyframes mic-pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+.sl-meaning {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.018);
+  border-left: 3px solid var(--rule);
+  border-radius: 0 6px 6px 0;
+  font-family: inherit;
+}
+body.lang-kn .sl-meaning {
+  font-family: 'Noto Sans Kannada', 'Tiro Kannada', serif;
+  font-size: 15.5px;
+}
+
+/* ============ CHAPTER CONTROLS & COLLAPSIBLE COMMENTARY ============ */
+.ch-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.ch-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.sh-dropdown {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.ch-toggle-group {
+  display: flex;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 2px;
+}
+.ch-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-fade);
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background .2s, color .2s;
+  font-family: inherit;
+}
+.ch-toggle-btn.active {
+  background: var(--rust);
+  color: #fff;
+}
+.sl-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--rule-soft);
+  color: var(--rust);
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background .2s, border-color .2s;
+  margin-top: 8px;
+  font-family: inherit;
+}
+.sl-toggle-btn:hover {
+  background: var(--paper-2);
+  border-color: var(--rule);
+}
+.sl-meaning.collapsed {
+  display: none;
+}
+
+/* ============ MAP CONTROLS PANEL ============ */
+.map-controls-panel {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 12px 14px 16px;
+  padding: 14px 18px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.map-control-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.map-control-label {
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: .02em;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.map-dropdown {
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: border-color .2s, box-shadow .2s;
+}
+.map-dropdown:focus {
+  border-color: var(--rust);
+  box-shadow: 0 0 0 2px var(--rule-soft);
+}
