@@ -9,8 +9,15 @@ from decode_sanskrit import decode
 from clean_english import clean
 
 DEV = str.maketrans('०१२३४५६७८९', '0123456789')
-SA_NUM = re.compile(r"॥\s*([०-९]+)\s*॥?\s*$")
-EN_NUM = re.compile(r"(?:\(|(?<=\s))(\d+)\s*(?:[-–—ñó]\s*(\d+))?\s*\)\s*[.”’•]*\s*$")
+# a verse ends "॥३०॥"; the book sometimes drops one of the two bars ("॥३०", "विना ९॥") or doubles the last ("॥३१॥ ॥")
+SA_NUM = re.compile(r"(?:॥\s*([०-९]+)\s*(?:॥\s*)*|(?<=\s)([०-९]+)\s*॥\s*)$")
+# Sanskrit verse numbers the book prints twice on a page; the second print is the next verse: see OVERRIDES.md
+SA_FIX = {(1516, 63): 64, (1700, 25): 26, (2076, 22): 23}
+EN_NUM = re.compile(r"(?:\(|(?<=\s))(\d+|[\dlIO]*\d[\dlIO]*|I)\s*(?:[-–—ñó]\s*(\d+))?\s*\)\s*[.,”’•*†]*\s*$")
+LOOKALIKE = str.maketrans('lIO', '110')     # the book sometimes sets (l00) or (I) for (100), (1)
+# Verse numbers the book misprints in the English, by (page, printed number): see OVERRIDES.md
+# keyed by (page, printed number, which print of that number on the page); the value may be a range
+EN_FIX = {(1422, '99', 1): '69', (1883, '35', 2): '36', (1572, '8', 1): '7-8'}
 
 def reading_order(page):
     lines = [l for l in page['lines'] if not (l['y'] > 650)]   # running header and page number
@@ -38,7 +45,8 @@ def kind(l):
         if s < 12.5: return 'sa_note' if t.strip(' .') else 'skip'
     if l['fam'] == 'en':
         if f == 'NalandatimBold' and 12.5 <= s <= 13.5: return 'en_canto'
-        if 11.5 <= s <= 12.5 and l['col'] == 2: return 'en_title'
+        if 11.5 <= s <= 12.5 and l['col'] == 2:
+            return 'en_colophon' if clean(t).startswith('Thus end') else 'en_title'
         if 12.5 < s <= 13.5 and unbold(t).startswith('Canto'): return 'en_canto'
         if s > 13.5: return 'en_bigtitle'
         if 10.5 <= s <= 11.5:
@@ -93,6 +101,7 @@ def parse(dump, first, last, kanda):
     sa_buf = []; en_buf = []; pending_sa = []
     notes = []; issues = []
     state = {'after_colophon': False}
+    seen_en = {}
     def new_canto(n, page):
         nonlocal cur
         cur = dict(kanda=kanda, canto=n, page_start=page, heading_sa='', heading_en='', title_en=[],
@@ -119,12 +128,16 @@ def parse(dump, first, last, kanda):
                     cur['title_en'].append(clean(l['text'])); continue
                 if k not in ('skip', 'mark', 'en_note', 'sa_note'):
                     state['in_title'] = False
+            if cur is not None and k in ('sa_title', 'sa_heading') and 'सम्पूर्ण' in decode(l['text']):
+                end = decode(l['text']).strip()
+                cur['kanda_end_sa'] = (cur.get('kanda_end_sa', '') + '\n' + end).strip(); continue
+            if cur is not None and l['fam'] == 'en' and l['col'] == 2 and re.match(r'(.)\1{4}', l['text']) \
+                    and re.match(r'(?i)(the )?end of', clean(unbold(l['text']))):
+                end = clean(unbold(l['text'])).replace('°', '').strip()   # leftover of the overprinted Ṇ
+                cur['kanda_end_en'] = (cur.get('kanda_end_en', '') + '\n' + end).strip(); continue
             if k == 'en_bigtitle' and cur is not None and not cur['heading_en'] and unbold(l['text']).startswith('Canto'):
                 cur['heading_en'] = clean(unbold(l['text'])); continue
             if k in ('skip', 'mark', 'sa_title', 'en_bigtitle'):
-                continue
-            if k == 'sa_heading' and 'सम्पूर्ण' in decode(l['text']):
-                if cur is not None: cur['kanda_end_sa'] = decode(l['text']).strip()
                 continue
             if k == 'sa_heading':
                 head = decode(l['text']).strip()
@@ -150,6 +163,8 @@ def parse(dump, first, last, kanda):
                 cur['notes'] += notes_here; notes_here = []
             if k == 'en_canto':
                 cur['heading_en'] = clean(unbold(l['text'])); state['in_title'] = True; continue
+            if k == 'en_title' and cur['colophon_en']:
+                cur['colophon_en'].append(clean(l['text'])); continue   # second line of a colophon set in the title size
             if k == 'en_title':
                 cur['title_en'].append(clean(l['text'])); continue
             if k == 'sa_colophon':
@@ -163,21 +178,21 @@ def parse(dump, first, last, kanda):
                 t = re.sub(r'\s+(?=[।॥])', '', t)     # justification gaps before a daṇḍa
                 if not t: continue
                 if re.match(r'^॥\S*काण्ड\S* सम्पूर्ण\S*॥$', t) and not sa_buf:
-                    cur['kanda_end_sa'] = t; continue      # the line that closes the kanda
+                    cur['kanda_end_sa'] = (cur.get('kanda_end_sa', '') + '\n' + t).strip(); continue
                 sa_buf.append(t)
                 m = SA_NUM.search(t)
                 if m:
-                    num = int(m.group(1).translate(DEV))
+                    num = int((m.group(1) or m.group(2)).translate(DEV))
                     lines = sa_buf[:-1] + [SA_NUM.sub('॥', t).rstrip()]
                     key = '%d.%s.%d' % (kanda, cur['canto'], num)
+                    if key in cur['verses_sa'] and (p, num) in SA_FIX:
+                        num = SA_FIX[(p, num)]; key = '%d.%s.%d' % (kanda, cur['canto'], num)
                     if key in cur['verses_sa']:
                         issues.append('duplicate Sanskrit verse %s on p.%d' % (key, p))
                     cur['verses_sa'][key] = '\n'.join(lines)
                     cur['verse_pages'][key] = p
                     sa_buf = []
                 continue
-            if k == 'en_text' and re.match(r'(.)\1{4}', l['text']):
-                cur['kanda_end_en'] = clean(unbold(l['text'])); continue
             if k == 'en_text':
                 t = clean(l['text'])
                 if not t: continue
@@ -185,7 +200,14 @@ def parse(dump, first, last, kanda):
                 en_buf.append(('\n' if indented else '') + t)
                 m = EN_NUM.search(t)
                 if m:
-                    a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else None
+                    seen_en[(p, m.group(1))] = seen_en.get((p, m.group(1)), 0) + 1
+                    fix = EN_FIX.get((p, m.group(1), seen_en[(p, m.group(1))]))
+                    if fix:
+                        a, _, b = fix.partition('-'); a = int(a); b = int(b) if b else None
+                    else:
+                        a = int(m.group(1).translate(LOOKALIKE)); b = int(m.group(2)) if m.group(2) else None
+                    if b is not None and b < a:          # "(133-34)" means 133 to 134
+                        sa_, sb = str(a), str(b); b = int(sa_[:len(sa_) - len(sb)] + sb)
                     body = join_en(en_buf)
                     body = EN_NUM.sub('', body).rstrip()
                     key = '%d.%s.%d' % (kanda, cur['canto'], a) + ('-%d' % b if b else '')

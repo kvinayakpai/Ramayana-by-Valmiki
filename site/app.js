@@ -46,21 +46,22 @@ async function canto(index, n, c) {
   const blocks = Object.keys(en).filter((x) => x.startsWith(pre)).map((x) => ({ key: x, r: rangeKeyParts(x) })).sort((a, b) => a.r[0] - b.r[0]);
   let html = `<p class="crumbs"><a href="#/">Kāṇḍas</a> › <a href="#/${n}">${k.name_en}</a></p>`;
   html += `<div class="canto-head"><div class="heading-sa">${esc(info.heading_sa)}</div><div class="heading-en">${esc(info.heading_en)}</div><div class="title-en">${(info.title_en || []).map(esc).join(' ')}</div></div>`;
+  // English blocks follow the last verse they cover; a block whose verses the book prints
+  // without Sanskrit (for example 5.1.154) is shown before the next verse that has Sanskrit.
+  const enHtml = (b) => {
+    const label = b.r[0] === b.r[1] ? b.r[0] : `${b.r[0]}–${b.r[1]}`;
+    return `<p class="verse-en"><span class="num">(${label})</span>${esc(en[b.key]).replace(/\n/g, '<br>')}</p>`;
+  };
   let bi = 0;
-  const done = new Set();
   for (const v of verses) {
-    while (bi < blocks.length && blocks[bi].r[1] < v) bi++;
-    const b = blocks[bi];
+    while (bi < blocks.length && blocks[bi].r[1] < v) html += `<div class="block">${enHtml(blocks[bi++])}</div>`;
     html += `<div class="block" id="v${v}"><div class="verse-sa">${esc(sa[pre + v]).replace(/॥\s*$/, `॥ <span class="num">${DEV(v)}</span> ॥`)}</div>`;
-    if (b && b.r[1] === v && !done.has(b.key)) {
-      done.add(b.key);
-      const label = b.r[0] === b.r[1] ? b.r[0] : `${b.r[0]}–${b.r[1]}`;
-      html += `<p class="verse-en"><span class="num">(${label})</span>${esc(en[b.key]).replace(/\n/g, '<br>')}</p>`;
-    }
+    while (bi < blocks.length && blocks[bi].r[1] === v) html += enHtml(blocks[bi++]);
     html += '</div>';
   }
-  if (info.kanda_end_sa) html += `<div class="colophon"><div class="colophon-sa">${esc(info.kanda_end_sa)}</div></div>`;
+  while (bi < blocks.length) html += `<div class="block">${enHtml(blocks[bi++])}</div>`;
   html += `<div class="colophon"><div class="colophon-sa">${esc(info.colophon_sa || '')}</div><div>${(info.colophon_en || []).map(esc).join(' ')}</div></div>`;
+  if (info.kanda_end_sa || info.kanda_end_en) html += `<div class="colophon"><div class="colophon-sa">${esc(info.kanda_end_sa || '').replace(/\n/g, '<br>')}</div><div>${esc(info.kanda_end_en || '').replace(/\n/g, '<br>')}</div></div>`;
   const ns = notes[`${n}.${c}`] || [];
   if (ns.length) html += '<div class="notes"><h2>Notes</h2>' + ns.map((x) => `<p>${esc(x.text)}</p>`).join('') + '</div>';
   const prev = cantos[at - 1], next = cantos[at + 1];

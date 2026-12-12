@@ -10,6 +10,10 @@ def expand(k):
 # verses that the book itself prints as one line (checked against the page image)
 ONE_LINE_OK = {'2.113.25', '3.2.9'}
 NOTES = []
+# Sanskrit verses the book itself leaves out while printing their English (checked against the page image)
+NO_SANSKRIT_IN_BOOK = {'5.1.154'}
+# verses whose English the book itself leaves out (checked against the page image)
+NO_ENGLISH_IN_BOOK = {'7.15.1', '7.15.2', '7.15.3', '7.15.4', '7.15.5'}
 
 def check(data):
     probs = []; total = 0
@@ -19,15 +23,16 @@ def check(data):
         total += len(sa)
         if not sa:
             probs.append(tag + ': no Sanskrit verses'); continue
-        if sa != list(range(1, len(sa) + 1)):
+        sa_all = sorted(set(sa) | {int(k.split('.')[-1]) for k in NO_SANSKRIT_IN_BOOK if k.rsplit('.', 1)[0] == tag})
+        if sa_all != list(range(1, len(sa_all) + 1)):
             missing = sorted(set(range(1, max(sa) + 1)) - set(sa))
             probs.append('%s: Sanskrit numbers not 1..%d, missing %s' % (tag, max(sa), missing[:10]))
         cov = {}
         for k in c['verses_en']:
             for n in expand(k): cov[n] = cov.get(n, 0) + 1
-        miss = [n for n in sa if n not in cov]
+        miss = [n for n in sa if n not in cov and '%s.%d' % (tag, n) not in NO_ENGLISH_IN_BOOK]
         dup = [n for n, v in cov.items() if v > 1]
-        extra = [n for n in cov if n not in sa]
+        extra = [n for n in cov if n not in sa_all]
         if miss: probs.append('%s: no English for %s' % (tag, miss[:10]))
         if dup: probs.append('%s: English twice for %s' % (tag, dup[:10]))
         if extra: probs.append('%s: English for verses not in Sanskrit %s' % (tag, extra[:10]))

@@ -21,3 +21,7 @@ Next: Aranya (colophon numbers shift from 3.57; 76 cantos found vs 75), Kishkind
 
 2026-12-12: Aranyakanda (75 cantos + interpolated 3.56a, 2473 verses) and Kishkindhakanda (67 cantos, 2462 verses) done, 0 problems. Canto headings now also read at 22 and 25 pt (Uttara 1, Yuddha 23) and in any English font; kanda closing lines kept as kanda_end_sa. One-line verses are listed by check_cantos as notes (book's layout; 3.2.9 checked on p.717). Spaces before daṇḍas removed.
 Open: Sundara 5 problems (5.1 verse 154/165, 5.37.1, 5.58 69/100), Yuddha 11, Uttara 5 (see check_cantos output).
+
+2026-12-12: All seven kandas read: 648 cantos (the book's 645 numbered cantos plus interpolated 3.56a, 7.59a, 7.59b), 23,700 Sanskrit verses, 18,906 English blocks, every check passing. Number misprints handled in tools/parse_book.py (EN_FIX, SA_FIX) and listed in OVERRIDES.md. Site shows kanda closing lines and English blocks that have no Sanskrit in the book.
+Pages: the GitHub API path for Pages is refused here; Vinayak to switch it on in Settings > Pages (main, root).
+Next: verify interpolated labels in Uttara, spot-check pages from each later kanda against images, then Kannada/IAST script versions per the plan.
