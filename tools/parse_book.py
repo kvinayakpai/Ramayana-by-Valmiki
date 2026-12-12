@@ -167,21 +167,34 @@ def page_notes(page):
     for it in items:
         y, x0, t, x1, k, raw = it
         inside = [s for s in items if s[4] == 'sa_note' and abs(s[0] - y) <= 2.5 and x0 + 4 < s[1] < x1 - 4] if k == 'en_note' else []
-        gaps = [m for m in re.finditer(r'\S( {2,})(?=\S)', raw)]
+        gaps = [m.start(1) for m in re.finditer(r'\S( {2,})(?=\S)', raw)]
+        if len(inside) == 1 and not gaps:
+            # pp.503, 1021: the gap is a single space, inside "( )" or nearest the quotation's place
+            par = [m.start() + 1 for m in re.finditer(r'\( \)', raw)]
+            want = (inside[0][1] - x0) / max(1.0, x1 - x0 - (inside[0][3] - inside[0][1])) * len(raw)   # the line's letters, not its gap
+            sp = par or [m.start() for m in re.finditer(' ', raw)]
+            gaps = [min(sp, key=lambda g: abs(g - want))] if sp else []
         if len(inside) == 1 and len(gaps) == 1:
-            g = gaps[0].start(1); a, b = clean(raw[:g]), clean(raw[g:])
+            g = gaps[0]; a, b = clean(raw[:g]), clean(raw[g:])
             split += [(y, x0, a), (y, inside[0][1] + 0.01, b)]
         elif k == 'sa_note':
             # p.496: the reverse, a Sanskrit run whose text layer spans an English phrase set in its gap
             # ("‘‘वृक्षाः’’ [ (which is split up as] वृक्षश्च …"): split the Sanskrit at the space nearest that phrase.
-            ens = [e for e in items if e[4] == 'en_note' and abs(e[0] - y) <= 2.5 and x0 + 4 < e[1] and e[3] < x1 - 4 and e[5].strip()]
-            sp = [m.start() for m in re.finditer(' ', raw.strip())]
-            if len(ens) == 1 and sp:
-                want = (ens[0][1] - x0) / max(1.0, x1 - x0) * len(raw.strip())
-                r = raw.strip()
+            ens = sorted([e for e in items if e[4] == 'en_note' and abs(e[0] - y) <= 2.5 and x0 + 4 < e[1] and e[3] < x1 - 4 and e[5].strip()], key=lambda e: e[1])
+            r = raw.strip(); sp = [m.start() for m in re.finditer(' ', r)]
+            if ens and len(sp) >= len(ens):
                 ends = [g for g in sp if decode(r[:g]).rstrip()[-1:] in '’”),;।']   # a quotation or gloss ends there (p.647)
-                g = min(ends or sp, key=lambda g: abs(g - want))
-                split += [(y, x0, decode(r[:g]).strip()), (y, ens[0][3] + 0.01, decode(r[g:]).strip())]
+                pool = ends if len(ends) >= len(ens) else sp
+                letters = max(1.0, (x1 - x0) - sum(e[3] - e[1] for e in ens)); cuts = []; before = 0.0
+                for e in ens:       # p.1705: one run can span several English phrases
+                    want = (e[1] - x0 - before) / letters * len(r); before += e[3] - e[1]
+                    left = [g for g in pool if g not in cuts and (not cuts or g > cuts[-1])]
+                    if left: cuts.append(min(left, key=lambda g: abs(g - want)))
+                if len(cuts) == len(ens):
+                    bounds = [0] + cuts + [len(r)]; xs = [x0] + [e[3] + 0.01 for e in ens]
+                    split += [(y, xs[n], decode(r[bounds[n]:bounds[n + 1]]).strip()) for n in range(len(xs))]
+                else:
+                    split.append((y, x0, t))
             else:
                 split.append((y, x0, t))
         else:
@@ -215,7 +228,8 @@ def page_notes(page):
     out = []
     for y, parts in rows:
         txt = ' '.join(t for x, t in sorted(parts) if t)
-        txt = re.sub(r'([’”)]) (?=[.,])', r'\1', txt)   # pp.489, 496: a full stop set right after a closing quote or bracket
+        txt = re.sub(r'([’”)]) (?=[.,])', r'\1', txt)
+        txt = re.sub(r'\( (?=\S)', '(', txt); txt = re.sub(r'(?<=\S) \)', ')', txt); txt = re.sub(r'(?<=\S) —', '—', txt)   # pp.503, 1021   # pp.489, 496: a full stop set right after a closing quote or bracket
         if txt: out.append(dict(page=page['page'], lang='mixed', text=txt))
     return out
 
