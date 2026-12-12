@@ -69,6 +69,17 @@ def do(rng):
                         split = q.x0; break
                 left = [c for c in rc if c.x1 <= mid + 12]
                 right = [c for c in rc if c.x0 >= mid - 12]
+                if fm == 'en' and max(c.size for c in rc) < 10.5:
+                    # footnote rows: keep pieces apart where a Sanskrit quotation sits in a gap
+                    xs2 = sorted(rc, key=lambda c: c.x0); piece = [xs2[0]]; pieces = []
+                    for p_, q_ in zip(xs2, xs2[1:]):
+                        if q_.x0 - max(c.x1 for c in piece) > 12: pieces.append(piece); piece = [q_]
+                        else: piece.append(q_)
+                    pieces.append(piece)
+                    if len(pieces) > 1:
+                        for pc in pieces:
+                            lines.append(mkline(pc, fm, 0 if max(c.x1 for c in pc) <= mid + 12 else (1 if min(c.x0 for c in pc) >= mid - 12 else 2), y))
+                        continue
                 if split is not None:
                     L = [c for c in rc if c.x0 < split]; R = [c for c in rc if c.x0 >= split]
                     lines.append(mkline(L, fm, 0, y)); lines.append(mkline(R, fm, 1, y))

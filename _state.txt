@@ -13,3 +13,5 @@ Known open points
 - Footnotes are stored per canto and page; the link from each footnote mark to its verse is not made yet.
 - Some footnotes on pages with Sanskrit quotations (for example pp. 86, 89) need their line order checked against the page.
 - Line-end hyphens in the English are kept as printed.
+
+Balakanda complete: 77 cantos, 2270 Sanskrit verses, 1635 English blocks, 57 footnotes.

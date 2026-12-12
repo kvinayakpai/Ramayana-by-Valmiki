@@ -53,6 +53,25 @@ def unbold(s):
     """Headings are printed with five overlapping copies of each letter; keep one."""
     return re.sub(r'(.)\1{4}', r'\1', s)
 
+def page_notes(page):
+    """Footnote lines of a page, rebuilt row by row so Sanskrit quotations sit inside their English sentence."""
+    items = []
+    for l in page['lines']:
+        if l['y'] > 650: continue
+        k = kind(l)
+        if k in ('sa_note', 'en_note'):
+            items.append((l['y'], l['x0'], decode(l['text']).strip() if k == 'sa_note' else clean(l['text'])))
+    items.sort(key=lambda t: (-t[0], t[1]))
+    rows = []
+    for y, x, t in items:
+        if rows and abs(rows[-1][0] - y) <= 2.5: rows[-1][1].append((x, t))
+        else: rows.append([y, [(x, t)]])
+    out = []
+    for y, parts in rows:
+        txt = ' '.join(t for x, t in sorted(parts) if t)
+        if txt: out.append(dict(page=page['page'], lang='mixed', text=txt))
+    return out
+
 def join_en(parts):
     out = ''
     for p in parts:
@@ -85,6 +104,7 @@ def parse(dump, first, last, kanda):
         for l in page['lines']:
             if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
                 base[l['col']] = min(base.get(l['col'], 1e9), l['x0'])
+        notes_here = page_notes(page)
         for l in reading_order(page):
             k = kind(l)
             if k == 'en_bigtitle' and cur is not None and not cur['heading_en'] and unbold(l['text']).startswith('Canto'):
@@ -100,6 +120,8 @@ def parse(dump, first, last, kanda):
             if cur is None:
                 continue
             cur['page_end'] = p
+            if notes_here:
+                cur['notes'] += notes_here; notes_here = []
             if k == 'en_canto' or (k == 'en_bigtitle' and False):
                 cur['heading_en'] = clean(unbold(l['text'])); continue
             if k == 'en_title':
@@ -109,8 +131,7 @@ def parse(dump, first, last, kanda):
             if k == 'en_colophon' or (cur['colophon_en'] and k == 'en_text' and l['col'] == 2):
                 cur['colophon_en'].append(clean(l['text'])); continue
             if k in ('sa_note', 'en_note'):
-                txt = decode(l['text']) if k == 'sa_note' else clean(l['text'])
-                cur['notes'].append(dict(page=p, lang=k[:2], text=txt.strip())); continue
+                continue   # footnotes are read per page below
             if k == 'sa_verse':
                 t = re.sub(r'\s+', ' ', decode(l['text'])).strip()
                 if not t: continue

@@ -2,7 +2,7 @@
 
 The mapping was read from words in the book itself, for example Vålm∂ki -> Vālmīki,
 Lak¶maƒa -> Lakṣmaṇa, DaƒŒaka -> Daṇḍaka, Citrakµu¢a -> Citrakūṭa, §R¶i -> Ṛṣi,
-Uccai¨‹ravå -> Uccaiḥśravā, ªUrmilå -> Ūrmilā.
+Uccai¨‹ravå -> Uccaiḥśravā, ªUrmilå -> Ūrmilā, K¡‹å‹wa -> Kṛśāśwa.
 """
 import re
 
@@ -11,13 +11,14 @@ PAIRS = [
 ]
 CHARS = {
     'å': 'ā', 'Å': 'Ā', '∂': 'ī', '∫': 'Ī', 'ƒ': 'ṇ', 'Œ': 'ḍ', 'œ': 'Ḍ', '¢': 'ṭ', '¶': 'ṣ', '®': 'Ṣ',
-    '‹': 'ś', '›': 'Ś', '≈': 'ṃ', '√': 'ṃ', 'À': 'Ṃ', '∆': 'ṅ', 'æ': 'ṛ', '¤': 'ñ', '¨': 'ḥ',
+    '‹': 'ś', '›': 'Ś', '≈': 'ṃ', '√': 'ṃ', 'À': 'Ṃ', '∆': 'ṅ', 'æ': 'ṛ', '¤': 'ñ', '¨': 'ḥ', '¡': 'ṛ',
     'ì': '“', 'î': '”', 'í': '’', 'ë': '‘', 'ó': '—', 'ñ': '–', '\xa0': ' ',
 }
 
 def clean(s):
     s = re.sub(r'µ ?u|u ?µ ?(?=[a-zāīūṇḍṭṣśṃṅṛñḥåƒŒ¢¶‹≈∆æ¤∂])|uµ', 'ū', s)
     s = s.replace('µ', 'ū')
+    s = re.sub(r'R§ ?', '§R', s)
     for a, b in PAIRS:
         s = s.replace(a, b)
     s = ''.join(CHARS.get(ch, ch) for ch in s)

@@ -4,7 +4,7 @@ Usage: python3 export_data.py PARSED.json KANDA_NO KANDA_SLUG [FIRST_CANTO LAST_
 Writes data/sa/, data/en/, data/notes/ and data/cantos/ files named N-slug.json,
 one verse per line so that changes read well in git.
 """
-import json, os, sys
+import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def keyorder(k):
@@ -22,6 +22,21 @@ def write_map(path, d):
             f.write(',\n' if i < len(keys) - 1 else '\n')
         f.write('}\n')
 
+MARK = re.compile(r'^(\*+|†|\d+\.)\s')
+
+def merge_notes(notes):
+    """Footnote lines become paragraphs: a new note starts at a mark such as '*' or '1.'."""
+    out = []
+    for n in notes:
+        t = n['text'].strip()
+        if not t: continue
+        if out and out[-1]['page'] == n['page'] and not MARK.match(t):
+            prev = out[-1]['text']
+            out[-1]['text'] = prev + t if prev.endswith('-') and t[:1].islower() else prev + ' ' + t
+        else:
+            out.append(dict(page=n['page'], text=t))
+    return out
+
 def main():
     src, kanda, slug = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     lo = int(sys.argv[4]) if len(sys.argv) > 4 else 1
@@ -33,7 +48,7 @@ def main():
         sa.update(c['verses_sa']); en.update(c['verses_en'])
         tag = '%d.%d' % (kanda, c['canto'])
         if c['notes']:
-            notes[tag] = c['notes']
+            notes[tag] = merge_notes(c['notes'])
         cantos.append({k: c[k] for k in ('kanda', 'canto', 'heading_sa', 'heading_en', 'title_en',
                                           'colophon_sa', 'colophon_en', 'page_start', 'page_end')}
                       | {'verses': len(c['verses_sa']), 'verse_pages': c['verse_pages']})
