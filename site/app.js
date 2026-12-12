@@ -7,6 +7,13 @@ const DEV = (n) => String(n).replace(/\d/g, (d) => '०१२३४५६७८�
 const ALL = [1,2,3,4,5,6,7];
 const NAMES = {1:['Bālakāṇḍa','बालकाण्ड'],2:['Ayodhyākāṇḍa','अयोध्याकाण्ड'],3:['Araṇyakāṇḍa','अरण्यकाण्ड'],4:['Kiṣkindhākāṇḍa','किष्किन्धाकाण्ड'],5:['Sundarakāṇḍa','सुन्दरकाण्ड'],6:['Yuddhakāṇḍa','युद्धकाण्ड'],7:['Uttarakāṇḍa','उत्तरकाण्ड']};
 
+const scriptBox = document.getElementById('script');
+let script = localStorage.getItem('script') || 'sa';
+scriptBox.value = script;
+const applyScript = () => { for (const x of ['sa', 'kn', 'iast']) document.body.classList.toggle('script-' + x, x === script); };
+applyScript();
+scriptBox.addEventListener('change', () => { script = scriptBox.value; localStorage.setItem('script', script); applyScript(); route(); });
+const NUM = { sa: (n) => DEV(n), kn: (n) => String(n).replace(/\d/g, (d) => '೦೧೨೩೪೫೬೭೮೯'[d]), iast: (n) => String(n) };
 for (const k of ['sa', 'en']) {
   const box = document.getElementById('show-' + k);
   box.checked = localStorage.getItem('show-' + k) !== '0';
@@ -37,7 +44,7 @@ async function canto(index, n, c) {
   const k = index.find((x) => x.kanda === n);
   if (!k) return kanda(index, n);
   const f = `${n}-${k.slug}.json`;
-  const [sa, en, cantos, notes] = await Promise.all(['sa', 'en', 'cantos', 'notes'].map((d) => get(`data/${d}/${f}`)));
+  const [sa, en, cantos, notes, text] = await Promise.all(['sa', 'en', 'cantos', 'notes', script].map((d) => get(`data/${d}/${f}`)));
   const at = cantos.findIndex((x) => String(x.canto) === c);
   const info = cantos[at];
   if (!info) { app.innerHTML = '<p>No such canto.</p>'; return; }
@@ -55,7 +62,7 @@ async function canto(index, n, c) {
   let bi = 0;
   for (const v of verses) {
     while (bi < blocks.length && blocks[bi].r[1] < v) html += `<div class="block">${enHtml(blocks[bi++])}</div>`;
-    html += `<div class="block" id="v${v}"><div class="verse-sa">${esc(sa[pre + v]).replace(/॥\s*$/, `॥ <span class="num">${DEV(v)}</span> ॥`)}</div>`;
+    html += `<div class="block" id="v${v}"><div class="verse-sa">${esc(text[pre + v]).replace(/(॥|\|\|)\s*$/, (m, bar) => `${bar} <span class="num">${NUM[script](v)}</span> ${bar}`)}</div>`;
     while (bi < blocks.length && blocks[bi].r[1] === v) html += enHtml(blocks[bi++]);
     html += '</div>';
   }

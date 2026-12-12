@@ -25,3 +25,5 @@ Open: Sundara 5 problems (5.1 verse 154/165, 5.37.1, 5.58 69/100), Yuddha 11, Ut
 2026-12-12: All seven kandas read: 648 cantos (the book's 645 numbered cantos plus interpolated 3.56a, 7.59a, 7.59b), 23,700 Sanskrit verses, 18,906 English blocks, every check passing. Number misprints handled in tools/parse_book.py (EN_FIX, SA_FIX) and listed in OVERRIDES.md. Site shows kanda closing lines and English blocks that have no Sanskrit in the book.
 Pages: the GitHub API path for Pages is refused here; Vinayak to switch it on in Settings > Pages (main, root).
 Next: verify interpolated labels in Uttara, spot-check pages from each later kanda against images, then Kannada/IAST script versions per the plan.
+
+2026-12-12: Kannada and IAST versions written letter for letter (tools/transliterate.py; OM becomes ಓಂ in Kannada, daṇḍas kept, IAST | and ||). Site has a script choice: देवनागरी, ಕನ್ನಡ, IAST.

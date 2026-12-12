@@ -8,6 +8,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 |---|---|
 | `Valmiki Ramayana.pdf` | The source book |
 | `data/sa/N-kanda.json` | Sanskrit verses, keyed `kanda.canto.verse` (for example `1.1.1`); the two half-lines are separated by a line break |
+| `data/kn/N-kanda.json`, `data/iast/N-kanda.json` | The same Sanskrit verses in Kannada script and in IAST, made letter for letter by `tools/transliterate.py` |
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
@@ -27,6 +28,7 @@ The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit 
 4. `tools/parse_book.py` splits each kanda into cantos, verses, English blocks, headings, closing lines and footnotes.
 5. `tools/check_cantos.py` checks that verse numbers run 1..N, that every Sanskrit verse has exactly one English block and that each closing line names its own canto.
 6. `tools/export_data.py` writes the `data/` files.
+7. `tools/transliterate.py` writes the Kannada and IAST versions, and `tools/build_index.py` writes `data/index.json` for the site.
 
 ## Kandas
 

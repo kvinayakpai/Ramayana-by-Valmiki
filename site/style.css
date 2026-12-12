@@ -1,7 +1,10 @@
 :root { --ink:#222; --muted:#6b6257; --accent:#8a3b12; --paper:#fbf8f2; --rule:#e4dccd; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Serif", Georgia, serif; line-height:1.6; }
-.sa, .verse-sa, .heading-sa, .colophon-sa { font-family:"Noto Serif Devanagari", serif; }
+.sa, .verse-sa, .heading-sa, .colophon-sa { font-family:"Noto Serif Devanagari", "Noto Serif Kannada", serif; }
+.script-kn .verse-sa { font-family:"Noto Serif Kannada", serif; }
+.script-iast .verse-sa { font-family:"Noto Serif", serif; font-size:1.05rem; }
+.tools select { font:inherit; font-size:.9rem; }
 .top { position:sticky; top:0; background:var(--paper); border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; align-items:center; padding:.6rem 1rem; z-index:2; flex-wrap:wrap; gap:.5rem; }
 .brand { text-decoration:none; color:var(--accent); display:flex; flex-direction:column; }
 .brand .sa { font-size:1.15rem; font-weight:600; }
