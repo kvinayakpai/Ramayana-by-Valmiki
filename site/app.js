@@ -40,7 +40,40 @@ async function kanda(index, n) {
 
 function rangeKeyParts(key) { const last = key.split('.').pop(); const [a, b] = last.split('-').map(Number); return [a, b || a]; }
 
-async function canto(index, n, c) {
+const base = (t) => t.normalize('NFD')[0].toUpperCase();
+
+async function names(index, which) {
+  const all = await get('data/names.json');
+  const keys = Object.keys(all);
+  if (!which) {
+    const groups = {};
+    for (const t of keys) (groups[base(t)] = groups[base(t)] || []).push(t);
+    const letters = Object.keys(groups).sort();
+    app.innerHTML = '<p class="crumbs"><a href="#/">Kāṇḍas</a></p><h1>Index of names</h1>' +
+      '<p class="meta">Names as the book\'s English prints them, each with the verses where it appears. Spellings are kept exactly as printed, so one name can appear under more than one spelling.</p>' +
+      '<p class="letters">' + letters.map((l) => `<a href="#/names" data-l="${l}">${l}</a>`).join(' ') + '</p>' +
+      '<input id="name-filter" class="name-filter" placeholder="Find a name" aria-label="Find a name">' +
+      letters.map((l) => `<h2 id="l-${l}">${l}</h2><ul class="names">` + groups[l].map((t) => `<li data-n="${esc(t.toLowerCase())}"><a href="#/names/${encodeURIComponent(t)}">${esc(t)}</a> <span class="meta">${all[t].length}</span></li>`).join('') + '</ul>').join('');
+    for (const a of app.querySelectorAll('.letters a')) a.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('l-' + a.dataset.l).scrollIntoView(); });
+    const box = document.getElementById('name-filter');
+    box.addEventListener('input', () => { const q = box.value.trim().toLowerCase(); for (const li of app.querySelectorAll('.names li')) li.hidden = !!q && !li.dataset.n.includes(q); });
+    return;
+  }
+  const places = all[which];
+  if (!places) { app.innerHTML = '<p>No such name in the index.</p><p><a href="#/names">Index of names</a></p>'; return; }
+  const byCanto = new Map();
+  for (const key of places) { const [kn, c, v] = key.split('.'); const id = kn + '.' + c; if (!byCanto.has(id)) byCanto.set(id, []); byCanto.get(id).push(v); }
+  const kname = Object.fromEntries(index.map((k) => [String(k.kanda), k.name_en]));
+  let html = `<p class="crumbs"><a href="#/">Kāṇḍas</a> › <a href="#/names">Index of names</a></p><h1>${esc(which)}</h1><p class="meta">${places.length} places</p><ul class="places">`;
+  for (const [id, vs] of byCanto) {
+    const [kn, c] = id.split('.');
+    html += `<li><span>${kname[kn]} ${c}:</span> ` + vs.map((v) => `<a href="#/${kn}/${c}/${v.split('-')[0]}">${v.replace('-', '–')}</a>`).join(', ') + '</li>';
+  }
+  app.innerHTML = html + '</ul>';
+  window.scrollTo(0, 0);
+}
+
+async function canto(index, n, c, at_v) {
   const k = index.find((x) => x.kanda === n);
   if (!k) return kanda(index, n);
   const f = `${n}-${k.slug}.json`;
@@ -74,17 +107,19 @@ async function canto(index, n, c) {
   const prev = cantos[at - 1], next = cantos[at + 1];
   html += `<div class="pager"><span>${prev ? `<a href="#/${n}/${prev.canto}">‹ ${esc(prev.heading_en)}</a>` : ''}</span><span>${next ? `<a href="#/${n}/${next.canto}">${esc(next.heading_en)} ›</a>` : ''}</span></div>`;
   app.innerHTML = html;
-  window.scrollTo(0, 0);
+  const target = at_v && (document.getElementById('v' + at_v) || [...app.querySelectorAll('.block[id]')].filter((b) => Number(b.id.slice(1)) <= Number(at_v)).pop());
+  if (target) { target.classList.add('target'); target.scrollIntoView(); } else window.scrollTo(0, 0);
 }
 
 async function route() {
   try {
     const index = await get('data/index.json');
-    const [ns, c] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const [ns, c, v] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (ns === 'names') return names(index, c && decodeURIComponent(c));
     const n = Number(ns);
     if (!n) return home(index);
     if (!c) return kanda(index, n);
-    return canto(index, n, c);
+    return canto(index, n, c, v);
   } catch (e) { app.innerHTML = '<p>Could not load the text.</p>'; console.error(e); }
 }
 window.addEventListener('hashchange', route);

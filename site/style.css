@@ -38,3 +38,14 @@ a { color:var(--accent); }
 .hide-sa .verse-sa { display:none; }
 .hide-en .verse-en { display:none; }
 .foot { text-align:center; font-size:.8rem; color:var(--muted); padding:1rem; border-top:1px solid var(--rule); }
+
+/* index of names */
+.names-link { margin-right: .8rem; }
+.letters a { display: inline-block; padding: .1rem .35rem; }
+.name-filter { width: 100%; max-width: 22rem; padding: .4rem .6rem; margin: .5rem 0 1rem; font: inherit; }
+ul.names { columns: 14rem; list-style: none; padding: 0; }
+ul.names li { break-inside: avoid; padding: .1rem 0; }
+ul.places { list-style: none; padding: 0; }
+ul.places li { padding: .25rem 0; line-height: 1.7; }
+ul.places li span { color: #666; }
+.block.target { background: rgba(200, 160, 60, .15); border-radius: 4px; }

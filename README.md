@@ -14,6 +14,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
 | `index.html`, `site/` | The reading site: open `index.html` through any web server; it reads `data/` and shows each canto verse by verse |
 | `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
+| `data/names.json` | Index of names: each name as the book's English prints it, with the English blocks where it appears, made by `tools/build_names.py` |
 | `tools/` | The scripts that read the book (see below) |
 | `_state.txt` | Where the work stands |
 | `OVERRIDES.md` | Every hand correction, with date and exact words |
@@ -29,6 +30,7 @@ The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit 
 5. `tools/check_cantos.py` checks that verse numbers run 1..N, that every Sanskrit verse has exactly one English block and that each closing line names its own canto.
 6. `tools/export_data.py` writes the `data/` files.
 7. `tools/transliterate.py` writes the Kannada and IAST versions, and `tools/build_index.py` writes `data/index.json` for the site.
+8. `tools/build_names.py` writes the index of names. A word counts as a name when the book never prints it in lower case and it either has a diacritic or is capitalised mid-sentence at least three times; a short list of ordinary English words is left out. Spellings are not merged.
 
 ## Kandas
 
