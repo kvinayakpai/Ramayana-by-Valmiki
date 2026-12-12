@@ -27,3 +27,7 @@ Pages: the GitHub API path for Pages is refused here; Vinayak to switch it on in
 Next: verify interpolated labels in Uttara, spot-check pages from each later kanda against images, then Kannada/IAST script versions per the plan.
 
 2026-12-12: Kannada and IAST versions written letter for letter (tools/transliterate.py; OM becomes ಓಂ in Kannada, daṇḍas kept, IAST | and ||). Site has a script choice: देवनागरी, ಕನ್ನಡ, IAST.
+
+2026-12-12: Index of names (tools/build_names.py, data/names.json, 1,733 names). New viewer like the Tatva Jalam Bhagavadgita viewer (viewer.html); index.html opens it.
+Proofread pass 1: tools/proofread.py traces all 167,365 printed lines of pp.59-2303 into the data. Only the kanda title pages, Part II front matter (pp.1169-1192) and the look-alike number on p.1425 are not in the data, as expected. Letter check of every Sanskrit verse found the long ṝ problem (fixed in the decoder, 62 verses) and three single misreadings (OVERRIDES.md). After the fixes the letter check finds nothing.
+Next: English letter check (odd characters, spelling variants of names against the page), sampled page images per kanda.

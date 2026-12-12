@@ -91,6 +91,7 @@ class Syl:
 
 def decode(s, unknown=None):
     s = re.sub('([ÁÌÏ®]) +(¢)(.)', r'\1\3\2', s)
+    s = re.sub('Î +Î', 'ÎÎ', s)     # the two halves of ॄ, sometimes set apart (भ्रातॄंश्च, p.1758)
     out = []        # list of Syl or literal strings
     pend = None     # pending pre-base sign (reph flag, mod)
     cur = None
@@ -137,6 +138,9 @@ def decode(s, unknown=None):
                 cur.cons = cur.cons[:-1]          # the stem completes the half form
                 if val == 'ो': cur.vow += 'े'
                 elif val == 'ौ': cur.vow += 'ै'
+                continue
+            if val == 'ृ' and cur.vow.endswith('ृ'):
+                cur.vow = cur.vow[:-1] + 'ॄ'      # the book prints the long ṝ-sign as two ṛ-signs (भ्रातॄन्)
                 continue
             if cur.vow.endswith(val):
                 continue                          # doubled sign in the text layer

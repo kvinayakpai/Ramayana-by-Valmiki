@@ -19,6 +19,30 @@ LOOKALIKE = str.maketrans('lIO', '110')     # the book sometimes sets (l00) or (
 # keyed by (page, printed number, which print of that number on the page); the value may be a range
 EN_FIX = {(1422, '99', 1): '69', (1883, '35', 2): '36', (1572, '8', 1): '7-8'}
 
+def merge_lone_marks(page):
+    """A lone ṛ-sign set a little below a Sanskrit line is the second half of a long ṝ in that line
+    (भर्तॄन् p.591, भ्रातॄणां p.1342 and p.1407, भ्रातॄन् p.1742 and p.2284): join it to the ṛ-sign nearest it."""
+    lines = page['lines']
+    lone = [l for l in lines if l['fam'] == 'sa' and l['text'].strip() == 'Î']
+    for m in lone:
+        x = m['x0']
+        near = [l for l in lines if l is not m and l['fam'] == 'sa' and 'Î' in l['text'] and 0 < l['y'] - m['y'] <= 8
+                and l['x0'] - 2 <= x <= l['x1'] + 2]
+        if not near: continue
+        l = min(near, key=lambda l: l['y'] - m['y'])
+        t = l['text']; want = (x - l['x0']) / max(1.0, l['x1'] - l['x0']) * len(t)
+        i = min((i for i, c in enumerate(t) if c == 'Î'), key=lambda i: abs(i - want))
+        l['text'] = t[:i + 1] + 'Î' + t[i + 1:]
+        lines.remove(m)
+    return page
+
+# Single misreadings of the text layer, fixed by hand against the page: see OVERRIDES.md
+SA_TEXT_FIX = {
+    '1.5.8': ('मुक्तपुष्पावकीेर्णेन', 'मुक्तपुष्पावकीर्णेन'),          # p.81
+    '1.46.colophon': ('षट्चत्वारिशंः', 'षट्चत्वारिंशः'),               # p.201
+    '6.68.19': ('भ्रातॄ न्', 'भ्रातॄन्'),                                # p.1742: a stray space in the text layer
+}
+
 def reading_order(page):
     lines = [l for l in page['lines'] if not (l['y'] > 650)]   # running header and page number
     full = sorted([l for l in lines if l['col'] == 2], key=lambda l: -l['y'])
@@ -108,7 +132,7 @@ def parse(dump, first, last, kanda):
                    verses_sa={}, verses_en={}, verse_pages={}, colophon_sa='', colophon_en=[], notes=[], page_end=page)
         cantos.append(cur)
     for p in range(first, last + 1):
-        page = json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8'))
+        page = merge_lone_marks(json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8')))
         base = {}
         for l in page['lines']:
             if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
@@ -218,6 +242,15 @@ def parse(dump, first, last, kanda):
                 continue
     if sa_buf: issues.append('Sanskrit lines left without a verse number at the end: %r' % sa_buf)
     if en_buf: issues.append('English lines left without a verse number at the end: %r' % en_buf[:3])
+    for c in cantos:
+        for key, (a, b) in SA_TEXT_FIX.items():
+            k, cn, v = key.split('.')
+            if int(k) != kanda or str(c['canto']) != cn: continue
+            if v == 'colophon':
+                assert a in c['colophon_sa'], key; c['colophon_sa'] = c['colophon_sa'].replace(a, b)
+            else:
+                vs = c['verses_sa']; vk = key
+                assert a in vs[vk], key; vs[vk] = vs[vk].replace(a, b)
     return cantos, issues
 
 if __name__ == '__main__':
