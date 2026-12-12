@@ -104,10 +104,12 @@ def decode(s, unknown=None):
             if pend[1]: cur.mods += pend[1]
             pend = None
         return cur
+    last = None     # kind of the previous glyph token
     for ch in s:
         kind, val = G.get(ch, ('?', ch))
         if kind == 'B':
             continue
+        prev, last = last, kind
         if kind == '?':
             if unknown is not None: unknown.append(ch)
             out.append('⁇' + ch); cur = None; continue
@@ -126,6 +128,8 @@ def decode(s, unknown=None):
                 new().cons = H + val
             elif cur.cons.endswith(H):
                 cur.cons += val
+                if prev == 'A' and val == 'र':
+                    cur.cons += H     # a half glyph with the र-stroke stays half: ग्र् + य = ग्र्य (ऐकाग्र्यं, p.163)
             else:
                 cur.cons += H + val
         elif kind == 'K':
