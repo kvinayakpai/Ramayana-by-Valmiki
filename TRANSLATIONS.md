@@ -17,4 +17,4 @@ native reader yet, and the site says so above every translated canto.
 
 | Kāṇḍa | Cantos done |
 |---|---|
-| Bālakāṇḍa | 2 of 77 |
+| Bālakāṇḍa | 4 of 77 |
