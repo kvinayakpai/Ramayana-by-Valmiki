@@ -132,9 +132,19 @@ Misprints kept as printed, since the data follows the page:
 - The English of 7.38.17 (p.2151) prints an asterisk after "coronation" with no footnote on the page.
 - The English of 7.88.6 (p.2258) prints "The feminine bea She…chesters", and that of 7.88.17 (p.2259) prints "faminine".
 
-## Open items
+## Footnotes checked for the canto they are filed under
 
+All 238 footnotes were checked to sit within the pages of the canto they are filed under. The 22 that fall on a page shared by two cantos were each matched to the line that carries their mark. Two were filed under the wrong canto and are moved:
+
+- p.871: the note on the interpolated canto is marked on its heading, "An Interpolated Canto*", so it belongs to 3.56a, not 3.56. `parse_book.py` now attaches a starred note to a canto heading that carries the star.
+- p.1220: the note on entering a city without passing through the gate glosses 5.4.1–2. The page prints no star in the text, so the note had gone to the end of canto 5.3. It is moved to 5.4 (NOTE_CANTO_FIX).
+
+The numbered footnotes on pp. 286 and 503 were checked against their pages and match.
+
+## What the page-by-page check covered
+
+Every page from p.59 to p.2303 was compared against its page image for the Sanskrit verses, canto headings, colophons and footnotes. The English was read on the same pages, and the differences found are listed above; it was not compared word by word.
+
+Kept as printed:
 - 6.36.20 (p.1587): the foot line, noted above.
-- The numbered-item footnotes on pp. 286 and 503 have not been checked against their pages.
-- Numbered footnotes have not been checked for being filed under the wrong canto.
-- Three footnotes have an extra space after "—", and the footnote on p.1327 keeps a space before a daṇḍa (cosmetic).
+- Sanskrit quotations inside footnotes keep the wide word gaps of the justified print, including a space before a daṇḍa (for example p.1327); the site shows them as single spaces.

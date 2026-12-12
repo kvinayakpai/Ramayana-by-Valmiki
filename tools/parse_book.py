@@ -137,6 +137,9 @@ NOTE_TEXT_FIX = {
 # Footnotes set in two columns; page -> x where the right column starts. Read the left column, then the right,
 # so a row's two halves do not run together (pp.1326–1327: the numbered physiognomy verses under 5.35).
 NOTE_TWO_COL = {1326: 220, 1327: 220}
+# Starred footnotes whose star the page does not print; page -> canto the note belongs to, checked against the page
+# image: p.1220's note on entering without passing through the gate glosses 5.4.1-2, not the end of canto 3
+NOTE_CANTO_FIX = {1220: 4}
 # English blocks whose printed punctuation the text layer leaves out; key -> (old, new), checked against the page image
 EN_TEXT_FIX = {
     '2.91.11': ('द्विः परिमृज्य the sage', 'द्विः परिमृज्य, the sage'),      # p.614: comma after the inline Sanskrit
@@ -336,7 +339,10 @@ def parse(dump, first, last, kanda):
             if state.get('after_heading') and cur is not None and l['fam'] == 'en' and l['col'] == 2 and l['y'] < 650:
                 t = clean(unbold(l['text'])).strip()
                 if re.match(r'(An )?(Interpolated )?Canto\b', t):
-                    cur['heading_en'] = t; state['after_heading'] = False; state['in_title'] = True; continue
+                    cur['heading_en'] = t; state['after_heading'] = False; state['in_title'] = True
+                    if star_pending and '*' in t:   # the star sits on the heading, e.g. "An Interpolated Canto*" (p.871)
+                        cur['notes'] += star_pending; star_pending = []
+                    continue
             if k in ('sa_verse', 'en_text') and l['col'] in (0, 1):
                 state['after_heading'] = False
             if state.get('in_title') and cur is not None:
@@ -383,7 +389,10 @@ def parse(dump, first, last, kanda):
                 if k in ('sa_verse', 'en_text') and l['col'] in (0, 1) and '*' in l['text']:
                     cur['notes'] += star_pending; star_pending = []
             if k == 'en_canto':
-                cur['heading_en'] = clean(unbold(l['text'])); state['in_title'] = True; continue
+                cur['heading_en'] = clean(unbold(l['text'])); state['in_title'] = True
+                if star_pending and '*' in cur['heading_en']:
+                    cur['notes'] += star_pending; star_pending = []
+                continue
             if k == 'en_title' and cur['colophon_en']:
                 cur['colophon_en'].append(clean(l['text'])); continue   # second line of a colophon set in the title size
             if k == 'en_title':
@@ -439,6 +448,13 @@ def parse(dump, first, last, kanda):
                 continue
     if star_pending:
         (star_target or cur)['notes'] += star_pending
+    for pg, n in NOTE_CANTO_FIX.items():
+        if first <= pg <= last:
+            moved = [x for c_ in cantos for x in c_['notes'] if x.get('page') == pg]
+            for c_ in cantos:
+                c_['notes'] = [x for x in c_['notes'] if x.get('page') != pg]
+            tgt = [c_ for c_ in cantos if c_['canto'] == n][0]
+            tgt['notes'] = sorted(tgt['notes'] + moved, key=lambda x: x.get('page', 0))
     if sa_buf: issues.append('Sanskrit lines left without a verse number at the end: %r' % sa_buf)
     if en_buf: issues.append('English lines left without a verse number at the end: %r' % en_buf[:3])
     for c in cantos:
