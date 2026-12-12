@@ -160,6 +160,17 @@ def unbold(s):
     """Headings are printed with five overlapping copies of each letter; keep one."""
     return re.sub(r'(.)\1{4}', r'\1', s)
 
+def note_punct(page):
+    """p.670: a full stop that ends a footnote is set in the text size and lands in the text layer as its own line,
+    so the site put it at the start of the next verse's English and left the footnote without it.
+    Give such a lone stop or comma the footnote size when it sits on a footnote row right after a footnote line."""
+    notes = [l for l in page['lines'] if l['y'] <= 650 and kind(l) in ('sa_note', 'en_note')]
+    for l in page['lines']:
+        if l['fam'] == 'en' and l['y'] <= 650 and l['text'].strip() in ('.', ',', ';') and kind(l) == 'en_text' \
+                and any(abs(n['y'] - l['y']) <= 2.5 and 0 <= l['x0'] - n.get('x1', n['x0']) <= 2 for n in notes):
+            l['size'] = 10.0
+    return page
+
 def page_notes(page):
     """Footnote lines of a page, rebuilt row by row so Sanskrit quotations sit inside their English sentence."""
     items = []
@@ -278,6 +289,7 @@ def parse(dump, first, last, kanda):
         for l in page['lines']:
             if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
                 base[l['col']] = min(base.get(l['col'], 1e9), l['x0'])
+        page = note_punct(page)
         notes_here = page_notes(page)
         for l in reading_order(page):
             k = kind(l)

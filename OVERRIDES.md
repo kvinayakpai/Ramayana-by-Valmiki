@@ -71,12 +71,13 @@ The page-by-page proofread of the Sanskrit against the page images has covered e
 
 ## Page-by-page proofread, Ayodhyākāṇḍa (in progress)
 
-Checked so far: pp. 283–654. Findings:
+Checked so far: pp. 283–670. Findings:
 
 - p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); so does p.368, 2.20.18 (कृसरं तथा), and p.482, 2.52.11 (बध्वा च धन्विनौ), a tightly set line the gap search below missed; restored (SA_TEXT_FIX).
 - p.598, 2.85.13: the text layer sets the reph of कीर्ति before the long i (र्कीति); restored as printed, कीर्तिर्लोकाननु (SA_TEXT_FIX).
 - p.614, 2.91.11 (English): the comma the print sets after the inline Sanskrit द्विः परिमृज्य is missing from the text layer; restored (EN_TEXT_FIX).
 - p.650 footnotes 2 and 3: the print sets word spaces the text layer lacks (परेभ्यो राजवल्लभात्, मानी चाप्यवमानितः); restored (NOTE_TEXT_FIX). A search of every page for the same gap in footnote-size Sanskrit is running.
+- p.670: the full stop that ends the footnote is set in the text size, so the site had moved it to the start of the English of 2.106.20 and left the footnote without it; such a stop on a footnote row is now read as part of the footnote. A search of every page found no other case.
 - The Kannada-script and IAST copies of the Sanskrit (data/kn, data/iast) are now rebuilt from data/sa after every fix, so the earlier word-space and danda fixes reach them too.
 - A search of the character positions on every page for wide gaps inside a Sanskrit line, where the data has no space, found 17 more verses whose print sets a word space the text layer lacks; each was checked against its page image and restored (SA_TEXT_FIX): 2.91.66 p619, 5.1.159 p1206, 5.2.41 p1214, 5.12.9 p1251, 5.17.12 p1271, 5.30.13 p1311, 5.51.37 p1392, 5.65.16 p1450, 6.22.66 p1537, 6.34.11 p1580, 6.35.24 p1584 (two spaces), 6.50.38 p1642, 6.66.21 p1720, 7.18.10 p2070, 7.25.48 p2097, 7.80.16 p2244, 7.88.20 p2259. This search covers word spaces only and is not a proofread of those pages; धिङ्मन्निमित्तोऽयं (p1863) is one word in print and is left as is.
 - p.353, 2.16.2: the danda at the end of the verse's first line sits at the column's right edge, and the text layer filed it in the next column, so 2.16.2 lacked it and 2.16.6 opened with a stray danda. A search of every verse for the same pattern found two more (p.695, 2.114.2 and 2.114.6; p.715, 3.1.7 and 3.1.9); all three are corrected (SA_TEXT_FIX). The search also found 6.28.40 on p.1560 without that danda; the print has none there, so it is left as printed.
