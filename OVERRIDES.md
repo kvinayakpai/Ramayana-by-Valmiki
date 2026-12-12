@@ -24,7 +24,7 @@ Every place where the published text differs from the book's text layer, with th
 - Short ranges such as "(133-34)" at 6.59 are read as 133 to 134.
 - A few verses are printed on a single line (for example 2.113.25 and 3.2.9); `tools/check_cantos.py` lists them as notes.
 
-## Sanskrit letters fixed after the proofread (2026-12-12)
+## Sanskrit letters fixed after the line trace and letter check (2026-12-12)
 
 - **Long ṝ (ॄ):** the book prints the long ṝ-sign as two ṛ-signs. The decoder used to drop the second as a doubled sign, so words like भ्रातॄन्, पितॄणां, मातॄः read with a short ṛ. `tools/decode_sanskrit.py` now joins the two into ॄ, also when the text layer puts a space between them (भ्रातॄंश्च, p.1758). Where the second sign sits as a line of its own just below the word, `merge_lone_marks` in `tools/parse_book.py` joins it to that word (pp. 591, 1342, 1407, 1742, 2284). 62 verses and one footnote (the root शॄ, p.340) changed; each was checked to be a form with ॄ, and pp. 591, 1342, 1742, 1758 and 2284 were checked on the page.
 - **1.5.8** (p.81): the text layer has a stray e-sign; the page reads मुक्तपुष्पावकीर्णेन.
@@ -33,7 +33,7 @@ Every place where the published text differs from the book's text layer, with th
 
 These are in `SA_TEXT_FIX` in `tools/parse_book.py`.
 
-## English letters fixed after the proofread (2026-12-12)
+## English letters fixed after the line trace and letter check (2026-12-12)
 
 - The book's font prints the dot above (ṁ, as in Siṁhikā, Saṁhitā, OṀ) with its own glyphs. They were being read as the dot below (ṃ). They now read ṁ and Ṁ, as printed (checked on pp. 75, 248 and 1776; the dot-below ṃ, as in Vidyuddaṃṣṭra, is a different glyph and stays ṃ).
 - A capital with a dot below (Ṭ in Ṭiṭṭibha, p. 498) was printed as a mark followed by the letter; it now reads Ṭ. Two stray copies of that mark (pp. 1899, 2281) are dropped.
