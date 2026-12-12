@@ -89,4 +89,4 @@ All pages checked, pp. 283–714 (14 fixes). Findings:
 
 ## Page-by-page proofread, Araṇyakāṇḍa
 
-Checked so far: pp. 715–726 (1 fix, p.726 3.5.33, listed under Ayodhyākāṇḍa above).
+Checked so far: pp. 715–858 (1 fix, p.726 3.5.33, listed under Ayodhyākāṇḍa above).
