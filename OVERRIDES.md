@@ -58,3 +58,6 @@ The full proofread of the Sanskrit against the page images has started; pages 59
 - **Quote marks in the Sanskrit font** (pp. 89, 105, 209, 1163 and 1923 checked): the Sanskrit font prints its two quote characters as single quotes, ‘…’. They had been read as double quotes. Every Sanskrit quotation in a footnote or inside the English now reads with single quotes, as printed; ‘‘चतुश्शता … ’’ on p. 89 is printed with two of them.
 - **Dotted ellipses in two footnote quotations** (p. 105 “निधाय ...... दृषद्भिरभिहन्यात्”, p. 209 “मधुपर्कः ........... ॥”): the dots are set slightly above the line and had been dropped. `page_notes` in `tools/parse_book.py` now puts them back in place, and the Sanskrit, Hindi and Kannada drafts of the two notes carry them too.
 - Left as printed: अङ्गलीयक (p. 75), निविष्ट (p. 81), ब्राह्मणाञ्छ्रत (p. 91), विचिन्त्यच (p. 96), प्रतिगृह्यं च (p. 97), तातप्यमानस्य (p. 99), and the spacing in यज्ञ भूमिर्विधीयताम् (p. 89).
+
+- p.149, 1.28.6: the print sets a word space between महानाभौ and दुन्दुनाभस्वनाभकौ that the PDF text layer lacks; restored (SA_TEXT_FIX).
+- Left as printed (pp. 112-157): एतच्छ्रत्वा p112, देवान्सगन्धर्वान् p113, राजार्षिशब्देन p125, जगद् सर्वं p131, समरूद्गणम् p136, पश्चादर्कुर्वन् p137, कौसिकस्येति p143, ववनमब्रवीत् p145, दद्मि p147.

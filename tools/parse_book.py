@@ -77,6 +77,7 @@ def merge_inline_sa(page):
 SA_TEXT_FIX = {
     '1.5.8': ('मुक्तपुष्पावकीेर्णेन', 'मुक्तपुष्पावकीर्णेन'),          # p.81
     '1.46.colophon': ('षट्चत्वारिशंः', 'षट्चत्वारिंशः'),               # p.201
+    '1.28.6': ('महानाभौदुन्दुनाभ', 'महानाभौ दुन्दुनाभ'),               # p.149: the print sets a word space the text layer lacks
     '6.68.19': ('भ्रातॄ न्', 'भ्रातॄन्'),                                # p.1742: a stray space in the text layer
 }
 
