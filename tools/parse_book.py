@@ -99,6 +99,7 @@ SA_TEXT_FIX = {
     '7.80.16': ('बलाद्बली।', 'बलाद् बली।'),   # p.2244 word space
     '7.88.20': ('निशम्यच।', 'निशम्य च।'),   # p.2259 word space
     '2.52.11': ('बध्वा चधन्विनौ', 'बध्वा च धन्विनौ'),   # p.482 word space
+    '2.85.13': ('ते र्कीतिर्लोकाननु', 'ते कीर्तिर्लोकाननु'),            # p.598: the text layer puts the reph before the long i of कीर्ति
     '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
     '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
     '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column
