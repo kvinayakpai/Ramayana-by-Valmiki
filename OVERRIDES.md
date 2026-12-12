@@ -55,7 +55,7 @@ Two of those places had the English word that the book prints between two Sanskr
 
 ## Page-by-page proofread, Bālakāṇḍa (2026-12-12)
 
-The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa through Yuddhakāṇḍa, pp. 59–2011 (see the sections below). Uttarakāṇḍa, pp. 2012–2303, is still to be proofread. Findings:
+The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa through Uttarakāṇḍa, pp. 59–2303 (see the sections below). The open items listed at the end of this file are still to be checked. Findings:
 
 - **Quote marks in the Sanskrit font** (pp. 89, 105, 209, 1163 and 1923 checked): the Sanskrit font prints its two quote characters as single quotes, ‘…’. They had been read as double quotes. Every Sanskrit quotation in a footnote or inside the English now reads with single quotes, as printed; ‘‘चतुश्शता … ’’ on p. 89 is printed with two of them.
 - **Dotted ellipses in two footnote quotations** (p. 105 “निधाय ...... दृषद्भिरभिहन्यात्”, p. 209 “मधुपर्कः ........... ॥”): the dots are set slightly above the line and had been dropped. `page_notes` in `tools/parse_book.py` now puts them back in place, and the Sanskrit, Hindi and Kannada drafts of the two notes carry them too.
@@ -121,4 +121,20 @@ Left as printed, open: 6.36.20 (p.1587) is the last line on its page and lacks t
 
 ## Page-by-page proofread, Uttarakāṇḍa
 
-Checked so far: pp. 2012–2158 (cantos 1–41 to verse 18). No differences in the verses so far. Printed forms kept as they stand, each checked on a close crop: रथोष्ट्रश्च (7.6.48, p.2030), प्रीतिधर्मश्चैवानुपालितः (7.11.25, p.2048), अन्वेष्वपि (7.18.6, p.2070), प्रव्यथिताः लोकाः (7.28.15, p.2108), हितवत्संनिभं (7.31.18, p.2120). The English of 7.38.17 (p.2151) prints an asterisk after "coronation" with no footnote on the page; it is kept as printed.
+Checked: every page, pp. 2012–2303 (cantos 1–111, with the interpolated cantos 59a and 59b). The Sanskrit verses, canto headings, colophons and footnotes were compared against the page images. Findings:
+
+- 7.76.45 (p.2237): the page prints a word space in स प्रजाः that the text layer lacks; restored (SA_TEXT_FIX).
+
+Printed forms kept as they stand, each checked on a close crop: रथोष्ट्रश्च (7.6.48, p.2030), प्रीतिधर्मश्चैवानुपालितः (7.11.25, p.2048), अन्वेष्वपि (7.18.6, p.2070), प्रव्यथिताः लोकाः (7.28.15, p.2108), हितवत्संनिभं (7.31.18, p.2120), शिवमित्यब्रवीद्हृष्टो (7.46.19, p.2169).
+
+Misprints kept as printed, since the data follows the page:
+- The English heading on p.2168 reads "Canto LVI" for canto 46, and the one on p.2262 reads "Canto LXXXX" for canto 90.
+- The English of 7.38.17 (p.2151) prints an asterisk after "coronation" with no footnote on the page.
+- The English of 7.88.6 (p.2258) prints "The feminine bea She…chesters", and that of 7.88.17 (p.2259) prints "faminine".
+
+## Open items
+
+- 6.36.20 (p.1587): the foot line, noted above.
+- The numbered-item footnotes on pp. 286 and 503 have not been checked against their pages.
+- Numbered footnotes have not been checked for being filed under the wrong canto.
+- Three footnotes have an extra space after "—", and the footnote on p.1327 keeps a space before a daṇḍa (cosmetic).
