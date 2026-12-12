@@ -106,6 +106,15 @@ SA_TEXT_FIX = {
     '4.12.41': ('श्रीमाल्लँतया', 'श्रीमाँल्लतया'),                        # p.979: as p.415
     '6.117.23': ('त्रील्लोँकान्', 'त्रीँल्लोकान्'),                        # p.1963: as p.415
     '6.126.48': ('सर्वाल्लोँकान्', 'सर्वाँल्लोकान्'),                      # p.1994: as p.415
+    # Anusvara after the i-sign: the text layer has the i-sign glyph followed by the anusvara
+    # glyph, which the decoder placed before the consonant (zoom-checked; book-wide search, 7 cases).
+    '3.55.23': ('बुंद्धि', 'बुद्धिं'),  # p.866
+    '4.2.18': ('नह्यबुंद्धि', 'नह्यबुद्धिं'),  # p.941
+    '4.2.28': ('बुंद्धि', 'बुद्धिं'),  # p.942
+    '4.24.27': ('शरचापपांणि', 'शरचापपाणिं'),  # p.1019
+    '7.15.26': ('ऋंद्धि', 'ऋद्धिं'),  # p.2060
+    '7.18.26': ('पंक्षिस्तवास्मि', 'पक्षिंस्तवास्मि'),  # p.2071
+    '7.26.21': ('सिंद्धि', 'सिद्धिं'),  # p.2099
     '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
     '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
     '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column

@@ -89,4 +89,6 @@ All pages checked, pp. 283–714 (14 fixes). Findings:
 
 ## Page-by-page proofread, Araṇyakāṇḍa
 
-Checked so far: pp. 715–858 (1 fix, p.726 3.5.33, listed under Ayodhyākāṇḍa above).
+Checked so far: pp. 715–866 (2 fixes: p.726 3.5.33, listed under Ayodhyākāṇḍa above, and p.866 3.55.23 below).
+
+- p.866, 3.55.23: the text layer has the i-sign glyph directly followed by the anusvara glyph, and the decoder placed the anusvara before the consonant (बुंद्धि for बुद्धिं, accusative after कृथा). A search of every page's text layer for the same glyph pair found six more (p.941, 4.2.18; p.942, 4.2.28; p.1019, 4.24.27 शरचापपाणिं; p.2060, 7.15.26 ऋद्धिं; p.2071, 7.18.26 पक्षिंस्तवास्मि; p.2099, 7.26.21 सिद्धिं). Each line was checked against its page image and the anusvara restored after the i-sign (SA_TEXT_FIX).
