@@ -15,3 +15,6 @@ Known open points
 - Line-end hyphens in the English are kept as printed.
 
 Balakanda complete: 77 cantos, 2270 Sanskrit verses, 1635 English blocks, 57 footnotes.
+
+2026-12-12: Ayodhyakanda done: 119 cantos, 4304 Sanskrit verses, 3806 English blocks, 0 problems. 2.113.25 is a one-line verse in the book (checked on p.694). Parser now reads long canto titles in any size, accepts the book's 'Thus end', verse numbers like '14)', '(17-19 )', '॥३०' with no closing ॥, and keeps the kanda's closing line apart.
+Next: Aranya (colophon numbers shift from 3.57; 76 cantos found vs 75), Kishkindha (0 problems), Sundara, Yuddha, Uttara.

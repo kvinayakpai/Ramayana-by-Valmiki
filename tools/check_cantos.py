@@ -7,6 +7,9 @@ def expand(k):
     if '-' in last:
         a, b = map(int, last.split('-')); return list(range(a, b + 1))
     return [int(last)]
+# verses that the book itself prints as one line (checked against the page image)
+ONE_LINE_OK = {'2.113.25'}
+
 def check(data):
     probs = []; total = 0
     for c in data['cantos']:
@@ -30,6 +33,8 @@ def check(data):
         m = re.search(r'॥\s*([०-९]+)\s*॥', c['colophon_sa'])
         if not m or int(m.group(1).translate(DEV)) != c['canto']:
             probs.append('%s: Sanskrit colophon number %s' % (tag, m.group(1) if m else 'missing'))
+        short = [k.split('.')[-1] for k, v in c['verses_sa'].items() if '\n' not in v and k not in ONE_LINE_OK]
+        if short: probs.append('%s: Sanskrit verse with a single line %s' % (tag, short[:10]))
         if not c['colophon_en']: probs.append(tag + ': English colophon missing')
         if not c['title_en']: probs.append(tag + ': English title missing')
     return probs, total

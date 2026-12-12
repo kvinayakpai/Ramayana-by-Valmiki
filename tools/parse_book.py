@@ -9,8 +9,8 @@ from decode_sanskrit import decode
 from clean_english import clean
 
 DEV = str.maketrans('०१२३४५६७८९', '0123456789')
-SA_NUM = re.compile(r'॥\s*([०-९]+)\s*॥\s*$')
-EN_NUM = re.compile(r'\((\d+)\s*(?:[-–—ñó]\s*(\d+))?\)\s*[”’]*\s*$')
+SA_NUM = re.compile(r"॥\s*([०-९]+)\s*॥?\s*$")
+EN_NUM = re.compile(r"(?:\(|(?<=\s))(\d+)\s*(?:[-–—ñó]\s*(\d+))?\s*\)\s*[.”’•]*\s*$")
 
 def reading_order(page):
     lines = [l for l in page['lines'] if not (l['y'] > 650)]   # running header and page number
@@ -42,7 +42,7 @@ def kind(l):
         if 12.5 < s <= 13.5 and unbold(t).startswith('Canto'): return 'en_canto'
         if s > 13.5: return 'en_bigtitle'
         if 10.5 <= s <= 11.5:
-            return 'en_colophon' if clean(t).startswith('Thus ends') else 'en_text'
+            return 'en_colophon' if clean(t).startswith('Thus end') else 'en_text'
         if 9.5 <= s < 10.5: return 'en_note'
         if s < 7: return 'mark'
     if l['fam'].startswith('other') and l['size'] < 7: return 'mark'
@@ -107,6 +107,12 @@ def parse(dump, first, last, kanda):
         notes_here = page_notes(page)
         for l in reading_order(page):
             k = kind(l)
+            if state.get('in_title') and cur is not None:
+                if l['fam'] == 'en' and l['col'] == 2 and 10.5 <= l['size'] <= 13.5 and k in ('en_title', 'en_text', 'skip') \
+                        and l['y'] < 650:
+                    cur['title_en'].append(clean(l['text'])); continue
+                if k not in ('skip', 'mark', 'en_note', 'sa_note'):
+                    state['in_title'] = False
             if k == 'en_bigtitle' and cur is not None and not cur['heading_en'] and unbold(l['text']).startswith('Canto'):
                 cur['heading_en'] = clean(unbold(l['text'])); continue
             if k in ('skip', 'mark', 'sa_title', 'en_bigtitle'):
@@ -122,8 +128,8 @@ def parse(dump, first, last, kanda):
             cur['page_end'] = p
             if notes_here:
                 cur['notes'] += notes_here; notes_here = []
-            if k == 'en_canto' or (k == 'en_bigtitle' and False):
-                cur['heading_en'] = clean(unbold(l['text'])); continue
+            if k == 'en_canto':
+                cur['heading_en'] = clean(unbold(l['text'])); state['in_title'] = True; continue
             if k == 'en_title':
                 cur['title_en'].append(clean(l['text'])); continue
             if k == 'sa_colophon':
@@ -135,6 +141,8 @@ def parse(dump, first, last, kanda):
             if k == 'sa_verse':
                 t = re.sub(r'\s+', ' ', decode(l['text'])).strip()
                 if not t: continue
+                if re.match(r'^॥\S*काण्ड\S* सम्पूर्ण\S*॥$', t) and not sa_buf:
+                    cur['kanda_end_sa'] = t; continue      # the line that closes the kanda
                 sa_buf.append(t)
                 m = SA_NUM.search(t)
                 if m:
@@ -147,6 +155,8 @@ def parse(dump, first, last, kanda):
                     cur['verse_pages'][key] = p
                     sa_buf = []
                 continue
+            if k == 'en_text' and re.match(r'(.)\1{4}', l['text']):
+                cur['kanda_end_en'] = clean(unbold(l['text'])); continue
             if k == 'en_text':
                 t = clean(l['text'])
                 if not t: continue
