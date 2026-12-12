@@ -128,8 +128,8 @@ def decode(s, unknown=None):
                 new().cons = H + val
             elif cur.cons.endswith(H):
                 cur.cons += val
-                if prev == 'A' and val == 'र':
-                    cur.cons += H     # a half glyph with the र-stroke stays half: ग्र् + य = ग्र्य (ऐकाग्र्यं, p.163)
+                if prev in ('A', 'K') and val == 'र':
+                    cur.cons += H     # a half glyph, or a virama set before the र-stroke, stays half: ग्र् + य = ग्र्य (ऐकाग्र्यं, p.163; अग्र्याभिः, p.241)
             else:
                 cur.cons += H + val
         elif kind == 'K':
