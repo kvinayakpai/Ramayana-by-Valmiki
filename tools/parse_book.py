@@ -135,6 +135,26 @@ def page_notes(page):
     for y, x, t in items:
         if rows and abs(rows[-1][0] - y) <= 2.5: rows[-1][1].append((x, t))
         else: rows.append([y, [(x, t)]])
+    # A row of dots set a little above a footnote's Sanskrit quotation is the book's ellipsis inside it
+    # (p.105 and p.209): put it back into the row below at its place, not drop it.
+    for l in page['lines']:
+        if l['fam'] != 'sa' or l['y'] > 650 or l['size'] >= 7 or l['text'].strip(' .') or not l['text'].strip(): continue
+        below = [r for r in rows if 0 < l['y'] - r[0] <= 6]
+        if not below: continue
+        r = min(below, key=lambda r: l['y'] - r[0]); dots = l['text'].strip()
+        span = [(i, x) for i, (x, t) in enumerate(r[1]) if x < l['x0'] and x + 4 < l['x0']]
+        hit = None
+        for i, (x, t) in enumerate(r[1]):
+            src = next((m for m in page['lines'] if m['fam'] == 'sa' and abs(m['x0'] - x) < 0.01 and abs(m['y'] - r[0]) <= 2.5), None)
+            if src and src['x0'] < l['x0'] < src['x1'] - 2: hit = (i, src)
+        if hit:
+            i, src = hit; x, t = r[1][i]
+            want = (l['x0'] - src['x0']) / max(1.0, src['x1'] - src['x0']) * len(src['text'].strip())
+            gaps = [m.start() for m in re.finditer(' ', t)] or [len(t)]
+            g = min(gaps, key=lambda g: abs(g - want))
+            r[1][i] = (x, t[:g] + ' ' + dots + t[g:])
+        else:
+            r[1].append((l['x0'], dots))
     out = []
     for y, parts in rows:
         txt = ' '.join(t for x, t in sorted(parts) if t)

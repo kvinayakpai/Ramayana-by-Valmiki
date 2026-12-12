@@ -50,3 +50,11 @@ On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 223
 - **Line-end hyphens before a capital** (19 places, for example "Self-Knowledge" p. 248, "Commander-in-Chief" p. 1671, "Time-Spirit" pp. 898, 918, 969, 1573, 1738, "3-Chandas" p. 107): the page breaks the line after the hyphen, and a space had been put in ("Self- Knowledge"). The space is taken out, as printed. Two footnotes on pp. 303 and 340 had the same fault. `join_en` in `tools/parse_book.py` now joins these without a space.
 - **7.33.14** (p. 2130): a loose accent mark printed above "whose" in the last line had been read as a backtick at the end of the verse. It is dropped.
 - Left as printed: the same Sanskrit verse at 3.4.12 and 3.4.26 (pp. 722 and 723 both print it); "weeping/and" in a footnote (p. 1303); "Vidyuddaṃṣṭra" with the dot below (p. 1776); English sentences that run on from one verse's block into the next (3.59.7–8, 7.45.7–13), which the book sets that way.
+
+## Page-by-page proofread, Bālakāṇḍa (in progress, 2026-12-12)
+
+The full proofread of the Sanskrit against the page images has started; pages 59–105 are checked so far. Findings:
+
+- **Quote marks in the Sanskrit font** (pp. 89, 105, 209, 1163 and 1923 checked): the Sanskrit font prints its two quote characters as single quotes, ‘…’. They had been read as double quotes. Every Sanskrit quotation in a footnote or inside the English now reads with single quotes, as printed; ‘‘चतुश्शता … ’’ on p. 89 is printed with two of them.
+- **Dotted ellipses in two footnote quotations** (p. 105 “निधाय ...... दृषद्भिरभिहन्यात्”, p. 209 “मधुपर्कः ........... ॥”): the dots are set slightly above the line and had been dropped. `page_notes` in `tools/parse_book.py` now puts them back in place, and the Sanskrit, Hindi and Kannada drafts of the two notes carry them too.
+- Left as printed: अङ्गलीयक (p. 75), निविष्ट (p. 81), ब्राह्मणाञ्छ्रत (p. 91), विचिन्त्यच (p. 96), प्रतिगृह्यं च (p. 97), तातप्यमानस्य (p. 99), and the spacing in यज्ञ भूमिर्विधीयताम् (p. 89).
