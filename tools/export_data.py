@@ -34,7 +34,10 @@ def merge_notes(notes):
     for n in notes:
         t = n['text'].strip()
         if not t: continue
-        if out and out[-1]['page'] == n['page'] and not MARK.match(t):
+        # p.1326: an English lead-in line ("We have read in the Bālakāṇḍa—") that follows a finished Sanskrit
+        # quotation introduces the next one, so it starts a paragraph of its own.
+        lead_in = bool(re.match(r'[A-Z][^।॥]*—$', t)) and out and out[-1]['text'].endswith(('॥', '।'))
+        if out and out[-1]['page'] == n['page'] and not MARK.match(t) and not lead_in:
             prev = out[-1]['text']
             out[-1]['text'] = prev + t if prev.endswith('-') and t[:1].islower() else prev + ' ' + t
         else:

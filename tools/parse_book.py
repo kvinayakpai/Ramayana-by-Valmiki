@@ -129,6 +129,9 @@ NOTE_DONE = set()
 NOTE_TEXT_FIX = {
     650: [('परेभ्योराजवल्लभात्', 'परेभ्यो राजवल्लभात्'), ('मानीचाप्यवमानितः', 'मानी चाप्यवमानितः')],
 }
+# Footnotes set in two columns; page -> x where the right column starts. Read the left column, then the right,
+# so a row's two halves do not run together (pp.1326–1327: the numbered physiognomy verses under 5.35).
+NOTE_TWO_COL = {1326: 220, 1327: 220}
 # English blocks whose printed punctuation the text layer leaves out; key -> (old, new), checked against the page image
 EN_TEXT_FIX = {
     '2.91.11': ('द्विः परिमृज्य the sage', 'द्विः परिमृज्य, the sage'),      # p.614: comma after the inline Sanskrit
@@ -196,7 +199,9 @@ def page_notes(page):
         if k in ('sa_note', 'en_note') and not re.search(r'([^\s.])\1{4}', l['text']):   # fake-bold lines are headings, not notes
             t = decode(l['text']).strip() if k == 'sa_note' else clean(l['text'])
             if k == 'sa_note': t = re.sub(r'।\.$', '।', t)
-            if k == 'sa_note': t = re.sub(r'^ः(?=\s)', ':', t)   # pp.371, 460: the English colon before a quotation is set in the Sanskrit font and decodes as a visarga   # p.184: the text layer adds a full stop after the danda that the page does not print
+            if k == 'sa_note': t = re.sub(r'^ः(?=\s)', ':', t)
+            if k == 'sa_note' and re.match(r'\s*[vwxyz{|}~Æ]+\.', l['text']):   # pp.1326–1327: these list numbers print as 1., 2., 14.
+                t = re.sub(r'^[०-९]+', lambda d: d.group().translate(str.maketrans('०१२३४५६७८९', '0123456789')), t)   # pp.371, 460: the English colon before a quotation is set in the Sanskrit font and decodes as a visarga   # p.184: the text layer adds a full stop after the danda that the page does not print
             items.append((l['y'], l['x0'], t, l.get('x1', l['x0']), k, l['text']))
     # p.489: an English line can run on past a gap left for a Sanskrit quotation set on the same row
     # ("compound [gap] will have to be split up as"); split it at that gap so the quotation lands in it.
@@ -237,7 +242,7 @@ def page_notes(page):
         else:
             split.append((y, x0, t))
     items = split
-    items.sort(key=lambda t: (-t[0], t[1]))
+    items.sort(key=lambda t: (t[1] >= NOTE_TWO_COL.get(page['page'], 1e9), -t[0], t[1]))
     rows = []
     for y, x, t in items:
         if rows and abs(rows[-1][0] - y) <= 2.5: rows[-1][1].append((x, t))
