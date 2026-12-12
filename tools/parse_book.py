@@ -33,7 +33,7 @@ def kind(l):
     if l['fam'] == 'sa':
         if f.startswith('ChanakyaItalic'): return 'sa_colophon'
         if 12.5 <= s <= 14.5: return 'sa_verse'
-        if 19 <= s <= 21: return 'sa_heading'
+        if 19 <= s <= 26: return 'sa_heading'
         if s > 14.5: return 'sa_title'
         if s < 12.5: return 'sa_note' if t.strip(' .') else 'skip'
     if l['fam'] == 'en':
@@ -107,6 +107,12 @@ def parse(dump, first, last, kanda):
         notes_here = page_notes(page)
         for l in reading_order(page):
             k = kind(l)
+            if state.get('after_heading') and cur is not None and l['fam'] == 'en' and l['col'] == 2 and l['y'] < 650:
+                t = clean(unbold(l['text'])).strip()
+                if re.match(r'(An )?(Interpolated )?Canto\b', t):
+                    cur['heading_en'] = t; state['after_heading'] = False; state['in_title'] = True; continue
+            if k in ('sa_verse', 'en_text') and l['col'] in (0, 1):
+                state['after_heading'] = False
             if state.get('in_title') and cur is not None:
                 if l['fam'] == 'en' and l['col'] == 2 and 10.5 <= l['size'] <= 13.5 and k in ('en_title', 'en_text', 'skip') \
                         and l['y'] < 650:
@@ -117,11 +123,25 @@ def parse(dump, first, last, kanda):
                 cur['heading_en'] = clean(unbold(l['text'])); continue
             if k in ('skip', 'mark', 'sa_title', 'en_bigtitle'):
                 continue
+            if k == 'sa_heading' and 'सम्पूर्ण' in decode(l['text']):
+                if cur is not None: cur['kanda_end_sa'] = decode(l['text']).strip()
+                continue
             if k == 'sa_heading':
-                n = len(cantos) + 1
+                head = decode(l['text']).strip()
+                if 'प्रक्षिप्त' in head:
+                    # an interpolated canto: the book prints it between two numbered cantos;
+                    # it is labelled after the canto before it (56a, 56b, ...)
+                    prev = [c for c in cantos if isinstance(c['canto'], int)]
+                    base_n = prev[-1]['canto'] if prev else 0
+                    k_ = sum(1 for c in cantos if isinstance(c['canto'], str) and c['canto'].startswith('%d' % base_n)
+                             and c['canto'][len('%d' % base_n):].isalpha())
+                    n = '%d%s' % (base_n, 'abcdefgh'[k_])
+                else:
+                    n = sum(1 for c in cantos if isinstance(c['canto'], int)) + 1
                 new_canto(n, p)
-                cur['heading_sa'] = decode(l['text']).strip()
-                state['after_colophon'] = False
+                cur['interpolated'] = isinstance(n, str)
+                cur['heading_sa'] = head
+                state['after_colophon'] = False; state['after_heading'] = True
                 continue
             if cur is None:
                 continue
@@ -140,6 +160,7 @@ def parse(dump, first, last, kanda):
                 continue   # footnotes are read per page below
             if k == 'sa_verse':
                 t = re.sub(r'\s+', ' ', decode(l['text'])).strip()
+                t = re.sub(r'\s+(?=[।॥])', '', t)     # justification gaps before a daṇḍa
                 if not t: continue
                 if re.match(r'^॥\S*काण्ड\S* सम्पूर्ण\S*॥$', t) and not sa_buf:
                     cur['kanda_end_sa'] = t; continue      # the line that closes the kanda
@@ -148,7 +169,7 @@ def parse(dump, first, last, kanda):
                 if m:
                     num = int(m.group(1).translate(DEV))
                     lines = sa_buf[:-1] + [SA_NUM.sub('॥', t).rstrip()]
-                    key = '%d.%d.%d' % (kanda, cur['canto'], num)
+                    key = '%d.%s.%d' % (kanda, cur['canto'], num)
                     if key in cur['verses_sa']:
                         issues.append('duplicate Sanskrit verse %s on p.%d' % (key, p))
                     cur['verses_sa'][key] = '\n'.join(lines)
@@ -167,7 +188,7 @@ def parse(dump, first, last, kanda):
                     a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else None
                     body = join_en(en_buf)
                     body = EN_NUM.sub('', body).rstrip()
-                    key = '%d.%d.%d' % (kanda, cur['canto'], a) + ('-%d' % b if b else '')
+                    key = '%d.%s.%d' % (kanda, cur['canto'], a) + ('-%d' % b if b else '')
                     if key in cur['verses_en']:
                         issues.append('duplicate English %s on p.%d' % (key, p))
                     cur['verses_en'][key] = body

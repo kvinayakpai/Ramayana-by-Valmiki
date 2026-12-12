@@ -40,4 +40,4 @@ The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit 
 | 6 | Yuddhakāṇḍa | 128 | 1460–2011 |
 | 7 | Uttarakāṇḍa | 111 | 2012–2303 |
 
-The canto counts are the book's own closing lines; the data files say which kandas are done so far (`_state.txt`).
+The canto counts are the book's own closing lines. The book also prints a few interpolated cantos (प्रक्षिप्तः सर्गः) between numbered ones; they are kept, labelled after the canto before them (for example `3.56a`), and marked `interpolated` in `data/cantos`; the data files say which kandas are done so far (`_state.txt`).

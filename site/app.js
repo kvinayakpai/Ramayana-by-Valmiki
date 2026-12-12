@@ -3,7 +3,6 @@ const app = document.getElementById('app');
 const cache = {};
 const get = (p) => cache[p] || (cache[p] = fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); }));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ROMAN = (n) => { const m = [[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for (const [v,r] of m) while (n>=v) { s+=r; n-=v; } return s; };
 const DEV = (n) => String(n).replace(/\d/g, (d) => '०१२३४५६७८९'[d]);
 const ALL = [1,2,3,4,5,6,7];
 const NAMES = {1:['Bālakāṇḍa','बालकाण्ड'],2:['Ayodhyākāṇḍa','अयोध्याकाण्ड'],3:['Araṇyakāṇḍa','अरण्यकाण्ड'],4:['Kiṣkindhākāṇḍa','किष्किन्धाकाण्ड'],5:['Sundarakāṇḍa','सुन्दरकाण्ड'],6:['Yuddhakāṇḍa','युद्धकाण्ड'],7:['Uttarakāṇḍa','उत्तरकाण्ड']};
@@ -29,7 +28,7 @@ async function kanda(index, n) {
   const k = index.find((x) => x.kanda === n);
   if (!k) { app.innerHTML = '<p class="pending">This kāṇḍa is being prepared.</p><p><a href="#/">All kāṇḍas</a></p>'; return; }
   app.innerHTML = `<p class="crumbs"><a href="#/">Kāṇḍas</a></p><h1><span class="sa">${k.name_sa}</span> · ${k.name_en}</h1>` +
-    '<ul class="cantos">' + k.cantos.map((c) => `<li><a href="#/${n}/${c.canto}"><span class="sa">${esc(c.heading_sa)}</span> · Canto ${ROMAN(c.canto)}<div>${esc(c.title_en)}</div><div class="meta">${c.verses} verses</div></a></li>`).join('') + '</ul>';
+    '<ul class="cantos">' + k.cantos.map((c) => `<li><a href="#/${n}/${c.canto}"><span class="sa">${esc(c.heading_sa)}</span> · ${esc(c.heading_en)}<div>${esc(c.title_en)}</div><div class="meta">${c.verses} verses</div></a></li>`).join('') + '</ul>';
 }
 
 function rangeKeyParts(key) { const last = key.split('.').pop(); const [a, b] = last.split('-').map(Number); return [a, b || a]; }
@@ -39,7 +38,8 @@ async function canto(index, n, c) {
   if (!k) return kanda(index, n);
   const f = `${n}-${k.slug}.json`;
   const [sa, en, cantos, notes] = await Promise.all(['sa', 'en', 'cantos', 'notes'].map((d) => get(`data/${d}/${f}`)));
-  const info = cantos.find((x) => x.canto === c);
+  const at = cantos.findIndex((x) => String(x.canto) === c);
+  const info = cantos[at];
   if (!info) { app.innerHTML = '<p>No such canto.</p>'; return; }
   const pre = `${n}.${c}.`;
   const verses = Object.keys(sa).filter((x) => x.startsWith(pre)).map((x) => Number(x.slice(pre.length))).sort((a, b) => a - b);
@@ -59,11 +59,12 @@ async function canto(index, n, c) {
     }
     html += '</div>';
   }
+  if (info.kanda_end_sa) html += `<div class="colophon"><div class="colophon-sa">${esc(info.kanda_end_sa)}</div></div>`;
   html += `<div class="colophon"><div class="colophon-sa">${esc(info.colophon_sa || '')}</div><div>${(info.colophon_en || []).map(esc).join(' ')}</div></div>`;
   const ns = notes[`${n}.${c}`] || [];
   if (ns.length) html += '<div class="notes"><h2>Notes</h2>' + ns.map((x) => `<p>${esc(x.text)}</p>`).join('') + '</div>';
-  const prev = cantos.find((x) => x.canto === c - 1), next = cantos.find((x) => x.canto === c + 1);
-  html += `<div class="pager"><span>${prev ? `<a href="#/${n}/${c - 1}">‹ Canto ${ROMAN(c - 1)}</a>` : ''}</span><span>${next ? `<a href="#/${n}/${c + 1}">Canto ${ROMAN(c + 1)} ›</a>` : ''}</span></div>`;
+  const prev = cantos[at - 1], next = cantos[at + 1];
+  html += `<div class="pager"><span>${prev ? `<a href="#/${n}/${prev.canto}">‹ ${esc(prev.heading_en)}</a>` : ''}</span><span>${next ? `<a href="#/${n}/${next.canto}">${esc(next.heading_en)} ›</a>` : ''}</span></div>`;
   app.innerHTML = html;
   window.scrollTo(0, 0);
 }
@@ -71,7 +72,8 @@ async function canto(index, n, c) {
 async function route() {
   try {
     const index = await get('data/index.json');
-    const [n, c] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(Number);
+    const [ns, c] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const n = Number(ns);
     if (!n) return home(index);
     if (!c) return kanda(index, n);
     return canto(index, n, c);

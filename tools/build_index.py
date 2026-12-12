@@ -12,6 +12,6 @@ for n, (slug, en, sa) in NAMES.items():
     cantos = json.load(open(f))
     out.append(dict(kanda=n, slug=slug, name_en=en, name_sa=sa, verses=sum(c['verses'] for c in cantos),
                     cantos=[dict(canto=c['canto'], title_en=' '.join(c['title_en'] or []), verses=c['verses'],
-                                 heading_sa=c['heading_sa']) for c in cantos]))
+                                 heading_sa=c['heading_sa'], heading_en=c['heading_en']) for c in cantos]))
 json.dump(out, open(os.path.join(ROOT, 'data', 'index.json'), 'w'), ensure_ascii=False, indent=0)
 print(len(out), 'kandas')

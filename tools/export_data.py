@@ -10,7 +10,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def keyorder(k):
     parts = k.split('.')
     last = parts[-1].split('-')[0]
-    return tuple(int(x) for x in parts[:-1]) + (int(last),)
+    # canto labels like 56a (an interpolated canto) sort right after 56
+    out = []
+    for x in parts[:-1] + [last]:
+        m = re.match(r'(\d+)([a-z]*)$', x); out.append((int(m.group(1)), m.group(2)))
+    return tuple(out)
 
 def write_map(path, d):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -44,13 +48,16 @@ def main():
     data = json.load(open(src, encoding='utf-8'))
     sa, en, notes, cantos = {}, {}, {}, []
     for c in data['cantos']:
-        if not (lo <= c['canto'] <= hi): continue
+        if not (lo <= int(str(c['canto']).rstrip('abcdefgh')) <= hi): continue
         sa.update(c['verses_sa']); en.update(c['verses_en'])
-        tag = '%d.%d' % (kanda, c['canto'])
+        tag = '%d.%s' % (kanda, c['canto'])
         if c['notes']:
             notes[tag] = merge_notes(c['notes'])
         cantos.append({k: c[k] for k in ('kanda', 'canto', 'heading_sa', 'heading_en', 'title_en',
                                           'colophon_sa', 'colophon_en', 'page_start', 'page_end')}
+                      | ({'interpolated': True} if c.get('interpolated') else {})
+                      | ({'kanda_end_sa': c['kanda_end_sa']} if c.get('kanda_end_sa') else {})
+                      | ({'kanda_end_en': c['kanda_end_en']} if c.get('kanda_end_en') else {})
                       | {'verses': len(c['verses_sa']), 'verse_pages': c['verse_pages']})
     name = '%d-%s.json' % (kanda, slug)
     write_map(os.path.join(ROOT, 'data', 'sa', name), sa)

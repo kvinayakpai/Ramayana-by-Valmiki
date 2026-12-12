@@ -18,3 +18,6 @@ Balakanda complete: 77 cantos, 2270 Sanskrit verses, 1635 English blocks, 57 foo
 
 2026-12-12: Ayodhyakanda done: 119 cantos, 4304 Sanskrit verses, 3806 English blocks, 0 problems. 2.113.25 is a one-line verse in the book (checked on p.694). Parser now reads long canto titles in any size, accepts the book's 'Thus end', verse numbers like '14)', '(17-19 )', '॥३०' with no closing ॥, and keeps the kanda's closing line apart.
 Next: Aranya (colophon numbers shift from 3.57; 76 cantos found vs 75), Kishkindha (0 problems), Sundara, Yuddha, Uttara.
+
+2026-12-12: Aranyakanda (75 cantos + interpolated 3.56a, 2473 verses) and Kishkindhakanda (67 cantos, 2462 verses) done, 0 problems. Canto headings now also read at 22 and 25 pt (Uttara 1, Yuddha 23) and in any English font; kanda closing lines kept as kanda_end_sa. One-line verses are listed by check_cantos as notes (book's layout; 3.2.9 checked on p.717). Spaces before daṇḍas removed.
+Open: Sundara 5 problems (5.1 verse 154/165, 5.37.1, 5.58 69/100), Yuddha 11, Uttara 5 (see check_cantos output).

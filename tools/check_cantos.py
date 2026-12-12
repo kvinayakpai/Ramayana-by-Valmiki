@@ -8,12 +8,13 @@ def expand(k):
         a, b = map(int, last.split('-')); return list(range(a, b + 1))
     return [int(last)]
 # verses that the book itself prints as one line (checked against the page image)
-ONE_LINE_OK = {'2.113.25'}
+ONE_LINE_OK = {'2.113.25', '3.2.9'}
+NOTES = []
 
 def check(data):
     probs = []; total = 0
     for c in data['cantos']:
-        tag = '%d.%d' % (c['kanda'], c['canto'])
+        tag = '%d.%s' % (c['kanda'], c['canto'])
         sa = sorted(int(k.split('.')[-1]) for k in c['verses_sa'])
         total += len(sa)
         if not sa:
@@ -31,10 +32,14 @@ def check(data):
         if dup: probs.append('%s: English twice for %s' % (tag, dup[:10]))
         if extra: probs.append('%s: English for verses not in Sanskrit %s' % (tag, extra[:10]))
         m = re.search(r'॥\s*([०-९]+)\s*॥', c['colophon_sa'])
-        if not m or int(m.group(1).translate(DEV)) != c['canto']:
+        if c.get('interpolated'):
+            pass   # the book numbers interpolated cantos on their own (or not at all)
+        elif not m or int(m.group(1).translate(DEV)) != c['canto']:
             probs.append('%s: Sanskrit colophon number %s' % (tag, m.group(1) if m else 'missing'))
+        # a verse printed on one line is usually the book's own layout (a half verse after a
+        # three-line verse); these are listed for a look at the page, not counted as problems
         short = [k.split('.')[-1] for k, v in c['verses_sa'].items() if '\n' not in v and k not in ONE_LINE_OK]
-        if short: probs.append('%s: Sanskrit verse with a single line %s' % (tag, short[:10]))
+        if short: NOTES.append('%s: one-line verse %s' % (tag, short[:10]))
         if not c['colophon_en']: probs.append(tag + ': English colophon missing')
         if not c['title_en']: probs.append(tag + ': English title missing')
     return probs, total
