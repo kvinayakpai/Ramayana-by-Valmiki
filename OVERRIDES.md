@@ -71,8 +71,9 @@ The page-by-page proofread of the Sanskrit against the page images has covered e
 
 ## Page-by-page proofread, Ayodhyākāṇḍa (in progress)
 
-Checked so far: pp. 283–354. Findings:
+Checked so far: pp. 283–370. Findings:
 
-- p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); restored (SA_TEXT_FIX).
+- p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); so does p.368, 2.20.18 (कृसरं तथा); restored (SA_TEXT_FIX).
+- A search of the character positions on every page for wide gaps inside a Sanskrit line, where the data has no space, found 17 more verses whose print sets a word space the text layer lacks; each was checked against its page image and restored (SA_TEXT_FIX): 2.91.66 p619, 5.1.159 p1206, 5.2.41 p1214, 5.12.9 p1251, 5.17.12 p1271, 5.30.13 p1311, 5.51.37 p1392, 5.65.16 p1450, 6.22.66 p1537, 6.34.11 p1580, 6.35.24 p1584 (two spaces), 6.50.38 p1642, 6.66.21 p1720, 7.18.10 p2070, 7.25.48 p2097, 7.80.16 p2244, 7.88.20 p2259. This search covers word spaces only and is not a proofread of those pages; धिङ्मन्निमित्तोऽयं (p1863) is one word in print and is left as is.
 - p.353, 2.16.2: the danda at the end of the verse's first line sits at the column's right edge, and the text layer filed it in the next column, so 2.16.2 lacked it and 2.16.6 opened with a stray danda. A search of every verse for the same pattern found two more (p.695, 2.114.2 and 2.114.6; p.715, 3.1.7 and 3.1.9); all three are corrected (SA_TEXT_FIX). The search also found 6.28.40 on p.1560 without that danda; the print has none there, so it is left as printed.
-- Left as printed (pp. 283-354): कथयन्नास्त p284, ह्यस्त p287, क्षिप्रममर्षितः p310, कैकयी p317, कुब्जाः वक्राः p320, सत्यवाक्शुचिः without a space p327.
+- Left as printed (pp. 283-370): कथयन्नास्त p284, ह्यस्त p287, क्षिप्रममर्षितः p310, कैकयी p317, कुब्जाः वक्राः p320, सत्यवाक्शुचिः without a space p327.
