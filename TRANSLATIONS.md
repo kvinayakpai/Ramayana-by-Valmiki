@@ -35,4 +35,4 @@ Two checks run on every batch and must report nothing:
 
 | Kāṇḍa | Cantos done |
 |---|---|
-| Bālakāṇḍa | 70 of 77 |
+| Bālakāṇḍa | 71 of 77 |
