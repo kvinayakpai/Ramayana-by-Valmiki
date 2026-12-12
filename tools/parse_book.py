@@ -98,6 +98,7 @@ SA_TEXT_FIX = {
     '7.25.48': ('वृणोतिच', 'वृणोति च'),   # p.2097 word space
     '7.80.16': ('बलाद्बली।', 'बलाद् बली।'),   # p.2244 word space
     '7.88.20': ('निशम्यच।', 'निशम्य च।'),   # p.2259 word space
+    '2.52.11': ('बध्वा चधन्विनौ', 'बध्वा च धन्विनौ'),   # p.482 word space
     '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
     '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
     '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column
@@ -159,7 +160,20 @@ def page_notes(page):
             t = decode(l['text']).strip() if k == 'sa_note' else clean(l['text'])
             if k == 'sa_note': t = re.sub(r'।\.$', '।', t)
             if k == 'sa_note': t = re.sub(r'^ः(?=\s)', ':', t)   # pp.371, 460: the English colon before a quotation is set in the Sanskrit font and decodes as a visarga   # p.184: the text layer adds a full stop after the danda that the page does not print
-            items.append((l['y'], l['x0'], t))
+            items.append((l['y'], l['x0'], t, l.get('x1', l['x0']), k, l['text']))
+    # p.489: an English line can run on past a gap left for a Sanskrit quotation set on the same row
+    # ("compound [gap] will have to be split up as"); split it at that gap so the quotation lands in it.
+    split = []
+    for it in items:
+        y, x0, t, x1, k, raw = it
+        inside = [s for s in items if s[4] == 'sa_note' and abs(s[0] - y) <= 2.5 and x0 + 4 < s[1] < x1 - 4] if k == 'en_note' else []
+        gaps = [m for m in re.finditer(r'\S( {2,})(?=\S)', raw)]
+        if len(inside) == 1 and len(gaps) == 1:
+            g = gaps[0].start(1); a, b = clean(raw[:g]), clean(raw[g:])
+            split += [(y, x0, a), (y, inside[0][1] + 0.01, b)]
+        else:
+            split.append((y, x0, t))
+    items = split
     items.sort(key=lambda t: (-t[0], t[1]))
     rows = []
     for y, x, t in items:
@@ -188,6 +202,7 @@ def page_notes(page):
     out = []
     for y, parts in rows:
         txt = ' '.join(t for x, t in sorted(parts) if t)
+        txt = re.sub(r'([’”]) (?=[.,])', r'\1', txt)   # p.489: a full stop set right after a closing quote
         if txt: out.append(dict(page=page['page'], lang='mixed', text=txt))
     return out
 
