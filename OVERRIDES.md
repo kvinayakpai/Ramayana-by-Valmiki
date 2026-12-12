@@ -32,3 +32,9 @@ Every place where the published text differs from the book's text layer, with th
 - **6.68.19** (p.1742): the text layer has a stray space inside भ्रातॄन्.
 
 These are in `SA_TEXT_FIX` in `tools/parse_book.py`.
+
+## English letters fixed after the proofread (2026-12-12)
+
+- The book's font prints the dot above (ṁ, as in Siṁhikā, Saṁhitā, OṀ) with its own glyphs. They were being read as the dot below (ṃ). They now read ṁ and Ṁ, as printed (checked on pp. 75, 248 and 1776; the dot-below ṃ, as in Vidyuddaṃṣṭra, is a different glyph and stays ṃ).
+- A capital with a dot below (Ṭ in Ṭiṭṭibha, p. 498) was printed as a mark followed by the letter; it now reads Ṭ. Two stray copies of that mark (pp. 1899, 2281) are dropped.
+- The heading "END OF KIṢKINDHĀKĀṆḌA" on p. 1168 had been taken in as a footnote to canto 67; it is no longer shown as a note.

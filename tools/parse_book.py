@@ -91,7 +91,7 @@ def page_notes(page):
     for l in page['lines']:
         if l['y'] > 650: continue
         k = kind(l)
-        if k in ('sa_note', 'en_note'):
+        if k in ('sa_note', 'en_note') and not re.search(r'([^\s.])\1{4}', l['text']):   # fake-bold lines are headings, not notes
             items.append((l['y'], l['x0'], decode(l['text']).strip() if k == 'sa_note' else clean(l['text'])))
     items.sort(key=lambda t: (-t[0], t[1]))
     rows = []
@@ -195,7 +195,7 @@ def parse(dump, first, last, kanda):
                 cur['colophon_sa'] = (cur['colophon_sa'] + ' ' + decode(l['text'])).strip(); continue
             if k == 'en_colophon' or (cur['colophon_en'] and k == 'en_text' and l['col'] == 2):
                 cur['colophon_en'].append(clean(l['text'])); continue
-            if k in ('sa_note', 'en_note'):
+            if k in ('sa_note', 'en_note') and not re.search(r'([^\s.])\1{4}', l['text']):   # fake-bold lines are headings, not notes
                 continue   # footnotes are read per page below
             if k == 'sa_verse':
                 t = re.sub(r'\s+', ' ', decode(l['text'])).strip()

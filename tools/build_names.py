@@ -7,8 +7,8 @@ A word is taken when the book never prints it in lower case and either it carrie
 A short list of ordinary English words is left out (see SKIP)."""
 import json, os, re, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORD = r"[A-Za-zĀāĪīŪūṚṛṜṝḶḷṂṃḤḥṄṅÑñṬṭḌḍṆṇŚśṢṣ]+"
-DIA = set('āīūṛṝḷḹṃḥṅñṭḍṇśṣĀĪŪṚṜḶṂḤṄÑṬḌṆŚṢ')
+WORD = r"[A-Za-zĀāĪīŪūṚṛṜṝḶḷṂṃṀṁḤḥṄṅÑñṬṭḌḍṆṇŚśṢṣ]+"
+DIA = set('āīūṛṝḷḹṃṁḥṅñṭḍṇśṣĀĪŪṚṜḶṂṀḤṄÑṬḌṆŚṢ')
 SKIP = {'Ah', 'Oh', 'Alas', 'Holiness', 'Highness', 'Majesty', 'Empress', 'Emperors', 'Indian', 'September',
         'Arabian', 'Sanskrit', 'Brahmanical', 'Brahmic', 'Brahmanhood', 'Indrahood'}
 SPLIT = r'(?<=[.!?:;“‘—(])\s*'
