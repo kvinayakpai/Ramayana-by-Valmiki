@@ -115,6 +115,7 @@ SA_TEXT_FIX = {
     '7.15.26': ('ऋंद्धि', 'ऋद्धिं'),  # p.2060
     '7.18.26': ('पंक्षिस्तवास्मि', 'पक्षिंस्तवास्मि'),  # p.2071
     '7.26.21': ('सिंद्धि', 'सिद्धिं'),  # p.2099
+    '3.73.40': ('ह्रदः॥॥', 'ह्रदः॥'),  # p.922: the text layer sets the verse number inside the double danda (॥॥४०)
     '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
     '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
     '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column
