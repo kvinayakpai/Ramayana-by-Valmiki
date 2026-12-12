@@ -108,6 +108,15 @@ SA_TEXT_FIX = {
     '3.1.9': ('।\nब्रह्मविद्भि', 'ब्रह्मविद्भि'),                         # p.715: (the danda belongs to 3.1.7)
     '6.68.19': ('भ्रातॄ न्', 'भ्रातॄन्'),                                # p.1742: a stray space in the text layer
 }
+# Footnotes whose printed word spaces the text layer lacks; page -> [(old, new)], checked against the page image
+NOTE_DONE = set()
+NOTE_TEXT_FIX = {
+    650: [('परेभ्योराजवल्लभात्', 'परेभ्यो राजवल्लभात्'), ('मानीचाप्यवमानितः', 'मानी चाप्यवमानितः')],
+}
+# English blocks whose printed punctuation the text layer leaves out; key -> (old, new), checked against the page image
+EN_TEXT_FIX = {
+    '2.91.11': ('द्विः परिमृज्य the sage', 'द्विः परिमृज्य, the sage'),      # p.614: comma after the inline Sanskrit
+}
 
 def reading_order(page):
     lines = [l for l in page['lines'] if not (l['y'] > 650)]   # running header and page number
@@ -383,6 +392,17 @@ def parse(dump, first, last, kanda):
             else:
                 vs = c['verses_sa']; vk = key
                 assert a in vs[vk], key; vs[vk] = vs[vk].replace(a, b)
+        for n_ in c['notes']:
+            for a, b in NOTE_TEXT_FIX.get(n_['page'], []):
+                if a in n_['text']: n_['text'] = n_['text'].replace(a, b); NOTE_DONE.add((n_['page'], a))
+        for key, (a, b) in EN_TEXT_FIX.items():
+            k, cn, v = key.split('.')
+            if int(k) != kanda or str(c['canto']) != cn: continue
+            ve = c['verses_en']
+            assert a in ve[key], key; ve[key] = ve[key].replace(a, b)
+    for pg_, fixes in NOTE_TEXT_FIX.items():
+        if first <= pg_ <= last:
+            for a, b in fixes: assert (pg_, a) in NOTE_DONE, (pg_, a)
     return cantos, issues
 
 if __name__ == '__main__':
