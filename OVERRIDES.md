@@ -69,9 +69,9 @@ The page-by-page proofread of the Sanskrit against the page images has covered e
 - p.241, 1.62.25: a virama set before the र-stroke had been decoded as ग्रय; it is ग्र्य as printed (वाग्भिरग्र्याभिः). `tools/decode_sanskrit.py` now treats a virama before the र-stroke like a half glyph. A decode of every Sanskrit line in the book with the old and new decoder differs on this one line only.
 - Left as printed (pp. 241-282): इन्द्रियैरजितै p246, the colophon षट्षष्ठितमः p252, the colophon सप्तषष्टितमःसर्गः without a space p254, नाम जायत and पुत्रेप्सुं p261, नन्दिवर्धसुतः p263, बह्नेरिवार्चिषः p269, जामदग्न्येयं p272, जामदग्नयोऽसौ p278; in the p.277 footnote the text layer has no space after the danda in सह।जग्राह, and the print's gap there is narrow, so it is left as is.
 
-## Page-by-page proofread, Ayodhyākāṇḍa (in progress)
+## Page-by-page proofread, Ayodhyākāṇḍa
 
-Checked so far: pp. 283–670. Findings:
+All pages checked, pp. 283–714 (14 fixes). Findings:
 
 - p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); so does p.368, 2.20.18 (कृसरं तथा), and p.482, 2.52.11 (बध्वा च धन्विनौ), a tightly set line the gap search below missed; restored (SA_TEXT_FIX).
 - p.598, 2.85.13: the text layer sets the reph of कीर्ति before the long i (र्कीति); restored as printed, कीर्तिर्लोकाननु (SA_TEXT_FIX).
