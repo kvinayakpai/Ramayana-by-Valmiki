@@ -136,6 +136,8 @@ NOTE_TWO_COL = {1326: 220, 1327: 220}
 # English blocks whose printed punctuation the text layer leaves out; key -> (old, new), checked against the page image
 EN_TEXT_FIX = {
     '2.91.11': ('द्विः परिमृज्य the sage', 'द्विः परिमृज्य, the sage'),      # p.614: comma after the inline Sanskrit
+    '6.63.7': ('threefold duties', 'threefold† duties'),     # p.1705: the dagger is set in Helvetica, outside the text font
+    '6.63.9': ('appointed time,', 'appointed time,‡'),       # p.1705: the same for the double dagger
 }
 
 def reading_order(page):
@@ -173,6 +175,7 @@ def kind(l):
         if 9.5 <= s < 10.5: return 'en_note'
         if s < 7: return 'mark'
     if l['fam'].startswith('other') and l['size'] < 7: return 'mark'
+    if l['fam'].startswith('other') and 9.5 <= l['size'] < 10.5 and l['text'].strip() in ('†', '‡'): return 'en_note'   # p.1705: footnote marks set in Helvetica
     if l['fam'].startswith('other') and l['size'] < 11.5 and l['text'].strip(' .').isdigit(): return 'en_note'
     return 'skip'
 

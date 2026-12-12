@@ -26,7 +26,7 @@ def write_map(path, d):
             f.write(',\n' if i < len(keys) - 1 else '\n')
         f.write('}\n')
 
-MARK = re.compile(r'^(\*+|†|\d+\.)\s')
+MARK = re.compile(r'^(\*+|†|‡|\d+\.)\s')
 
 def merge_notes(notes):
     """Footnote lines become paragraphs: a new note starts at a mark such as '*' or '1.'."""
