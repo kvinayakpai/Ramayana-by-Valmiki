@@ -1,0 +1,473 @@
+[
+{
+"kanda": 1,
+"slug": "bala",
+"name_en": "Bālakāṇḍa",
+"name_sa": "बालकाण्ड",
+"verses": 2270,
+"cantos": [
+{
+"canto": 1,
+"title_en": "The celestial sage Nārada narrates to Vālmīki the Story of Śrī Rāma in a nutshell",
+"verses": 100,
+"heading_sa": "प्रथमः सर्गः"
+},
+{
+"canto": 2,
+"title_en": "Brahmā’s visit",
+"verses": 43,
+"heading_sa": "द्वितीयः सर्गः"
+},
+{
+"canto": 3,
+"title_en": "A brief outline of the Rāmāyaṇa as given by the poet himself",
+"verses": 39,
+"heading_sa": "तृतीयः सर्गः"
+},
+{
+"canto": 4,
+"title_en": "After his ascension to the throne of Ayodhyā, Śrī Rāma listens to his own story as sung by his sons (Kuśa and Lava)",
+"verses": 36,
+"heading_sa": "चतुर्थः सर्गः"
+},
+{
+"canto": 5,
+"title_en": "A description of the city of Ayodhyā",
+"verses": 23,
+"heading_sa": "पञ्चमः सर्गः"
+},
+{
+"canto": 6,
+"title_en": "A description of the city of Ayodhyā and the prosperity of its inhabitants during the reign of King Daśaratha",
+"verses": 28,
+"heading_sa": "षष्ठः सर्गः"
+},
+{
+"canto": 7,
+"title_en": "The virtue and upright conduct of the eight ministers of Emperor Daśaratha",
+"verses": 24,
+"heading_sa": "सप्तमः सर्गः"
+},
+{
+"canto": 8,
+"title_en": "The king’s proposal to perform a horse-sacrifice for being blessed with a son and the acclamation of the counsellors and other Brāhmaṇas",
+"verses": 24,
+"heading_sa": "अष्टमः सर्गः"
+},
+{
+"canto": 9,
+"title_en": "A dialogue between Emperor Daśaratha and Sumantra",
+"verses": 20,
+"heading_sa": "नवमः सर्गः"
+},
+{
+"canto": 10,
+"title_en": "How the sage Ṛṣyaśṛṅga was lured away to the capital of Romapāda and married to his adopted daughter, Śāntā",
+"verses": 33,
+"heading_sa": "दशमः सर्गः"
+},
+{
+"canto": 11,
+"title_en": "Urged by Sumantra, Emperor Daśaratha calls on his friend, King Romapāda, and brings with the latter’s permission Śāntā and Ṛṣyaśṛṅga to his own palace",
+"verses": 31,
+"heading_sa": "एकादशः सर्गः"
+},
+{
+"canto": 12,
+"title_en": "Emperor Daśaratha gives his consent to the performance of a horse-sacrifice for being blessed with a son",
+"verses": 22,
+"heading_sa": "द्वादशः सर्गः"
+},
+{
+"canto": 13,
+"title_en": "Feudatory chiefs called under orders of the Emperor and charged with the duty of setting up stables etc.",
+"verses": 41,
+"heading_sa": "त्रयोदशः सर्गः"
+},
+{
+"canto": 14,
+"title_en": "King Daśaratha proceeds with the horse-sacrifice; Ṛṣyaśṛṅga grants him a boon regarding the birth of four sons",
+"verses": 60,
+"heading_sa": "चतुर्दशः सर्गः"
+},
+{
+"canto": 15,
+"title_en": "Ṛṣyaśṛṅga conducts a sacrifice for securing the birth of sons to Daśaratha; the gods approach Brahmā in that very sacrifice with a prayer for bringing about the death of Rāvaṇa; Brahmā implores Lord Viṣṇu (also present there) to descend in the house of Daśaratha and do away with Rāvaṇa and the Lord undertakes to kill Rāvaṇa",
+"verses": 34,
+"heading_sa": "पञ्चदशः सर्गः"
+},
+{
+"canto": 16,
+"title_en": "A dialogue between Lord Viṣṇu and the gods bearing on Rāvaṇa; on the disappearance of the Lord an attendant of Prajāpati (Lord Viṣṇu, the Protector of all created beings) rises from the sacrificial pit and hands over to Daśaratha a basin containing milk boiled with rice and sugar and the latter divides it among his wives",
+"verses": 32,
+"heading_sa": "षोडशः सर्गः"
+},
+{
+"canto": 17,
+"title_en": "Birth of monkey chiefs from the loins of different gods under the directions of Brahmā",
+"verses": 37,
+"heading_sa": "सप्तदशः सर्गः"
+},
+{
+"canto": 18,
+"title_en": "Advent of Śrī Rāma, Bharata and others; festivities in heaven as well as in Ayodhyā; their investiture with the sacred thread; the arrival of Viśwāmitra",
+"verses": 59,
+"heading_sa": "अष्टादशः सर्गः"
+},
+{
+"canto": 19,
+"title_en": "King Daśaratha is stunned to hear the request of Viśwāmitra to send Śrī Rāma with him to dispose of the Rākṣasas that interfered with his sacred observances",
+"verses": 22,
+"heading_sa": "एकोनविंशः सर्गः"
+},
+{
+"canto": 20,
+"title_en": "Daśaratha shows disinclination to part with Śrī Rāma, thereby enraging Viśwāmitra",
+"verses": 28,
+"heading_sa": "विंशः सर्गः"
+},
+{
+"canto": 21,
+"title_en": "The wrath of Viśwāmitra; the intercession of Vasiṣṭha in favour of Viśwāmitra",
+"verses": 22,
+"heading_sa": "एकविंशः सर्गः"
+},
+{
+"canto": 22,
+"title_en": "King Daśaratha sends Śrī Rāma and Lakṣmaṇa with Viśwāmitra and the two princes receive initiation from the latter in the two mystic spells, Balā and Atibalā",
+"verses": 24,
+"heading_sa": "द्वाविंशः सर्गः"
+},
+{
+"canto": 23,
+"title_en": "Night-long sojourn of Śrī Rāma and Lakṣmaṇa with Viśwāmitra in a holy hermitage at the confluence of the Gaṅgā and the Sarayū",
+"verses": 22,
+"heading_sa": "त्रयोविंशः सर्गः"
+},
+{
+"canto": 24,
+"title_en": "An account of the Sarayū given by Viśwāmitra; some facts relating to the ogress Tāṭakā revealed and hints given about killing her",
+"verses": 32,
+"heading_sa": "चतुर्विंशः सर्गः"
+},
+{
+"canto": 25,
+"title_en": "Questioned by Śrī Rāma, Viśwāmitra tells him more about the birth of Tāṭakā, of her marriage with Sunda, as well as about the birth of Mārīca as a result of their union, and how the latter was subjected to an execration by sage Agastya, and finally urges Śrī Rāma to despatch the ogress",
+"verses": 22,
+"heading_sa": "पञ्चविंशः सर्गः"
+},
+{
+"canto": 26,
+"title_en": "Śrī Rāma kills Tāṭakā",
+"verses": 36,
+"heading_sa": "षड्विंशः सर्गः"
+},
+{
+"canto": 27,
+"title_en": "Gratified with the death of Tāṭakā, Viśwāmitra imparts to Śrī Rāma the knowledge of the various missiles",
+"verses": 28,
+"heading_sa": "सप्तविंशः सर्गः"
+},
+{
+"canto": 28,
+"title_en": "At the request of Śrī Rāma the sage Viśwāmitra instructs him as well as Lakṣmaṇa in the process of calling back the missiles and delivers some more missiles to them",
+"verses": 22,
+"heading_sa": "अष्टाविंशः सर्गः"
+},
+{
+"canto": 29,
+"title_en": "Viśwāmitra tells Śrī Rāma the history of Siddhāśrama and arrives at his own hermitage with the two brothers",
+"verses": 32,
+"heading_sa": "एकोनत्रिंशः सर्गः"
+},
+{
+"canto": 30,
+"title_en": "Śrī Rāma protects the sacrifice of Viśwāmitra against the onslaught of the Rākṣasas and gets rid of them",
+"verses": 26,
+"heading_sa": "त्रिंशः सर्गः"
+},
+{
+"canto": 31,
+"title_en": "Accompanied by Śrī Rāma, Lakṣmaṇa and a host of Ṛṣis, Sage Viśwāmitra proceeds northward in the direction of Mithilā to witness the bow-sacrifice of King Janaka and breaks his journey on the bank of the Sona at sunset",
+"verses": 24,
+"heading_sa": "एकत्रिंशः सर्गः"
+},
+{
+"canto": 32,
+"title_en": "An account of the four sons of Kuśa; the hundred daughters of Kuśanābha turn hunch-backed under a curse of the wind-god",
+"verses": 26,
+"heading_sa": "द्वात्रिंशः सर्गः"
+},
+{
+"canto": 33,
+"title_en": "Kuśanābha applauds the forbearance and forgiveness of his daughters; the story of the birth of Brahmadatta and his marriage with Kuśanābha’s daughters",
+"verses": 26,
+"heading_sa": "त्रयस्त्रिंशः सर्गः"
+},
+{
+"canto": 34,
+"title_en": "Kuśanābha performs a sacrifice for the birth of a son and is blessed with one, Gādhi by name; the glory of the river Kauśikī (the modern Kosi in Bihar)",
+"verses": 23,
+"heading_sa": "चतुस्त्रिंशः सर्गः"
+},
+{
+"canto": 35,
+"title_en": "Crossing the Sona, Viśwāmitra and party reach the bank of the holy Gaṅgā and spend the night there. Requested by Śrī Rāma, he narrates the story of the origin of the Gaṅgā",
+"verses": 24,
+"heading_sa": "पञ्चत्रिंशः सर्गः"
+},
+{
+"canto": 36,
+"title_en": "Gods interrupt the amorous pastimes of Lord Śiva and His Consort, Goddess Umā, on which She curses gods, including Mother Earth",
+"verses": 27,
+"heading_sa": "षट्त्रिंशः सर्गः"
+},
+{
+"canto": 37,
+"title_en": "A detailed account of Kārtikeya’s birth through Gaṅgā",
+"verses": 32,
+"heading_sa": "सप्तत्रिंशः सर्गः"
+},
+{
+"canto": 38,
+"title_en": "The narrative of King Sagara, a former king of Ayodhyā and a forefather of Śrī Rāma",
+"verses": 24,
+"heading_sa": "अष्टात्रिंशः सर्गः"
+},
+{
+"canto": 39,
+"title_en": "Indra steals away the horse released by Sagara as a prelude to his horse-sacrifice; his sixty thousand sons proceed to excavate the earth in quest of the horse and the gods in terror apprise Brahmā of this daring of theirs",
+"verses": 26,
+"heading_sa": "एकोनचत्वारिंशः सर्गः"
+},
+{
+"canto": 40,
+"title_en": "Brahmā reassures the gods by telling them that the sons of Sagara will be destroyed by the curse of Sage Kapila. The sons of Sagara in the course of their excavation arrive in the presence of Kapila and, behaving insolently towards him, are forthwith reduced to ashes by the fire of his wrath",
+"verses": 30,
+"heading_sa": "चत्वारिंशः सर्गः"
+},
+{
+"canto": 41,
+"title_en": "Under orders of Sagara his grandson Aṃśumān proceeds to Rasātala through the underground passage made by his uncles and, bringing back the sacrificial horse, tells the king about the fate of his uncles",
+"verses": 26,
+"heading_sa": "एकचत्वारिंशः सर्गः"
+},
+{
+"canto": 42,
+"title_en": "Aṃśumān and his grandson, Bhagīratha, successively practise austerities for bringing down the Gaṅgā to the terrestrial plane. Brahmā grants a boon to Bhagīratha and exhorts him to propitiate Lord Śiva and secure His consent to receive the Gaṅgā on His head",
+"verses": 25,
+"heading_sa": "द्विचत्वारिंशः सर्गः"
+},
+{
+"canto": 43,
+"title_en": "Pleased with the asceticism of Bhagīratha, Lord Śiva receives the Gaṅgā on His head and discharges it into Bindusarovara. Branching forth into seven streams it then accompanies Bhagīratha to Rasātala and liberates his forbears on the way",
+"verses": 41,
+"heading_sa": "त्रिचत्वारिंशः सर्गः"
+},
+{
+"canto": 44,
+"title_en": "Applauding Bhagīratha, Brahmā urges him to gratify the souls of his departed great grand-uncles by offering them the water of the Gaṅgā, and after doing his bidding, Bhagīratha returns to his capital; the glory of hearing and reading the story of Gaṅgā’s descent on earth",
+"verses": 23,
+"heading_sa": "चतुश्चत्वारिंशः सर्गः"
+},
+{
+"canto": 45,
+"title_en": "Viśwāmitra tells Śrī Rāma how in the remote past the gods and the demons conjointly churned the ocean of milk, using Mount Mandara as the churning rod, how Lord Śiva drank off the deadly poison skimmed out of it, how as a result of that churning appeared Lord Dhanvantari, a bevy of Apsarās, the beverage known by the name of Vāruṇī, the horse Uccaiḥśravā, the Kaustubha gem and nectar, and how the conflict of gods and the Daityas ended in the destruction of the latter",
+"verses": 45,
+"heading_sa": "पञ्चचत्वारिंशः सर्गः"
+},
+{
+"canto": 46,
+"title_en": "Disconsolate over the death of her sons, Diti embarks on a course of austerities at Kuśaplava with the permission of her husband, Sage Kaśyapa, with the object of securing a son capable of killing Indra. The latter on coming to know of her intention serves her during the period of her consecration and, taking advantage of her falling asleep on one occasion with her head in a wrong position, and thereby transgressing the rules of purity, enters her womb and carves the foetus",
+"verses": 23,
+"heading_sa": "षट्चत्वारिंशः सर्गः"
+},
+{
+"canto": 47,
+"title_en": "Viśwāmitra tells Śrī Rāma how on the very site of the grove where Diti practised her austerities, Viśāla, a son of Ikṣwāku, built the city of Viśālā. Sumati, the contemporary ruler of Viśālā, receives Viśwāmitra and his party as his distinguished guests",
+"verses": 22,
+"heading_sa": "सप्तचत्वारिंशः सर्गः"
+},
+{
+"canto": 48,
+"title_en": "Having stayed overnight at Viśālā as an honoured guest of Sumati, Śrī Rāma, accompanied by Viśwāmitra and the other sages, heads towards Mithilā (the capital of King Janaka) and, on reaching on the way a deserted hermitage and, inquiring about it, is told by Viśwāmitra how Ahalyā, wife of Sage Gautama, whose hermitage it was, was subjected to a curse by her husband",
+"verses": 33,
+"heading_sa": "अष्टचत्वारिंशः सर्गः"
+},
+{
+"canto": 49,
+"title_en": "At the intercession of the gods, Indra is supplied with testicles of a ram; Ahalyā gets back her pristine celestial form at the very sight of Śrī Rāma, the moment he enters the hermitage, and the two divine brothers are entertained by the lady with the help of her husband",
+"verses": 22,
+"heading_sa": "एकोनपञ्चाशः सर्गः"
+},
+{
+"canto": 50,
+"title_en": "Śrī Rāma and others reach Mithilā and are received in advance by King Janaka, headed by his family priest, Śatānanda; Viśwāmitra satisfies their curiosity about the two princes of Ayodhyā",
+"verses": 25,
+"heading_sa": "पञ्चाशः सर्गः"
+},
+{
+"canto": 51,
+"title_en": "At the request of Śatānanda, Viśwāmitra tells him how Ahalyā was redeemed by Śrī Rāma and entertained him with the help of her husband. And Śatānanda in his turn commences narrating to Śrī Rāma the story of Viśwāmitra",
+"verses": 28,
+"heading_sa": "एकपञ्चाशः सर्गः"
+},
+{
+"canto": 52,
+"title_en": "Vasiṣṭha enjoins his cow of plenty, Śabalā by name, to yield necessary articles for entertaining Viśwāmitra",
+"verses": 23,
+"heading_sa": "द्विपञ्चाशः सर्गः"
+},
+{
+"canto": 53,
+"title_en": "Heartily entertained alongwith his army by Vasiṣṭha with delicious foods and drinks yielded by his cow of plenty, Viśwāmitra asks of him the cow, which Vasiṣṭha declines to part with",
+"verses": 25,
+"heading_sa": "त्रिपञ्चाशः सर्गः"
+},
+{
+"canto": 54,
+"title_en": "On Viśwāmitra attempting to take her away by force, Śabalā seeks to know Vasiṣṭha’s mind, and at his instance produces a multitude of warriors that disperse Viśwāmitra’s army",
+"verses": 23,
+"heading_sa": "चतुःपञ्चाशः सर्गः"
+},
+{
+"canto": 55,
+"title_en": "His entire army having been exterminated by the warriors produced by Śabalā and his hundred sons reduced to ashes by the very roar of Vasiṣṭha even as they assailed him, Viśwāmitra retires to the Himālayas for austerities and, receiving a number of missiles from Lord Śiva, tries them on the inmates of Vasiṣṭha’s hermitage; Vasiṣṭha meets him with a mere staff appropriate to a Brāhmaṇa",
+"verses": 28,
+"heading_sa": "पञ्चपञ्चाशः सर्गः"
+},
+{
+"canto": 56,
+"title_en": "With his Brahmanical staff alone Vasiṣṭha renders ineffectual all the mystic missiles discharged by Viśwāmitra, whereupon the latter condemns military strength and makes up his mind to practise austerities with a view to attaining Brahmanhood",
+"verses": 24,
+"heading_sa": "षट्पञ्चाशः सर्गः"
+},
+{
+"canto": 57,
+"title_en": "Viśwāmitra embarks on a severe course of austerities with a view to attaining Brahmanhood. In the meantime, King Triśaṅku of Ayodhyā requests Vasiṣṭha to conduct for him a sacrifice which may enable him bodily to ascend to heaven and, on Vasiṣṭha declining to comply with his request, approaches his sons for the same purpose",
+"verses": 22,
+"heading_sa": "सप्तपञ्चाशः सर्गः"
+},
+{
+"canto": 58,
+"title_en": "Having been repulsed by Vasiṣṭha’s sons as well, Triśaṅku gets ready to seek another priest, whereupon he is degraded by the curse of Vasiṣṭha’s sons to the position of a Cāṇḍāla and approaches Viśwāmitra with the same request",
+"verses": 24,
+"heading_sa": "अष्टपञ्चाशः सर्गः"
+},
+{
+"canto": 59,
+"title_en": "Viśwāmitra assures Triśaṅku of his help, sends word to a number of sages, inviting them to conduct a sacrifice for Triśaṅku, and pronounces a curse on those who decline to come",
+"verses": 22,
+"heading_sa": "एकोनषष्टितमः सर्गः"
+},
+{
+"canto": 60,
+"title_en": "At the instance of Viśwāmitra the sages assembled at his hermitage commence a sacrifice; on the gods failing to appear at the sacrifice to accept the offerings, Viśwāmitra sends Triśaṅku bodily to heaven by dint of his own spiritual power, but the latter is expelled by Indra, on which Viśwāmitra stops him in the air and proceeds to create a new heaven and desists from his purpose only on the gods granting his desire",
+"verses": 34,
+"heading_sa": "षष्टितमः सर्गः"
+},
+{
+"canto": 61,
+"title_en": "The animal to be sacrificed at the sacrificial performance of King Ambarīṣa having been stolen away by Indra appearing in disguise, the arch-priest enjoined the king to secure a human beast as a substitute. Wandering in search of such a beast, Ambarīṣa saw the sage Ṛcīka at Bhṛgutuṅga and requested him to hand over his juvenile son in exchange for a hundred thousand cows. On the parents declining to part with their eldest and youngest sons, the middle one, Śunaḥśepa by name, voluntarily offered himself for being sold and the king returned with him to his capital",
+"verses": 24,
+"heading_sa": "एकषष्टितमः सर्गः"
+},
+{
+"canto": 62,
+"title_en": "On reaching Puṣkara, while Ambarīṣa is taking rest, Śunaḥśepa approaches Viśwāmitra, who was practising austerities there, and inquires of him a means of escaping death without meeting with the king’s opposition, whereupon Viśwāmitra teaches him a prayer each for propitiating Indra and Lord Viṣṇu, respectively, by reciting which the boy secures release from Ambarīṣa’s bondage and the latter gets the reward of the sacrifice without sacrificing him",
+"verses": 28,
+"heading_sa": "द्विषष्टितमः सर्गः"
+},
+{
+"canto": 63,
+"title_en": "Brahmā pays a visit to Viśwāmitra at Puṣkara and rewards him with the status of a Ṛṣi (seer). There he feels enamoured of Menakā, a celestial nymph deputed by Indra, and enjoys life with her for ten years. At last he realizes his folly and retires to the Himālayas, where he renews his austerities and is rewarded with the status of a Maharṣi by Brahmā. Still dissatisfied, he prosecutes his austerities with renewed vigour",
+"verses": 26,
+"heading_sa": "त्रिषष्टितमः सर्गः"
+},
+{
+"canto": 64,
+"title_en": "Petrifying by means of a curse Rambhā, the celestial nymph sent by Indra to wean him from his austerities, Viśwāmitra resolves upon a further course of austerities",
+"verses": 20,
+"heading_sa": "चतुःषष्टितमः सर्गः"
+},
+{
+"canto": 65,
+"title_en": "On Viśwāmitra not ceasing from his austerities even on his being conferred the title of a Brahmarṣi by Brahmā, Vasiṣṭha, as urged by gods, recognizes it and here ends the narration of Śatānanda. Having worshipped Viśwāmitra, King Janaka then returns to his palace",
+"verses": 40,
+"heading_sa": "पञ्चषष्टितमः सर्गः"
+},
+{
+"canto": 66,
+"title_en": "On Viśwāmitra apprising Janaka of the eagerness of Śrī Rāma and Lakṣmaṇa to see his famous bow, Janaka reveals to him its glory and tells him how he got it as well as Sītā and also of his pledge to give her in marriage to Śrī Rāma if he would string it",
+"verses": 26,
+"heading_sa": "षट्षष्टितमः सर्गः"
+},
+{
+"canto": 67,
+"title_en": "Urged by Viśwāmitra, Śrī Rāma bends the bow, sent by Janaka to the sacrificial hall, in order to string it and in the process breaks it, whereupon Janaka with the concurrence of Viśwāmitra sends his counsellors to Ayodhyā to invite Emperor Daśaratha for the wedding",
+"verses": 27,
+"heading_sa": "सप्तषष्टितमः सर्गः"
+},
+{
+"canto": 68,
+"title_en": "Reaching Ayodhyā, the counsellors of Janaka tell Daśaratha how Śrī Rāma broke the bow of Lord Śiva in Janaka’s custody and won the hand of his daughter, and convey to him their master’s invitation for the wedding, on which Daśaratha makes up his mind in consultation with Vasiṣṭha to depart for Mithilā at an early date",
+"verses": 19,
+"heading_sa": "अष्टषष्टितमः सर्गः"
+},
+{
+"canto": 69,
+"title_en": "With a large number of followers, Daśaratha proceeds to Mithilā for the wedding and is received with signal honour by Janaka and his people and comfortably lodged",
+"verses": 19,
+"heading_sa": "एकोनसप्ततितमः सर्गः"
+},
+{
+"canto": 70,
+"title_en": "Janaka sends for his younger brother, Kuśadhwaja, from Sāṅkāśyā. Invited by him, Daśaratha meets Janaka at the latter’s palace, where at the instance of Daśaratha, Vasiṣṭha glorifies the race of Ikṣwāku",
+"verses": 45,
+"heading_sa": "सप्ततितमः सर्गः"
+},
+{
+"canto": 71,
+"title_en": "Recounting his own pedigree, Janaka offers the hand of his two daughters, Sītā and Ūrmilā, to Śrī Rāma and Lakṣmaṇa, respectively",
+"verses": 24,
+"heading_sa": "एकसप्ततितमः सर्गः"
+},
+{
+"canto": 72,
+"title_en": "Vasiṣṭha and Viśwāmitra jointly ask for the hand of the two daughters of Kuśadhwaja in favour of Bharata and Śatrughna and Janaka acquiesces in the proposal. Thereupon Daśaratha gets his sons to perform the rite of Samāvartana and himself performs the Nāndīśrāddha",
+"verses": 25,
+"heading_sa": "द्विसप्ततितमः सर्गः"
+},
+{
+"canto": 73,
+"title_en": "Janaka escorts Daśaratha and his four sons clad in nuptial attire to the pavilion erected for the wedding. Placing Viśwāmitra and Śatānanda ahead, Vasiṣṭha conducts the marriage ceremony. Śrī Rāma and his three brothers clasp the hand of Sītā and her sisters. Singing and dancing for joy, the gods rain heavenly flowers on the brides and bridegrooms",
+"verses": 40,
+"heading_sa": "त्रिसप्ततितमः सर्गः"
+},
+{
+"canto": 74,
+"title_en": "Taking leave of Janaka and Daśaratha, Viśwāmitra returns to his own hermitage and, accepting large wedding presents, Daśaratha too turns back to Ayodhyā alongwith his sons and their newly- wedded brides. On the way the irascible and redoubtable Paraśurāma, a sworn enemy of the Kṣatriyas, suddenly appears before them, axe in hand, and Vasiṣṭha and the other sages accompanying the party offer worship to him",
+"verses": 24,
+"heading_sa": "चतुस्सप्ततितमः सर्गः"
+},
+{
+"canto": 75,
+"title_en": "Turning a deaf ear to Daśaratha’s prayer, Paraśurāma relates the history of the bows belonging to Lords Śiva and Viṣṇu and challenges Śrī Rāma to string the bow of Lord Viṣṇu in his possession",
+"verses": 28,
+"heading_sa": "पञ्चसप्ततितमः सर्गः"
+},
+{
+"canto": 76,
+"title_en": "Fitting the arrow to the bow of Lord Viṣṇu and declaring it as unfailing, Śrī Rāma asks Paraśurāma to point out at whom it may be discharged, and at the instance of the latter puts an end to his title to the (ethereal) worlds earned by him through his austerities. Recognizing Śrī Rāma to be no other than Lord Viṣṇu and taking leave of him, Paraśurāma withdraws to Mount Mahendra in order to resume his austerities",
+"verses": 24,
+"heading_sa": "षट्सप्ततितमः सर्गः"
+},
+{
+"canto": 77,
+"title_en": "On the departure of Paraśurāma, Śrī Rāma hands over the bow of Lord Viṣṇu to Varuṇa (the god of water) and, sending his army ahead, King Daśaratha enters Ayodhyā. After some days Prince Yudhājit, Bharata’s maternal uncle takes away Bharata and Śatrughna to his father’s capital",
+"verses": 29,
+"heading_sa": "सप्तसप्ततितमः सर्गः"
+}
+]
+}
+]

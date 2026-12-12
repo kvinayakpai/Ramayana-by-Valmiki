@@ -11,6 +11,8 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
+| `index.html`, `site/` | The reading site: open `index.html` through any web server; it reads `data/` and shows each canto verse by verse |
+| `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
 | `tools/` | The scripts that read the book (see below) |
 | `_state.txt` | Where the work stands |
 | `OVERRIDES.md` | Every hand correction, with date and exact words |
