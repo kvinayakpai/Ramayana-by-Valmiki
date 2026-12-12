@@ -8,42 +8,47 @@ const get = (p) => cache[p] || (cache[p] = fetch(p).then((r) => { if (!r.ok) thr
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KANDA_NAMES = { 1: ['Bālakāṇḍa', 'बालकाण्डम्', 'ಬಾಲಕಾಂಡ'], 2: ['Ayodhyākāṇḍa', 'अयोध्याकाण्डम्', 'ಅಯೋಧ್ಯಾಕಾಂಡ'], 3: ['Araṇyakāṇḍa', 'अरण्यकाण्डम्', 'ಅರಣ್ಯಕಾಂಡ'],
   4: ['Kiṣkindhākāṇḍa', 'किष्किन्धाकाण्डम्', 'ಕಿಷ್ಕಿಂಧಾಕಾಂಡ'], 5: ['Sundarakāṇḍa', 'सुन्दरकाण्डम्', 'ಸುಂದರಕಾಂಡ'], 6: ['Yuddhakāṇḍa', 'युद्धकाण्डम्', 'ಯುದ್ಧಕಾಂಡ'], 7: ['Uttarakāṇḍa', 'उत्तरकाण्डम्', 'ಉತ್ತರಕಾಂಡ'] };
-const LANG_IDX = { en: 0, dev: 1, kn: 2 };
-const SCRIPT_DIR = { en: 'iast', dev: 'sa', kn: 'kn' };
-const DIGITS = { en: '0123456789', dev: '०१२३४५६७८९', kn: '೦೧೨೩೪೫೬೭೮೯' };
+const LANG_IDX = { en: 0, dev: 1, hi: 1, kn: 2 };
+const SCRIPT_DIR = { en: 'iast', dev: 'sa', hi: 'sa', kn: 'kn' };
+/* Draft translations of the book's English, one verse-keyed file per language (data/tr/), awaiting native review */
+const TR_DIR = { dev: 'sa', hi: 'hi', kn: 'kn' };
+const DIGITS = { en: '0123456789', dev: '०१२३४५६७८९', hi: '०१२३४५६७८९', kn: '೦೧೨೩೪೫೬೭೮೯' };
 
 const UI_STRINGS = {
-  brandName:    { en: 'Vālmīki <em>Rāmāyaṇa</em>', dev: 'वाल्मीकिरामायणम्', kn: 'ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣ' },
-  brandCrumb:   { en: 'Gita Press', dev: 'गीताप्रेस', kn: 'ಗೀತಾಪ್ರೆಸ್' },
-  navKandas:    { en: 'Kāṇḍas', dev: 'काण्डानि', kn: 'ಕಾಂಡಗಳು' },
-  navBrowse:    { en: 'Names', dev: 'नामानि', kn: 'ಹೆಸರುಗಳು' },
-  navFocus:     { en: 'Focus', dev: 'विवरणम्', kn: 'ವಿವರಣೆ' },
-  navChat:      { en: 'Chat', dev: 'संवादः', kn: 'ಸಂವಾದ' },
-  searchPlaceholder: { en: 'Search names and verses…', dev: 'नामानि श्लोकान् वा अन्विष्यतु…', kn: 'ಹೆಸರು, ಶ್ಲೋಕಗಳನ್ನು ಹುಡುಕಿ…' },
-  all:          { en: 'All', dev: 'सर्वम्', kn: 'ಎಲ್ಲ' },
-  allKandas:    { en: 'All Kāṇḍas', dev: 'सर्वाणि काण्डानि', kn: 'ಎಲ್ಲ ಕಾಂಡಗಳು' },
-  cantos:       { en: 'cantos', dev: 'सर्गाः', kn: 'ಸರ್ಗಗಳು' },
-  canto:        { en: 'Canto', dev: 'सर्गः', kn: 'ಸರ್ಗ' },
-  shlokas:      { en: 'shlokas', dev: 'श्लोकाः', kn: 'ಶ್ಲೋಕಗಳು' },
-  names:        { en: 'names', dev: 'नामानि', kn: 'ಹೆಸರುಗಳು' },
-  places:       { en: 'places', dev: 'स्थानानि', kn: 'ಸ್ಥಳಗಳು' },
-  jumpToCanto:  { en: 'Canto:', dev: 'सर्गः:', kn: 'ಸರ್ಗ:' },
-  jumpToVerse:  { en: 'Jump to Verse:', dev: 'श्लोकं गच्छतु:', kn: 'ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಿ:' },
-  onlyShlokas:  { en: 'Only Shlokas', dev: 'केवल-श्लोकाः', kn: 'ಕೇವಲ ಶ್ಲೋಕಗಳು' },
-  shlokasTr:    { en: 'Shlokas + Translation', dev: 'स-अनुवाद', kn: 'ಶ್ಲೋಕ + ಅನುವಾದ' },
-  showTr:       { en: 'Show Translation ▾', dev: 'अनुवादं दर्शयतु ▾', kn: 'ಅನುವಾದ ನೋಡಿ ▾' },
-  hideTr:       { en: 'Hide Translation ▴', dev: 'अनुवादं गोपयतु ▴', kn: 'ಅನುವಾದ ಮುಚ್ಚಿ ▴' },
-  notes:        { en: 'Notes', dev: 'टिप्पण्यः', kn: 'ಟಿಪ್ಪಣಿಗಳು' },
-  prev:         { en: '‹ Previous canto', dev: '‹ पूर्वसर्गः', kn: '‹ ಹಿಂದಿನ ಸರ್ಗ' },
-  next:         { en: 'Next canto ›', dev: 'उत्तरसर्गः ›', kn: 'ಮುಂದಿನ ಸರ್ಗ ›' },
-  noMatch:      { en: 'Nothing matches', dev: 'न किमपि सम्मतम्', kn: 'ಯಾವುದೂ ಹೊಂದಿಲ್ಲ' },
-  pickName:     { en: 'Pick a name from Names, or a name under a verse, to see every verse where it appears.', dev: 'नामानि इत्यतः नाम चिनोतु।', kn: 'ಹೆಸರುಗಳು ಪಟ್ಟಿಯಿಂದ ಒಂದು ಹೆಸರನ್ನು ಆರಿಸಿ.' },
-  showMore:     { en: 'Show more', dev: 'अधिकं दर्शयतु', kn: 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ' },
-  loading:      { en: 'Loading…', dev: 'प्रतीक्षताम्…', kn: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ…' },
-  inNames:      { en: 'Names', dev: 'नामानि', kn: 'ಹೆಸರುಗಳು' },
-  inVerses:     { en: 'Verses', dev: 'श्लोकाः', kn: 'ಶ್ಲೋಕಗಳು' },
-  noSanskrit:   { en: 'The book prints this translation without its Sanskrit verse.', dev: 'अत्र ग्रन्थे मूलश्लोकः न मुद्रितः।', kn: 'ಪುಸ್ತಕದಲ್ಲಿ ಈ ಅನುವಾದಕ್ಕೆ ಮೂಲ ಶ್ಲೋಕ ಮುದ್ರಿತವಾಗಿಲ್ಲ.' },
-  translationEn:{ en: '', dev: 'आङ्ग्लानुवादः (ग्रन्थात्)', kn: 'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ (ಪುಸ್ತಕದಿಂದ)' },
+  brandName:    { en: 'Vālmīki <em>Rāmāyaṇa</em>', dev: 'वाल्मीकिरामायणम्', hi: 'वाल्मीकि रामायण', kn: 'ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣ' },
+  brandCrumb:   { en: 'Gita Press', dev: 'गीताप्रेस', hi: 'गीताप्रेस', kn: 'ಗೀತಾಪ್ರೆಸ್' },
+  navKandas:    { en: 'Kāṇḍas', dev: 'काण्डानि', hi: 'काण्ड', kn: 'ಕಾಂಡಗಳು' },
+  navBrowse:    { en: 'Names', dev: 'नामानि', hi: 'नाम', kn: 'ಹೆಸರುಗಳು' },
+  navFocus:     { en: 'Focus', dev: 'विवरणम्', hi: 'विवरण', kn: 'ವಿವರಣೆ' },
+  navChat:      { en: 'Chat', dev: 'संवादः', hi: 'संवाद', kn: 'ಸಂವಾದ' },
+  searchPlaceholder: { en: 'Search names and verses…', dev: 'नामानि श्लोकान् वा अन्विष्यतु…', hi: 'नाम या श्लोक खोजें…', kn: 'ಹೆಸರು, ಶ್ಲೋಕಗಳನ್ನು ಹುಡುಕಿ…' },
+  all:          { en: 'All', dev: 'सर्वम्', hi: 'सभी', kn: 'ಎಲ್ಲ' },
+  allKandas:    { en: 'All Kāṇḍas', dev: 'सर्वाणि काण्डानि', hi: 'सभी काण्ड', kn: 'ಎಲ್ಲ ಕಾಂಡಗಳು' },
+  cantos:       { en: 'cantos', dev: 'सर्गाः', hi: 'सर्ग', kn: 'ಸರ್ಗಗಳು' },
+  canto:        { en: 'Canto', dev: 'सर्गः', hi: 'सर्ग', kn: 'ಸರ್ಗ' },
+  shlokas:      { en: 'shlokas', dev: 'श्लोकाः', hi: 'श्लोक', kn: 'ಶ್ಲೋಕಗಳು' },
+  names:        { en: 'names', dev: 'नामानि', hi: 'नाम', kn: 'ಹೆಸರುಗಳು' },
+  places:       { en: 'places', dev: 'स्थानानि', hi: 'स्थान', kn: 'ಸ್ಥಳಗಳು' },
+  jumpToCanto:  { en: 'Canto:', dev: 'सर्गः:', hi: 'सर्ग:', kn: 'ಸರ್ಗ:' },
+  jumpToVerse:  { en: 'Jump to Verse:', dev: 'श्लोकं गच्छतु:', hi: 'श्लोक पर जाएँ:', kn: 'ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಿ:' },
+  onlyShlokas:  { en: 'Only Shlokas', dev: 'केवल-श्लोकाः', hi: 'केवल श्लोक', kn: 'ಕೇವಲ ಶ್ಲೋಕಗಳು' },
+  shlokasTr:    { en: 'Shlokas + Translation', dev: 'स-अनुवाद', hi: 'श्लोक + अनुवाद', kn: 'ಶ್ಲೋಕ + ಅನುವಾದ' },
+  showTr:       { en: 'Show Translation ▾', dev: 'अनुवादं दर्शयतु ▾', hi: 'अनुवाद दिखाएँ ▾', kn: 'ಅನುವಾದ ನೋಡಿ ▾' },
+  hideTr:       { en: 'Hide Translation ▴', dev: 'अनुवादं गोपयतु ▴', hi: 'अनुवाद छिपाएँ ▴', kn: 'ಅನುವಾದ ಮುಚ್ಚಿ ▴' },
+  notes:        { en: 'Notes', dev: 'टिप्पण्यः', hi: 'टिप्पणियाँ', kn: 'ಟಿಪ್ಪಣಿಗಳು' },
+  prev:         { en: '‹ Previous canto', dev: '‹ पूर्वसर्गः', hi: '‹ पिछला सर्ग', kn: '‹ ಹಿಂದಿನ ಸರ್ಗ' },
+  next:         { en: 'Next canto ›', dev: 'उत्तरसर्गः ›', hi: 'अगला सर्ग ›', kn: 'ಮುಂದಿನ ಸರ್ಗ ›' },
+  noMatch:      { en: 'Nothing matches', dev: 'न किमपि सम्मतम्', hi: 'कुछ नहीं मिला', kn: 'ಯಾವುದೂ ಹೊಂದಿಲ್ಲ' },
+  pickName:     { en: 'Pick a name from Names, or a name under a verse, to see every verse where it appears.', dev: 'नामानि इत्यतः नाम चिनोतु।', hi: 'जिस नाम के सभी श्लोक देखने हों, उसे नाम सूची से या किसी श्लोक के नीचे से चुनें।', kn: 'ಹೆಸರುಗಳು ಪಟ್ಟಿಯಿಂದ ಒಂದು ಹೆಸರನ್ನು ಆರಿಸಿ.' },
+  showMore:     { en: 'Show more', dev: 'अधिकं दर्शयतु', hi: 'और दिखाएँ', kn: 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ' },
+  loading:      { en: 'Loading…', dev: 'प्रतीक्षताम्…', hi: 'लोड हो रहा है…', kn: 'ಲೋಡ್ ಆಗುತ್ತಿದೆ…' },
+  inNames:      { en: 'Names', dev: 'नामानि', hi: 'नाम', kn: 'ಹೆಸರುಗಳು' },
+  inVerses:     { en: 'Verses', dev: 'श्लोकाः', hi: 'श्लोक', kn: 'ಶ್ಲೋಕಗಳು' },
+  noSanskrit:   { en: 'The book prints this translation without its Sanskrit verse.', dev: 'अत्र ग्रन्थे मूलश्लोकः न मुद्रितः।', hi: 'पुस्तक में इस अनुवाद के साथ मूल श्लोक मुद्रित नहीं है।', kn: 'ಪುಸ್ತಕದಲ್ಲಿ ಈ ಅನುವಾದಕ್ಕೆ ಮೂಲ ಶ್ಲೋಕ ಮುದ್ರಿತವಾಗಿಲ್ಲ.' },
+  trDraft:      { en: '', dev: 'संस्कृतानुवादः (ग्रन्थस्य आङ्ग्लानुवादात्, प्रारूपम्)', hi: 'हिंदी अनुवाद (पुस्तक के अंग्रेज़ी अनुवाद से, मसौदा)', kn: 'ಕನ್ನಡ ಅನುವಾದ (ಪುಸ್ತಕದ ಇಂಗ್ಲಿಷ್ ಅನುವಾದದಿಂದ, ಕರಡು)' },
+  trPending:    { en: '', dev: 'अनुवादः प्रतीक्षते, अधः ग्रन्थस्य आङ्ग्लानुवादः', hi: 'अनुवाद अभी बाकी है, नीचे पुस्तक का अंग्रेज़ी अनुवाद है', kn: 'ಅನುವಾದ ಇನ್ನೂ ಬಾಕಿ ಇದೆ, ಕೆಳಗೆ ಪುಸ್ತಕದ ಇಂಗ್ಲಿಷ್ ಅನುವಾದವಿದೆ' },
+  trNotice:     { en: '', dev: 'अयम् अनुवादः ग्रन्थस्य (गीताप्रेस) आङ्ग्लानुवादात् कृतं प्रारूपम्। मातृभाषिभिः परीक्षणं शिष्टम्।', hi: 'यह अनुवाद पुस्तक (गीताप्रेस) के अंग्रेज़ी अनुवाद से बनाया गया मसौदा है। मातृभाषी पाठक द्वारा जाँच अभी बाकी है।', kn: 'ಈ ಅನುವಾದವು ಪುಸ್ತಕದ (ಗೀತಾಪ್ರೆಸ್) ಇಂಗ್ಲಿಷ್ ಅನುವಾದದಿಂದ ಮಾಡಿದ ಕರಡು. ಮಾತೃಭಾಷಿಗರಿಂದ ಪರಿಶೀಲನೆ ಇನ್ನೂ ಬಾಕಿ ಇದೆ.' },
+  translationEn:{ en: '', dev: 'आङ्ग्लानुवादः (ग्रन्थात्)', hi: 'अंग्रेज़ी अनुवाद (पुस्तक से)', kn: 'ಇಂಗ್ಲಿಷ್ ಅನುವಾದ (ಪುಸ್ತಕದಿಂದ)' },
 };
 const UI = (k) => { const r = UI_STRINGS[k]; return r ? (r[S.lang] !== undefined ? r[S.lang] : r.en) : k; };
 
@@ -74,7 +79,7 @@ function route() {
 
 function setLang(lang) {
   S.lang = lang; localStorage.setItem('vr-lang', lang);
-  document.body.classList.remove('lang-en', 'lang-dev', 'lang-kn');
+  document.body.classList.remove('lang-en', 'lang-dev', 'lang-hi', 'lang-kn');
   document.body.classList.add('lang-' + lang);
   for (const b of document.querySelectorAll('#lang-tabs button')) b.classList.toggle('on', b.dataset.lang === lang);
   $('q').placeholder = UI('searchPlaceholder');
@@ -96,6 +101,11 @@ async function render() {
     const verses = INDEX.reduce((a, k) => a + k.verses, 0), cantos = INDEX.reduce((a, k) => a + k.cantos.length, 0);
     $('stats').textContent = `${num(INDEX.length)} ${UI('navKandas')} · ${num(cantos)} ${UI('cantos')} · ${num(verses)} ${UI('shlokas')}` + (NAMES ? ` · ${num(Object.keys(NAMES).length)} ${UI('names')}` : '');
   } catch (e) { console.error(e); }
+}
+
+async function loadTr(f) {
+  if (!TR_DIR[S.lang]) return {};
+  try { return await get(`data/tr/${TR_DIR[S.lang]}/${f}`); } catch (e) { return {}; }
 }
 
 async function loadNames() {
@@ -123,20 +133,22 @@ async function renderKandas() {
   if (!sel) {
     root.innerHTML = kandaGrid(0) + `<div class="ch-list-wrap"><div class="ch-hd">${esc(UI('allKandas'))}</div>` +
       INDEX.map((k) => `<div class="ch-concept-row"><span class="ch-concept-label" onclick="go('#/${k.kanda}')">${num(k.kanda)}. ${esc(kandaLabel(k.kanda))}</span><span class="ch-verses">${num(k.cantos.length)} ${esc(UI('cantos'))} · ${num(k.verses)} ${esc(UI('shlokas'))}</span></div>`).join('') +
-      `</div><div class="about">The Sanskrit text and the English translation are those of the Gita Press edition, Śrīmad Vālmīki-Rāmāyaṇa (With Sanskrit Text and English Translation). Nothing is added to the book. The Sanskrit shows in IAST under EN, in Devanāgarī under देव and in Kannada letters under ಕನ್ನಡ; the book has an English translation only, so the translation shows in English under every tab.</div>`;
+      `</div><div class="about">The Sanskrit text and the English translation are those of the Gita Press edition, Śrīmad Vālmīki-Rāmāyaṇa (With Sanskrit Text and English Translation). Nothing is added to the book. The Sanskrit shows in IAST under EN, in Devanāgarī under देव and in Kannada letters under ಕನ್ನಡ; the translation is the book's English under EN. Under देव, हिंदी and ಕನ್ನಡ the translation is being turned from the book's English into Sanskrit, Hindi and Kannada, one canto at a time; these are drafts awaiting review by native readers, and the English shows wherever a canto is not done yet.</div>`;
     return;
   }
   const k = INDEX.find((x) => x.kanda === sel);
   if (!k) { root.innerHTML = kandaGrid(sel) + '<div class="empty">—</div>'; return; }
   if (!S.canto) {
+    const trK = await loadTr(kandaFile(sel));
+    if (S.view !== 'kandas' || S.kanda !== sel || S.canto) return;
     root.innerHTML = kandaGrid(sel) + `<div class="ch-list-wrap"><div class="ch-hd">${num(sel)}. ${esc(kandaLabel(sel))}</div><div class="ch-sub">${num(k.cantos.length)} ${esc(UI('cantos'))} · ${num(k.verses)} ${esc(UI('shlokas'))}</div>` +
-      k.cantos.map((c) => `<div class="ch-concept-row"><span><span class="ch-concept-label" onclick="go('#/${sel}/${c.canto}')">${esc(S.lang === 'en' ? c.heading_en : headSa(c.heading_sa))}</span><div class="excerpt">${esc(c.title_en)}</div></span><span class="ch-verses">${num(c.verses)}</span></div>`).join('') + '</div>';
+      k.cantos.map((c) => `<div class="ch-concept-row"><span><span class="ch-concept-label" onclick="go('#/${sel}/${c.canto}')">${esc(S.lang === 'en' ? c.heading_en : headSa(c.heading_sa))}</span><div class="excerpt">${esc(trK[`${sel}.${c.canto}.title`] || c.title_en)}</div></span><span class="ch-verses">${num(c.verses)}</span></div>`).join('') + '</div>';
     window.scrollTo(0, 0);
     return;
   }
   root.innerHTML = kandaGrid(sel) + `<div class="ch-list-wrap"><div class="empty">${esc(UI('loading'))}</div></div>`;
   const f = kandaFile(sel);
-  const [text, en, cantos, notes] = await Promise.all([get(`data/${SCRIPT_DIR[S.lang]}/${f}`), get(`data/en/${f}`), get(`data/cantos/${f}`), get(`data/notes/${f}`), loadNames()]);
+  const [text, en, cantos, notes, tr] = await Promise.all([get(`data/${SCRIPT_DIR[S.lang]}/${f}`), get(`data/en/${f}`), get(`data/cantos/${f}`), get(`data/notes/${f}`), loadTr(f), loadNames()]);
   if (S.view !== 'kandas' || S.kanda !== sel) return;
   const at = cantos.findIndex((x) => String(x.canto) === String(S.canto));
   const info = cantos[at];
@@ -148,11 +160,14 @@ async function renderKandas() {
   const trBlock = (b) => {
     const label = b.r[0] === b.r[1] ? num(b.r[0]) : `${num(b.r[0])}–${num(b.r[1])}`;
     const chips = (BLOCK_NAMES[b.key] || []).map((n) => `<span class="sl-concept-chip" onclick="go('#/name/${encodeURIComponent(n)}')">${esc(n)}</span>`).join('');
-    return `<div><span class="sl-tr-ref">(${label})</span>${esc(en[b.key])}</div>` + (chips ? `<div class="sl-concepts">${chips}</div>` : '');
+    const t = tr[b.key];
+    const body = t ? `<div class="tr-text">${esc(t)}</div>` : (TR_DIR[S.lang] ? `<div class="tr-pending">${esc(UI('trPending'))}</div>` : '') + `<div class="tr-en">${esc(en[b.key])}</div>`;
+    return `<div><span class="sl-tr-ref">(${label})</span>${body}</div>` + (chips ? `<div class="sl-concepts">${chips}</div>` : '');
   };
   const trHtml = (id, bs) => !bs.length ? '' :
     `<button class="sl-toggle-btn" onclick="toggleTr('${id}')" id="btn-${id}">${esc(UI(S.showTr ? 'hideTr' : 'showTr'))}</button>` +
-    `<div class="sl-meaning${collapsed}" id="tr-${id}">${UI('translationEn') ? `<div class="sl-tr-ref">${esc(UI('translationEn'))}</div>` : ''}${bs.map(trBlock).join('')}</div>`;
+    `<div class="sl-meaning${collapsed}" id="tr-${id}">${trHead(bs)}${bs.map(trBlock).join('')}</div>`;
+  const trHead = (bs) => { const lab = bs.every((b) => tr[b.key]) ? UI('trDraft') : UI('translationEn'); return lab ? `<div class="sl-tr-ref">${esc(lab)}</div>` : ''; };
   let cards = '', bi = 0;
   for (const v of verses) {
     const orphans = [];
@@ -178,10 +193,11 @@ async function renderKandas() {
         <button class="ch-toggle-btn${S.showTr ? ' active' : ''}" id="global-tr" onclick="setGlobalTr(true)">${esc(UI('shlokasTr'))}</button>
       </div>
     </div>
-    <div class="canto-head"><div class="h-sa">${esc(headSa(info.heading_sa))}</div><div class="h-en">${esc(info.heading_en)}</div><div class="t-en">${(info.title_en || []).map(esc).join(' ')}</div></div>
+    <div class="canto-head"><div class="h-sa">${esc(headSa(info.heading_sa))}</div><div class="h-en">${esc(info.heading_en)}</div><div class="t-en">${esc(tr[`${sel}.${S.canto}.title`] || (info.title_en || []).join(' '))}</div></div>
+    ${blocks.some((b) => tr[b.key]) ? `<div class="tr-notice">${esc(UI('trNotice'))}</div>` : ''}
     <div class="ch-section-hd">${esc(UI('canto'))} ${esc(S.canto)} · ${num(verses.length)} ${esc(UI('shlokas'))}</div>
     ${cards}
-    <div class="colophon"><div class="c-sa">${esc(headSa(info.colophon_sa || ''))}</div><div>${(info.colophon_en || []).map(esc).join(' ')}</div></div>
+    <div class="colophon"><div class="c-sa">${esc(headSa(info.colophon_sa || ''))}</div><div>${esc(tr[`${sel}.${S.canto}.colophon`] || (info.colophon_en || []).join(' '))}</div></div>
     ${info.kanda_end_sa || info.kanda_end_en ? `<div class="colophon"><div class="c-sa">${esc(headSa(info.kanda_end_sa || '')).replace(/\n/g, '<br>')}</div><div>${esc(info.kanda_end_en || '').replace(/\n/g, '<br>')}</div></div>` : ''}
     ${ns.length ? `<div class="notes"><div class="ch-section-hd">${esc(UI('notes'))}</div>${ns.map((x) => `<p>${esc(x.text)}</p>`).join('')}</div>` : ''}
     <div class="pager"><span>${prev ? `<button class="ch-toggle-btn" onclick="go('#/${sel}/${prev.canto}')">${esc(UI('prev'))}</button>` : ''}</span><span>${next ? `<button class="ch-toggle-btn" onclick="go('#/${sel}/${next.canto}')">${esc(UI('next'))}</button>` : ''}</span></div>
@@ -305,19 +321,22 @@ async function renderSearch() {
    (the same stored key the Gītā viewer uses on this site). */
 const chatState = { msgs: [], loading: false };
 let voiceRec = null, voiceMode = false;
-const VOICE_LANGS = { en: 'en-IN', dev: 'hi-IN', kn: 'kn-IN' };
+const VOICE_LANGS = { en: 'en-IN', dev: 'hi-IN', hi: 'hi-IN', kn: 'kn-IN' };
 const CHAT_MODEL = 'claude-sonnet-4-6';
 const CHAT_UI = {
   en: { intro: 'Ask about the Vālmīki Rāmāyaṇa. Answers use only verses of this book (the Gita Press English translation), with their references.', placeholder: 'Ask about a person, event or verse…', newConv: '↺ New conversation',
         sugg: ['Who is Jaṭāyu?', 'Why does Rāma go to the forest?', 'How does Hanumān cross the sea?', 'What does Sītā say to Hanumān in the Aśoka grove?'] },
   dev: { intro: 'वाल्मीकिरामायणस्य विषये पृच्छतु। उत्तरं केवलं ग्रन्थस्य श्लोकेभ्यः।', placeholder: 'व्यक्तिं घटनां श्लोकं वा पृच्छतु…', newConv: '↺ नूतनः संवादः',
         sugg: ['जटायुः कः?', 'रामः वनं किमर्थं गच्छति?', 'हनुमान् समुद्रं कथं तरति?'] },
+  hi: { intro: 'वाल्मीकि रामायण के बारे में पूछें। उत्तर केवल इस पुस्तक के श्लोकों से दिए जाते हैं।', placeholder: 'किसी व्यक्ति, घटना या श्लोक के बारे में पूछें…', newConv: '↺ नया संवाद',
+        sugg: ['जटायु कौन हैं?', 'राम वन क्यों जाते हैं?', 'हनुमान समुद्र कैसे पार करते हैं?'] },
   kn: { intro: 'ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣದ ಬಗ್ಗೆ ಕೇಳಿ. ಉತ್ತರಗಳು ಈ ಪುಸ್ತಕದ ಶ್ಲೋಕಗಳಿಂದ ಮಾತ್ರ.', placeholder: 'ವ್ಯಕ್ತಿ, ಘಟನೆ ಅಥವಾ ಶ್ಲೋಕದ ಬಗ್ಗೆ ಕೇಳಿ…', newConv: '↺ ಹೊಸ ಸಂವಾದ',
         sugg: ['ಜಟಾಯು ಯಾರು?', 'ರಾಮನು ಕಾಡಿಗೆ ಏಕೆ ಹೋಗುತ್ತಾನೆ?', 'ಹನುಮಂತನು ಸಮುದ್ರವನ್ನು ಹೇಗೆ ದಾಟುತ್ತಾನೆ?'] },
 };
 const LANG_LINE = {
   en: 'Write your answer in English. Give Sanskrit words in IAST.',
   dev: 'Write your answer in Sanskrit in Devanāgarī script.',
+  hi: 'Write your answer in Hindi in Devanāgarī script.',
   kn: 'Write your answer in Kannada script.',
 };
 const STOP = new Set('the a an and or of to in on at by for with from is are was were be been who whom what when where why how which that this these those does did do done his her their its he she they it him them as into upon about tell me say says said there here than then also not no yes all any some one two'.split(' '));

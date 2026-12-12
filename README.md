@@ -12,7 +12,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
-| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव in Devanāgarī, ಕನ್ನಡ in Kannada letters; the translation is the book's English under every tab. `index.html` opens it. |
+| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव and हिंदी in Devanāgarī, ಕನ್ನಡ in Kannada letters. The translation is the book's English under EN; under देव, हिंदी and ಕನ್ನಡ it is a draft Sanskrit, Hindi or Kannada translation of that English, awaiting native review (see `TRANSLATIONS.md`), or the English where a canto is not done yet. `index.html` opens it. |
 | `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
 | `data/names.json` | Index of names: each name as the book's English prints it, with the English blocks where it appears, made by `tools/build_names.py` |
 | `tools/` | The scripts that read the book (see below) |

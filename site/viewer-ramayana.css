@@ -25,3 +25,13 @@ body.lang-en .sl-verse { font-family: 'Cormorant Garamond', serif; font-size: 17
 .chat-sources a { color: var(--rust); cursor: pointer; }
 .about { font-size: 12.5px; color: var(--ink-fade); line-height: 1.6; padding: 0 16px 20px; }
 a.ref-link { color: var(--rust); text-decoration: none; cursor: pointer; }
+
+/* draft translations (data/tr/) */
+body.lang-dev .tr-text{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;font-size:17px;line-height:1.75}
+body.lang-hi .tr-text{font-family:'Noto Sans Devanagari',serif;font-size:16px;line-height:1.75}
+body.lang-kn .tr-text{font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:16px;line-height:1.75}
+body.lang-hi .sl-verse,body.lang-hi .canto-head .h-sa,body.lang-hi .colophon .c-sa{font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif}
+.tr-pending{font-size:12px;font-style:italic;color:var(--muted,#8a7a66);margin:2px 0}
+.tr-notice{margin:6px 0 12px;padding:8px 12px;border-left:3px solid #b8702a;background:rgba(184,112,42,.07);font-size:13px;line-height:1.55}
+body.lang-dev .tr-notice,body.lang-hi .tr-notice{font-family:'Noto Sans Devanagari',sans-serif}
+body.lang-kn .tr-notice{font-family:'Noto Sans Kannada',sans-serif}
