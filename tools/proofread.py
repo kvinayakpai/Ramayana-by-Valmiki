@@ -11,7 +11,7 @@ import json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(__file__))
 from decode_sanskrit import decode
 from clean_english import clean
-from parse_book import kind, unbold, merge_lone_marks, SA_TEXT_FIX
+from parse_book import kind, unbold, merge_lone_marks, merge_inline_sa, SA_TEXT_FIX
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KANDAS = [(1, 'bala', 59, 282), (2, 'ayodhya', 283, 714), (3, 'aranya', 715, 928), (4, 'kishkindha', 929, 1168),
@@ -38,7 +38,7 @@ def main(dump, out):
     for n, slug, a, b in KANDAS:
         hs, he = hay(n, slug)
         for p in range(a, b + 1):
-            page = merge_lone_marks(json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8')))
+            page = merge_inline_sa(merge_lone_marks(json.load(open(os.path.join(dump, "p%04d.json" % p), encoding="utf-8"))))
             report['pages'] += 1
             for l in page['lines']:
                 if l['y'] > 650: continue

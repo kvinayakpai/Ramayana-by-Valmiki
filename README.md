@@ -12,7 +12,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
-| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Tatva Jalam Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव in Devanāgarī, ಕನ್ನಡ in Kannada letters; the translation is the book's English under every tab. `index.html` opens it. |
+| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव in Devanāgarī, ಕನ್ನಡ in Kannada letters; the translation is the book's English under every tab. `index.html` opens it. |
 | `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
 | `data/names.json` | Index of names: each name as the book's English prints it, with the English blocks where it appears, made by `tools/build_names.py` |
 | `tools/` | The scripts that read the book (see below) |
@@ -49,7 +49,7 @@ The canto counts are the book's own closing lines. The book also prints a few in
 
 ## The viewer and the Gītā viewer
 
-The viewer follows the layout of the Tatva Jalam Bhagavadgita viewer (`viewer.html` in the Bhagavadgita repo) and uses its stylesheet (`site/viewer.css`). What differs:
+The viewer follows the layout of the Bhagavadgita viewer (`viewer.html` in the Bhagavadgita repo) and uses its stylesheet (`site/viewer.css`). What differs:
 
 - No Map, Bridge or concept tiers: those come from the Gītā's concept graph and commentary, and this book has neither. Browse lists the names the book prints instead, and Focus shows every verse where a name appears.
 - No हिंदी tab: the book has no Hindi translation.

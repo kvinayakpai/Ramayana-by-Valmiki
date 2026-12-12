@@ -38,3 +38,7 @@ These are in `SA_TEXT_FIX` in `tools/parse_book.py`.
 - The book's font prints the dot above (ṁ, as in Siṁhikā, Saṁhitā, OṀ) with its own glyphs. They were being read as the dot below (ṃ). They now read ṁ and Ṁ, as printed (checked on pp. 75, 248 and 1776; the dot-below ṃ, as in Vidyuddaṃṣṭra, is a different glyph and stays ṃ).
 - A capital with a dot below (Ṭ in Ṭiṭṭibha, p. 498) was printed as a mark followed by the letter; it now reads Ṭ. Two stray copies of that mark (pp. 1899, 2281) are dropped.
 - The heading "END OF KIṢKINDHĀKĀṆḌA" on p. 1168 had been taken in as a footnote to canto 67; it is no longer shown as a note.
+
+## Sanskrit words inside the English translation (2026-12-12)
+
+On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 2231) the translation prints a Sanskrit word inside an English sentence, for example “vocational pursuits or वार्ता” on p. 650. The PDF keeps those 27 words as separate pieces of the Sanskrit font, so they had dropped out of the English and been shown as a stray note. They are now put back in their place in the sentence, at the position the PDF's own letter spacing gives (`tools/find_inline_gaps.py`, `tools/inline_gaps.json`).

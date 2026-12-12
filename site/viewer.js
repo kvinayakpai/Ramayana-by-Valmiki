@@ -1,4 +1,4 @@
-/* Vālmīki Rāmāyaṇa viewer, laid out like the Tatva Jalam Gītā viewer.
+/* Vālmīki Rāmāyaṇa viewer, laid out like the Bhagavadgita viewer.
    Every verse, translation, heading, note and name shown here comes from the Gita Press book
    (data/*.json, made by tools/). The code only arranges it. */
 'use strict';
@@ -13,7 +13,7 @@ const SCRIPT_DIR = { en: 'iast', dev: 'sa', kn: 'kn' };
 const DIGITS = { en: '0123456789', dev: '०१२३४५६७८९', kn: '೦೧೨೩೪೫೬೭೮೯' };
 
 const UI_STRINGS = {
-  brandName:    { en: 'Vālmīki <em>Rāmāyaṇa</em> · Tatva Jalam', dev: 'वाल्मीकिरामायणम् · तत्त्व-जालम्', kn: 'ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣ · ತತ್ತ್ವ-ಜಾಲ' },
+  brandName:    { en: 'Vālmīki <em>Rāmāyaṇa</em>', dev: 'वाल्मीकिरामायणम्', kn: 'ವಾಲ್ಮೀಕಿ ರಾಮಾಯಣ' },
   brandCrumb:   { en: 'Gita Press', dev: 'गीताप्रेस', kn: 'ಗೀತಾಪ್ರೆಸ್' },
   navKandas:    { en: 'Kāṇḍas', dev: 'काण्डानि', kn: 'ಕಾಂಡಗಳು' },
   navBrowse:    { en: 'Names', dev: 'नामानि', kn: 'ಹೆಸರುಗಳು' },

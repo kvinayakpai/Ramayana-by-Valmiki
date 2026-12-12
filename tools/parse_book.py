@@ -36,6 +36,43 @@ def merge_lone_marks(page):
         lines.remove(m)
     return page
 
+INLINE_GAPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'inline_gaps.json')))
+
+def merge_inline_sa(page):
+    """A Sanskrit word printed inside a line of the English translation (वार्ता on p.650, “अप्” on p.197) is a
+    separate run of the Sanskrit font on the same row: put it back into that English line where the page has its gap."""
+    lines = page['lines']
+    ens = [l for l in lines if kind(l) == 'en_text' and l['col'] in (0, 1)]
+    frags = [l for l in lines if l['fam'] == 'sa' and kind(l) == 'sa_note']
+    put = {}
+    for f in frags:
+        mates = [e for e in ens if e['col'] == f['col'] and abs(e['y'] - f['y']) <= 5]
+        if not mates: continue
+        e = min(mates, key=lambda e: abs(e['y'] - f['y']))
+        put.setdefault(id(e), (e, []))[1].append(f)
+        lines.remove(f)
+    for e, fs in put.values():
+        t = e['text']; ins = []
+        for f in fs:
+            w = re.sub(r'\s+', ' ', decode(f['text'])).strip()
+            at = INLINE_GAPS.get('%d:%.1f:%.1f' % (page['page'], f['y'], f['x0']))
+            if at is not None:            # letters of the English line printed before the word (tools/find_inline_gaps.py)
+                i = 0; seen = 0
+                while i < len(t) and seen < at:
+                    if not t[i].isspace(): seen += 1
+                    i += 1
+            elif f['x0'] <= e['x0'] + 1: i = 0
+            elif f['x0'] >= e['x1'] - 1: i = len(t)
+            else:
+                want = (f['x0'] - e['x0']) / max(1.0, e['x1'] - e['x0']) * len(t)
+                gaps = [m.start() + 1 for m in re.finditer(r' {2,}', t)] or [m.start() for m in re.finditer(' ', t)] or [len(t)]
+                i = min(gaps, key=lambda g: abs(g - want))
+            ins.append((i, w))
+        for i, w in sorted(ins, reverse=True):
+            t = t[:i].rstrip() + ' ' + w + ' ' + t[i:].lstrip()
+        e['text'] = re.sub(r'\(\s+', '(', re.sub(r'\s+(?=[,;.)])', '', t))   # the word sits closed up to its punctuation
+    return page
+
 # Single misreadings of the text layer, fixed by hand against the page: see OVERRIDES.md
 SA_TEXT_FIX = {
     '1.5.8': ('मुक्तपुष्पावकीेर्णेन', 'मुक्तपुष्पावकीर्णेन'),          # p.81
@@ -114,6 +151,8 @@ def join_en(parts):
             out += '\n' + p
         elif out.endswith('-') and p[:1].islower():
             out += p                      # line-end hyphen kept as printed
+        elif out.endswith('—'):
+            out += p                      # the book sets the dash closed up; a line ending in one gets no space
         elif out:
             out += ' ' + p
         else:
@@ -132,7 +171,7 @@ def parse(dump, first, last, kanda):
                    verses_sa={}, verses_en={}, verse_pages={}, colophon_sa='', colophon_en=[], notes=[], page_end=page)
         cantos.append(cur)
     for p in range(first, last + 1):
-        page = merge_lone_marks(json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8')))
+        page = merge_inline_sa(merge_lone_marks(json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8'))))
         base = {}
         for l in page['lines']:
             if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
