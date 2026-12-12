@@ -53,7 +53,7 @@ On 13 pages (139, 197, 201, 262, 343, 488, 614, 650, 1477, 1483, 2024, 2052, 223
 
 ## Page-by-page proofread, Bālakāṇḍa (2026-12-12)
 
-The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa, pp. 59–282, and Ayodhyākāṇḍa is in progress (see below). The rest of Ayodhyākāṇḍa and the other five kāṇḍas are still to be proofread. Findings:
+The page-by-page proofread of the Sanskrit against the page images has covered every page of Bālakāṇḍa through Yuddhakāṇḍa, pp. 59–2011 (see the sections below). Uttarakāṇḍa, pp. 2012–2303, is still to be proofread. Findings:
 
 - **Quote marks in the Sanskrit font** (pp. 89, 105, 209, 1163 and 1923 checked): the Sanskrit font prints its two quote characters as single quotes, ‘…’. They had been read as double quotes. Every Sanskrit quotation in a footnote or inside the English now reads with single quotes, as printed; ‘‘चतुश्शता … ’’ on p. 89 is printed with two of them.
 - **Dotted ellipses in two footnote quotations** (p. 105 “निधाय ...... दृषद्भिरभिहन्यात्”, p. 209 “मधुपर्कः ........... ॥”): the dots are set slightly above the line and had been dropped. `page_notes` in `tools/parse_book.py` now puts them back in place, and the Sanskrit, Hindi and Kannada drafts of the two notes carry them too.
@@ -105,9 +105,9 @@ Checked: pp. 1169–1459, the whole kāṇḍa (pp. 1169–1190 are the second v
 
 One fix from the proofread so far: the physiognomy footnote under 5.35 (pp.1326–1327) is set in two columns, and the site had run each row's left and right halves together, so item 13's second and third lines sat inside item 6 and the list numbers came out as Devanagari digits where the book prints 1., 2. … 15. The footnote now reads the left column and then the right, keeps the numbers as printed, and gives the lead-in "We have read in the Bālakāṇḍa—" its own line before item 15 (tools/parse_book.py NOTE_TWO_COL; tools/export_data.py merge_notes).
 
-## Page-by-page proofread, Yuddhakāṇḍa (in progress)
+## Page-by-page proofread, Yuddhakāṇḍa
 
-Checked so far: pp. 1460–1942. Starred footnotes now sit under the canto whose line carries the star, where a page holds the end of one canto and the start of the next (nine notes moved, each checked against its page). Fixes from the proofread so far:
+Checked: pp. 1460–2011, the whole kāṇḍa. Starred footnotes now sit under the canto whose line carries the star, where a page holds the end of one canto and the start of the next (nine notes moved, each checked against its page). Fixes from the proofread:
 
 - 6.49.9 (p.1636): the print reads विना ९॥, without the first double danda; the verse now ends विना॥ like every other verse.
 - p.1705 (canto 63): the book sets the dagger and double dagger in Helvetica, outside the text font, so the site had run the three footnotes (*, †, ‡) together as one and dropped the two marks from the English of 6.63.7 and 6.63.9. The marks are back in both places and the footnotes are three, as printed (tools/parse_book.py kind and EN_TEXT_FIX; tools/export_data.py MARK).
