@@ -71,7 +71,8 @@ The page-by-page proofread of the Sanskrit against the page images has covered e
 
 ## Page-by-page proofread, Ayodhyākāṇḍa (in progress)
 
-Checked so far: pp. 283–330. Findings:
+Checked so far: pp. 283–354. Findings:
 
 - p.291, 2.2.27, and p.303, 2.4.44: the print sets a word space the PDF text layer lacks (तान् शृणु, राज्यफलानि च); restored (SA_TEXT_FIX).
-- Left as printed (pp. 283-330): कथयन्नास्त p284, ह्यस्त p287, क्षिप्रममर्षितः p310, कैकयी p317, कुब्जाः वक्राः p320, सत्यवाक्शुचिः without a space p327.
+- p.353, 2.16.2: the danda at the end of the verse's first line sits at the column's right edge, and the text layer filed it in the next column, so 2.16.2 lacked it and 2.16.6 opened with a stray danda. A search of every verse for the same pattern found two more (p.695, 2.114.2 and 2.114.6; p.715, 3.1.7 and 3.1.9); all three are corrected (SA_TEXT_FIX). The search also found 6.28.40 on p.1560 without that danda; the print has none there, so it is left as printed.
+- Left as printed (pp. 283-354): कथयन्नास्त p284, ह्यस्त p287, क्षिप्रममर्षितः p310, कैकयी p317, कुब्जाः वक्राः p320, सत्यवाक्शुचिः without a space p327.

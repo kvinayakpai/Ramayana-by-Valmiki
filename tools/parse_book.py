@@ -80,6 +80,12 @@ SA_TEXT_FIX = {
     '1.28.6': ('महानाभौदुन्दुनाभ', 'महानाभौ दुन्दुनाभ'),               # p.149: the print sets a word space the text layer lacks
     '2.2.27': ('तान्शृणु', 'तान् शृणु'),                               # p.291: the print sets a word space the text layer lacks
     '2.4.44': ('राज्यफलानिच', 'राज्यफलानि च'),                       # p.303: the print sets a word space the text layer lacks
+    '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
+    '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
+    '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column
+    '2.114.6': ('।\nविध्वस्त', 'विध्वस्त'),                          # p.695: (the danda belongs to 2.114.2)
+    '3.1.7': ('जिनाम्बरैः\n', 'जिनाम्बरैः।\n'),                       # p.715: the text layer files the line's danda in the next column
+    '3.1.9': ('।\nब्रह्मविद्भि', 'ब्रह्मविद्भि'),                         # p.715: (the danda belongs to 3.1.7)
     '6.68.19': ('भ्रातॄ न्', 'भ्रातॄन्'),                                # p.1742: a stray space in the text layer
 }
 
