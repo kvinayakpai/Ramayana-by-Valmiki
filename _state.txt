@@ -1,0 +1,15 @@
+State (2026-12-12)
+
+Done
+- Tools: page dump, Sanskrit decoder, English cleaner, canto parser, structural checks, exporter.
+- Pilot: Bālakāṇḍa cantos 1–4 (218 verses, PDF pages 59–80) exported to data/. Structural checks pass. Pages 60, 61 and 70 compared by eye with the printed page: no differences found.
+
+Next
+- Bālakāṇḍa cantos 5–77.
+- First version of the reading site.
+- Then Ayodhyā, Araṇya, Kiṣkindhā, Sundara, Yuddha, Uttara.
+
+Known open points
+- Footnotes are stored per canto and page; the link from each footnote mark to its verse is not made yet.
+- Some footnotes on pages with Sanskrit quotations (for example pp. 86, 89) need their line order checked against the page.
+- Line-end hyphens in the English are kept as printed.

@@ -1,0 +1,154 @@
+"""Turn the per-page line dump into cantos: Sanskrit verses, the book's English, headings, colophons, footnotes.
+
+Usage: python3 parse_book.py DUMP_DIR FIRST_PAGE LAST_PAGE KANDA_NO OUT.json
+The dump comes from tools/dump_pages.py (one JSON per PDF page).
+"""
+import json, os, re, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from decode_sanskrit import decode
+from clean_english import clean
+
+DEV = str.maketrans('०१२३४५६७८९', '0123456789')
+SA_NUM = re.compile(r'॥\s*([०-९]+)\s*॥\s*$')
+EN_NUM = re.compile(r'\((\d+)\s*(?:[-–—ñó]\s*(\d+))?\)\s*[”’]*\s*$')
+
+def reading_order(page):
+    lines = [l for l in page['lines'] if not (l['y'] > 650)]   # running header and page number
+    full = sorted([l for l in lines if l['col'] == 2], key=lambda l: -l['y'])
+    cols = [l for l in lines if l['col'] in (0, 1)]
+    out = []; top = 10_000
+    cuts = [l['y'] for l in full] + [-10_000]
+    fi = 0
+    for cut in cuts:
+        band = [l for l in cols if cut < l['y'] <= top]
+        out += sorted([l for l in band if l['col'] == 0], key=lambda l: -l['y'])
+        out += sorted([l for l in band if l['col'] == 1], key=lambda l: -l['y'])
+        if fi < len(full):
+            out.append(full[fi]); fi += 1
+        top = cut
+    return out
+
+def kind(l):
+    f, s, t = l['font'], l['size'], l['text']
+    if l['fam'] == 'sa':
+        if f.startswith('ChanakyaItalic'): return 'sa_colophon'
+        if 12.5 <= s <= 14.5: return 'sa_verse'
+        if 19 <= s <= 21: return 'sa_heading'
+        if s > 14.5: return 'sa_title'
+        if s < 12.5: return 'sa_note' if t.strip(' .') else 'skip'
+    if l['fam'] == 'en':
+        if f == 'NalandatimBold' and 12.5 <= s <= 13.5: return 'en_canto'
+        if 11.5 <= s <= 12.5 and l['col'] == 2: return 'en_title'
+        if 12.5 < s <= 13.5 and unbold(t).startswith('Canto'): return 'en_canto'
+        if s > 13.5: return 'en_bigtitle'
+        if 10.5 <= s <= 11.5:
+            return 'en_colophon' if clean(t).startswith('Thus ends') else 'en_text'
+        if 9.5 <= s < 10.5: return 'en_note'
+        if s < 7: return 'mark'
+    if l['fam'].startswith('other') and l['size'] < 7: return 'mark'
+    if l['fam'].startswith('other') and l['size'] < 11.5 and l['text'].strip(' .').isdigit(): return 'en_note'
+    return 'skip'
+
+def unbold(s):
+    """Headings are printed with five overlapping copies of each letter; keep one."""
+    return re.sub(r'(.)\1{4}', r'\1', s)
+
+def join_en(parts):
+    out = ''
+    for p in parts:
+        para = p.startswith('\n')
+        p = p.strip()
+        if not p: continue
+        if para and out:
+            out += '\n' + p
+        elif out.endswith('-') and p[:1].islower():
+            out += p                      # line-end hyphen kept as printed
+        elif out:
+            out += ' ' + p
+        else:
+            out = p
+    return out
+
+def parse(dump, first, last, kanda):
+    cantos = []; cur = None
+    sa_buf = []; en_buf = []; pending_sa = []
+    notes = []; issues = []
+    state = {'after_colophon': False}
+    def new_canto(n, page):
+        nonlocal cur
+        cur = dict(kanda=kanda, canto=n, page_start=page, heading_sa='', heading_en='', title_en=[],
+                   verses_sa={}, verses_en={}, verse_pages={}, colophon_sa='', colophon_en=[], notes=[], page_end=page)
+        cantos.append(cur)
+    for p in range(first, last + 1):
+        page = json.load(open(os.path.join(dump, 'p%04d.json' % p), encoding='utf-8'))
+        base = {}
+        for l in page['lines']:
+            if l['fam'] == 'en' and 10.5 <= l['size'] <= 11.5 and l['col'] in (0, 1):
+                base[l['col']] = min(base.get(l['col'], 1e9), l['x0'])
+        for l in reading_order(page):
+            k = kind(l)
+            if k == 'en_bigtitle' and cur is not None and not cur['heading_en'] and unbold(l['text']).startswith('Canto'):
+                cur['heading_en'] = clean(unbold(l['text'])); continue
+            if k in ('skip', 'mark', 'sa_title', 'en_bigtitle'):
+                continue
+            if k == 'sa_heading':
+                n = len(cantos) + 1
+                new_canto(n, p)
+                cur['heading_sa'] = decode(l['text']).strip()
+                state['after_colophon'] = False
+                continue
+            if cur is None:
+                continue
+            cur['page_end'] = p
+            if k == 'en_canto' or (k == 'en_bigtitle' and False):
+                cur['heading_en'] = clean(unbold(l['text'])); continue
+            if k == 'en_title':
+                cur['title_en'].append(clean(l['text'])); continue
+            if k == 'sa_colophon':
+                cur['colophon_sa'] = (cur['colophon_sa'] + ' ' + decode(l['text'])).strip(); continue
+            if k == 'en_colophon' or (cur['colophon_en'] and k == 'en_text' and l['col'] == 2):
+                cur['colophon_en'].append(clean(l['text'])); continue
+            if k in ('sa_note', 'en_note'):
+                txt = decode(l['text']) if k == 'sa_note' else clean(l['text'])
+                cur['notes'].append(dict(page=p, lang=k[:2], text=txt.strip())); continue
+            if k == 'sa_verse':
+                t = re.sub(r'\s+', ' ', decode(l['text'])).strip()
+                if not t: continue
+                sa_buf.append(t)
+                m = SA_NUM.search(t)
+                if m:
+                    num = int(m.group(1).translate(DEV))
+                    lines = sa_buf[:-1] + [SA_NUM.sub('॥', t).rstrip()]
+                    key = '%d.%d.%d' % (kanda, cur['canto'], num)
+                    if key in cur['verses_sa']:
+                        issues.append('duplicate Sanskrit verse %s on p.%d' % (key, p))
+                    cur['verses_sa'][key] = '\n'.join(lines)
+                    cur['verse_pages'][key] = p
+                    sa_buf = []
+                continue
+            if k == 'en_text':
+                t = clean(l['text'])
+                if not t: continue
+                indented = l['col'] in base and l['x0'] - base[l['col']] > 12
+                en_buf.append(('\n' if indented else '') + t)
+                m = EN_NUM.search(t)
+                if m:
+                    a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else None
+                    body = join_en(en_buf)
+                    body = EN_NUM.sub('', body).rstrip()
+                    key = '%d.%d.%d' % (kanda, cur['canto'], a) + ('-%d' % b if b else '')
+                    if key in cur['verses_en']:
+                        issues.append('duplicate English %s on p.%d' % (key, p))
+                    cur['verses_en'][key] = body
+                    en_buf = []
+                continue
+    if sa_buf: issues.append('Sanskrit lines left without a verse number at the end: %r' % sa_buf)
+    if en_buf: issues.append('English lines left without a verse number at the end: %r' % en_buf[:3])
+    return cantos, issues
+
+if __name__ == '__main__':
+    dump, a, b, kanda, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+    cantos, issues = parse(dump, a, b, kanda)
+    json.dump(dict(cantos=cantos, issues=issues), open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for i in issues: print('ISSUE', i)
+    print(len(cantos), 'cantos')

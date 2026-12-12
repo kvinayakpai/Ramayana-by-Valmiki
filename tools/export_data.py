@@ -1,0 +1,50 @@
+"""Write the parsed cantos of one kanda into the repo's data files.
+
+Usage: python3 export_data.py PARSED.json KANDA_NO KANDA_SLUG [FIRST_CANTO LAST_CANTO]
+Writes data/sa/, data/en/, data/notes/ and data/cantos/ files named N-slug.json,
+one verse per line so that changes read well in git.
+"""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def keyorder(k):
+    parts = k.split('.')
+    last = parts[-1].split('-')[0]
+    return tuple(int(x) for x in parts[:-1]) + (int(last),)
+
+def write_map(path, d):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    keys = sorted(d, key=keyorder)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('{\n')
+        for i, k in enumerate(keys):
+            f.write(json.dumps(k, ensure_ascii=False) + ': ' + json.dumps(d[k], ensure_ascii=False))
+            f.write(',\n' if i < len(keys) - 1 else '\n')
+        f.write('}\n')
+
+def main():
+    src, kanda, slug = sys.argv[1], int(sys.argv[2]), sys.argv[3]
+    lo = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+    hi = int(sys.argv[5]) if len(sys.argv) > 5 else 10_000
+    data = json.load(open(src, encoding='utf-8'))
+    sa, en, notes, cantos = {}, {}, {}, []
+    for c in data['cantos']:
+        if not (lo <= c['canto'] <= hi): continue
+        sa.update(c['verses_sa']); en.update(c['verses_en'])
+        tag = '%d.%d' % (kanda, c['canto'])
+        if c['notes']:
+            notes[tag] = c['notes']
+        cantos.append({k: c[k] for k in ('kanda', 'canto', 'heading_sa', 'heading_en', 'title_en',
+                                          'colophon_sa', 'colophon_en', 'page_start', 'page_end')}
+                      | {'verses': len(c['verses_sa']), 'verse_pages': c['verse_pages']})
+    name = '%d-%s.json' % (kanda, slug)
+    write_map(os.path.join(ROOT, 'data', 'sa', name), sa)
+    write_map(os.path.join(ROOT, 'data', 'en', name), en)
+    write_map(os.path.join(ROOT, 'data', 'notes', name), notes)
+    os.makedirs(os.path.join(ROOT, 'data', 'cantos'), exist_ok=True)
+    with open(os.path.join(ROOT, 'data', 'cantos', name), 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(c, ensure_ascii=False) for c in cantos) + '\n]\n')
+    print(name, len(cantos), 'cantos', len(sa), 'Sanskrit verses', len(en), 'English blocks')
+
+if __name__ == '__main__':
+    main()

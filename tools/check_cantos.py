@@ -1,0 +1,40 @@
+"""Structural checks on parsed cantos: verse numbers run 1..N with no gaps,
+every Sanskrit verse is covered by exactly one English block, the colophon names this canto."""
+import json, re, sys
+DEV = str.maketrans('०१२३४५६७८९', '0123456789')
+def expand(k):
+    last = k.split('.')[-1]
+    if '-' in last:
+        a, b = map(int, last.split('-')); return list(range(a, b + 1))
+    return [int(last)]
+def check(data):
+    probs = []; total = 0
+    for c in data['cantos']:
+        tag = '%d.%d' % (c['kanda'], c['canto'])
+        sa = sorted(int(k.split('.')[-1]) for k in c['verses_sa'])
+        total += len(sa)
+        if not sa:
+            probs.append(tag + ': no Sanskrit verses'); continue
+        if sa != list(range(1, len(sa) + 1)):
+            missing = sorted(set(range(1, max(sa) + 1)) - set(sa))
+            probs.append('%s: Sanskrit numbers not 1..%d, missing %s' % (tag, max(sa), missing[:10]))
+        cov = {}
+        for k in c['verses_en']:
+            for n in expand(k): cov[n] = cov.get(n, 0) + 1
+        miss = [n for n in sa if n not in cov]
+        dup = [n for n, v in cov.items() if v > 1]
+        extra = [n for n in cov if n not in sa]
+        if miss: probs.append('%s: no English for %s' % (tag, miss[:10]))
+        if dup: probs.append('%s: English twice for %s' % (tag, dup[:10]))
+        if extra: probs.append('%s: English for verses not in Sanskrit %s' % (tag, extra[:10]))
+        m = re.search(r'॥\s*([०-९]+)\s*॥', c['colophon_sa'])
+        if not m or int(m.group(1).translate(DEV)) != c['canto']:
+            probs.append('%s: Sanskrit colophon number %s' % (tag, m.group(1) if m else 'missing'))
+        if not c['colophon_en']: probs.append(tag + ': English colophon missing')
+        if not c['title_en']: probs.append(tag + ': English title missing')
+    return probs, total
+if __name__ == '__main__':
+    data = json.load(open(sys.argv[1], encoding='utf-8'))
+    probs, total = check(data)
+    print('%d cantos, %d Sanskrit verses, %d problems' % (len(data['cantos']), total, len(probs)))
+    for p in probs: print(' ', p)

@@ -1,0 +1,41 @@
+# Vālmīki Rāmāyaṇa
+
+A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from the Gita Press edition (Sanskrit text with English translation). See `SOURCE_RULE.md`.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `Valmiki Ramayana.pdf` | The source book |
+| `data/sa/N-kanda.json` | Sanskrit verses, keyed `kanda.canto.verse` (for example `1.1.1`); the two half-lines are separated by a line break |
+| `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
+| `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
+| `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
+| `tools/` | The scripts that read the book (see below) |
+| `_state.txt` | Where the work stands |
+| `OVERRIDES.md` | Every hand correction, with date and exact words |
+
+## How the text is read
+
+The book's PDF has a text layer in old non-Unicode fonts: Chanakya for Sanskrit and Nalanda for English.
+
+1. `tools/dump_pages.py` reads every character with its font, size and position, and writes one line list per page (two columns, headings and closing lines across the page).
+2. `tools/decode_sanskrit.py` maps each Chanakya glyph to Unicode Devanagari and puts the i-sign and the r-hook (reph) in Unicode order. The glyph table was read from the font's own outlines and checked against words in the book.
+3. `tools/clean_english.py` maps the Nalanda diacritics to Unicode (Vålm∂ki → Vālmīki, DaƒŒaka → Daṇḍaka, §R¶i → Ṛṣi).
+4. `tools/parse_book.py` splits each kanda into cantos, verses, English blocks, headings, closing lines and footnotes.
+5. `tools/check_cantos.py` checks that verse numbers run 1..N, that every Sanskrit verse has exactly one English block and that each closing line names its own canto.
+6. `tools/export_data.py` writes the `data/` files.
+
+## Kandas
+
+| No. | Kanda | Cantos | PDF pages |
+|---|---|---|---|
+| 1 | Bālakāṇḍa | 77 | 59–282 |
+| 2 | Ayodhyākāṇḍa | 119 | 283–714 |
+| 3 | Araṇyakāṇḍa | 75 | 715–928 |
+| 4 | Kiṣkindhākāṇḍa | 67 | 929–1168 |
+| 5 | Sundarakāṇḍa | 68 | 1169–1459 |
+| 6 | Yuddhakāṇḍa | 128 | 1460–2011 |
+| 7 | Uttarakāṇḍa | 111 | 2012–2303 |
+
+The canto counts are the book's own closing lines; the data files say which kandas are done so far (`_state.txt`).
