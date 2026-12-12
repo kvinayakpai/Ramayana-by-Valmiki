@@ -107,11 +107,12 @@ One fix from the proofread so far: the physiognomy footnote under 5.35 (pp.1326�
 
 ## Page-by-page proofread, Yuddhakāṇḍa (in progress)
 
-Checked so far: pp. 1460–1754. Starred footnotes now sit under the canto whose line carries the star, where a page holds the end of one canto and the start of the next (nine notes moved, each checked against its page). Fixes from the proofread so far:
+Checked so far: pp. 1460–1942. Starred footnotes now sit under the canto whose line carries the star, where a page holds the end of one canto and the start of the next (nine notes moved, each checked against its page). Fixes from the proofread so far:
 
 - 6.49.9 (p.1636): the print reads विना ९॥, without the first double danda; the verse now ends विना॥ like every other verse.
 - p.1705 (canto 63): the book sets the dagger and double dagger in Helvetica, outside the text font, so the site had run the three footnotes (*, †, ‡) together as one and dropped the two marks from the English of 6.63.7 and 6.63.9. The marks are back in both places and the footnotes are three, as printed (tools/parse_book.py kind and EN_TEXT_FIX; tools/export_data.py MARK).
 - p.1735 (footnote under 6.67): the text layer drops the ā sign of निशाचर, which the page prints; restored (NOTE_TEXT_FIX).
 - 6.70.17 (p.1753): the page prints a word space in देवान्तको बली that the text layer lacks; restored (SA_TEXT_FIX).
+- 6.101.36 (p.1899): the page prints a word space in महद् भवेत् that the text layer lacks; restored (SA_TEXT_FIX).
 
 Left as printed, open: 6.36.20 (p.1587) is the last line on its page and lacks the virama of यद् and the u-signs of गुल्मे and बहुभिः in both the text layer and the page image.

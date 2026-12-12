@@ -118,6 +118,7 @@ SA_TEXT_FIX = {
     '3.73.40': ('ह्रदः॥॥', 'ह्रदः॥'),  # p.922: the text layer sets the verse number inside the double danda (॥॥४०)
     '6.49.9': ('तं विना ॥', 'तं विना॥'),                              # p.1636: the print drops the first double danda ('विना ९॥'); verse end made standard
     '6.70.17': ('देवान्तकोबली', 'देवान्तको बली'),                        # p.1753: the page prints a word space the text layer lacks
+    '6.101.36': ('महद्भवेत्', 'महद् भवेत्'),                           # p.1899: the page prints a word space the text layer lacks
     '2.16.2': ('कुण्डलैः\n', 'कुण्डलैः।\n'),                           # p.353: the text layer files the line's danda in the next column
     '2.16.6': ('।\nते ', 'ते '),                                     # p.353: (the danda belongs to 2.16.2)
     '2.114.2': ('नरवारणाम्\n', 'नरवारणाम्।\n'),                     # p.695: the text layer files the line's danda in the next column
