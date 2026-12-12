@@ -91,6 +91,10 @@ All pages checked, pp. 283–714 (14 fixes). Findings:
 
 All pages checked, pp. 715–928 (3 fixes: p.726 3.5.33, listed under Ayodhyākāṇḍa above, and the two below).
 
-- p.866, 3.55.23: the text layer has the i-sign glyph directly followed by the anusvara glyph, and the decoder placed the anusvara before the consonant (बुंद्धि for बुद्धिं, accusative after कृथा). A search of every page's text layer for the same glyph pair found six more (p.941, 4.2.18; p.942, 4.2.28; p.1019, 4.24.27 शरचापपाणिं; p.2060, 7.15.26 ऋद्धिं; p.2071, 7.18.26 पक्षिंस्तवास्मि; p.2099, 7.26.21 सिद्धिं). Each line was checked against its page image and the anusvara restored after the i-sign (SA_TEXT_FIX).
+- p.866, 3.55.23: the text layer has the i-sign glyph directly followed by the anusvara glyph, and the decoder placed the anusvara before the consonant (बुंद्धि for बुद्धिं, accusative after कृथा). A search of every page's text layer for the same glyph pair found six more (p.941, 4.2.18; p.942, 4.2.28; p.1019, 4.24.27 शरचापपाणिं; p.2060, 7.15.26 ऋद्धिं; p.2071, 7.18.26 पक्षिंस्तवास्मि; p.2099, 7.26.21 सिद्धिं). The anusvara is restored after the i-sign, as the publisher's text layer has it and as the accusative (or, at 7.18.26, the sandhi of पक्षिन् + तव) requires (SA_TEXT_FIX). On the page images, viewed at 800 dpi, no separate dot can be seen in any of the seven: the anusvara glyph falls on the arc of the i-sign and merges with it. So the visible print reads बुद्धि and the text layer reads बुद्धिं; the site follows the text layer. The first version of this note said the dot was visible on p.866; that was wrong.
 - p.922, 3.73.40: the text layer sets the verse number inside the closing double danda (॥॥४० for ॥४०॥), which left a doubled ॥॥ at the end of the verse. The only case in the book (SA_TEXT_FIX).
 - p.928: the canto 75 colophon prints श्रीमद्रामायाणे; kept as printed (Read as printed).
+
+## Page-by-page proofread, Kiṣkindhākāṇḍa
+
+Checked so far: pp. 929–930 (no differences; the fixes at p.941, p.942 and p.1019 are listed under Araṇyakāṇḍa above).
