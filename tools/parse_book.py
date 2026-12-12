@@ -157,7 +157,8 @@ def page_notes(page):
         k = kind(l)
         if k in ('sa_note', 'en_note') and not re.search(r'([^\s.])\1{4}', l['text']):   # fake-bold lines are headings, not notes
             t = decode(l['text']).strip() if k == 'sa_note' else clean(l['text'])
-            if k == 'sa_note': t = re.sub(r'।\.$', '।', t)   # p.184: the text layer adds a full stop after the danda that the page does not print
+            if k == 'sa_note': t = re.sub(r'।\.$', '।', t)
+            if k == 'sa_note': t = re.sub(r'^ः(?=\s)', ':', t)   # pp.371, 460: the English colon before a quotation is set in the Sanskrit font and decodes as a visarga   # p.184: the text layer adds a full stop after the danda that the page does not print
             items.append((l['y'], l['x0'], t))
     items.sort(key=lambda t: (-t[0], t[1]))
     rows = []
