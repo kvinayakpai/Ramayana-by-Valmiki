@@ -12,7 +12,7 @@ A verse-by-verse reading site for the Vālmīki Rāmāyaṇa, built only from th
 | `data/en/N-kanda.json` | The book's English, keyed the same way; where the book translates several verses together the key is a range (`1.1.19-22`); paragraph breaks are kept |
 | `data/cantos/N-kanda.json` | Each canto's headings, title, closing lines (colophon), page range and the page of each verse |
 | `data/notes/N-kanda.json` | The book's footnotes, by canto and page |
-| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), search, and Chat. EN shows the Sanskrit in IAST, देव and हिंदी in Devanāgarī, ಕನ್ನಡ in Kannada letters. The translation is the book's English under EN; under देव, हिंदी and ಕನ್ನಡ it is a draft Sanskrit, Hindi or Kannada translation of that English, awaiting native review (see `TRANSLATIONS.md`), or the English where a canto is not done yet. `index.html` opens it. |
+| `viewer.html`, `site/viewer.js`, `site/viewer.css`, `site/viewer-ramayana.css` | The viewer, laid out like the Bhagavadgita viewer: Kāṇḍas (verse cards with the book's translation), Names, Focus (every verse for one name), Map, search, and Chat. EN shows the Sanskrit in IAST, देव and हिंदी in Devanāgarī, ಕನ್ನಡ in Kannada letters. The translation is the book's English under EN; under देव, हिंदी and ಕನ್ನಡ it is a draft Sanskrit, Hindi or Kannada translation of that English, awaiting native review. Each language page shows only its own language (see `TRANSLATIONS.md`). `index.html` opens it. |
 | `data/index.json` | The kandas that are ready, made by `tools/build_index.py` |
 | `data/names.json` | Index of names: each name as the book's English prints it, with the English blocks where it appears, made by `tools/build_names.py` |
 | `tools/` | The scripts that read the book (see below) |
@@ -51,7 +51,8 @@ The canto counts are the book's own closing lines. The book also prints a few in
 
 The viewer follows the layout of the Bhagavadgita viewer (`viewer.html` in the Bhagavadgita repo) and uses its stylesheet (`site/viewer.css`). What differs:
 
-- No Map, Bridge or concept tiers: those come from the Gītā's concept graph and commentary, and this book has neither. Browse lists the names the book prints instead, and Focus shows every verse where a name appears.
-- No हिंदी tab: the book has no Hindi translation.
+- No Bridge or concept tiers: those come from the Gītā's concept graph and commentary, and this book has neither. Browse lists the names the book prints instead, and Focus shows every verse where a name appears.
+- The Map is drawn only from the book: the seven kāṇḍas, their cantos in order, and the names index (`data/names.json`), with each name joined to the kāṇḍas or cantos where the book's English prints it and the line's thickness giving the number of verse blocks. Choose a kāṇḍa to see its cantos and its most frequent names, and a canto to see every name in it with the cantos before and after. Tapping a kāṇḍa or canto opens it; tapping a name opens its Focus page.
+- The हिंदी tab, like देव and ಕನ್ನಡ, shows a draft translation of the book's English (`TRANSLATIONS.md`).
 - No commentary toggle: the book has a translation only, so the toggle shows or hides the book's English translation.
 - Chat uses the reader's own Anthropic API key, stored in the browser under the same name as the Gītā viewer's, so a key entered there works here. For each question it finds the verses of the book's English translation that match it and asks the model to answer only from those verses, with references. The verses it searched are listed under each answer.

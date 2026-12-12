@@ -7,11 +7,29 @@ in brackets are kept. Units are kept as the book gives them (miles stay miles). 
 native reader yet, and the site says so above every translated canto.
 
 - Files: `data/tr/sa/`, `data/tr/hi/`, `data/tr/kn/`, one per kāṇḍa, keyed exactly like `data/en/`
-  (verse or verse range), plus `k.c.title` (the canto's title) and `k.c.colophon` (its closing line).
+  (verse or verse range), plus `k.c.title` (the canto's title), `k.c.colophon` (its closing line) and
+  `k.c.note1`, `k.c.note2` … (the book's footnotes for that canto, `data/notes/`).
 - Each canto is merged with `tools/merge_translation.py LANG KANDA CANTO FILE.json`, which refuses a canto that
-  misses any English block, adds a key the book does not have, or leaves Latin letters in the text.
+  misses any English block or footnote, adds a key the book does not have, or holds text in another script.
 - Work goes one canto at a time, all three languages, with a commit after each batch.
-- Where a canto is not done yet, the tab shows the book's English with a line saying the translation is pending.
+
+## One language per page
+
+Any text in another language on a language page is contamination (for example English words on the Kannada page).
+So under देव, हिंदी and ಕನ್ನಡ:
+- Menus, labels, notices, numbers and references are in that language and its own digits (वा.रा. १.२.११, ವಾ.ರಾ. ೧.೨.೧೧).
+- Where a canto, title, closing line or footnote is not translated yet, the page says so in its own language. It never
+  shows the book's English instead. Names, focus and search show the translation, or the Sanskrit verse itself in the
+  page's script until the canto is translated.
+- Names are written letter for letter in the page's script from the book's spelling (Jaṭāyu → जटायु, ಜಟಾಯು).
+- Sanskrit quoted in a footnote is written in Kannada letters on the Kannada page.
+- The only exception is the language switcher at the top (EN देव हिंदी ಕನ್ನಡ).
+
+Two checks run on every batch and must report nothing:
+- `python3 tools/check_language.py`: every translation file holds only its own script and digits.
+- `node tools/check_site.js`: renders every view of the site in each language (every canto, names, focus, search,
+  map, chat) and every label, and reports any letter or digit of another script. It also checks that every canto
+  shows all of the book's verses and English blocks.
 
 ## Progress
 
