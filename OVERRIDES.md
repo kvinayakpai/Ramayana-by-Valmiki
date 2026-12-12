@@ -121,4 +121,4 @@ Left as printed, open: 6.36.20 (p.1587) is the last line on its page and lacks t
 
 ## Page-by-page proofread, Uttarakāṇḍa
 
-Checked so far: pp. 2012–2070 (cantos 1–18 to verse 17). No differences in the verses so far. Printed forms kept as they stand, each checked on a close crop: रथोष्ट्रश्च (7.6.48, p.2030), प्रीतिधर्मश्चैवानुपालितः (7.11.25, p.2048), अन्वेष्वपि (7.18.6, p.2070).
+Checked so far: pp. 2012–2158 (cantos 1–41 to verse 18). No differences in the verses so far. Printed forms kept as they stand, each checked on a close crop: रथोष्ट्रश्च (7.6.48, p.2030), प्रीतिधर्मश्चैवानुपालितः (7.11.25, p.2048), अन्वेष्वपि (7.18.6, p.2070), प्रव्यथिताः लोकाः (7.28.15, p.2108), हितवत्संनिभं (7.31.18, p.2120). The English of 7.38.17 (p.2151) prints an asterisk after "coronation" with no footnote on the page; it is kept as printed.
