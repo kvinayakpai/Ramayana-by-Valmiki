@@ -121,4 +121,4 @@ Left as printed, open: 6.36.20 (p.1587) is the last line on its page and lacks t
 
 ## Page-by-page proofread, Uttarakāṇḍa
 
-Checked so far: pp. 2012–2030. No differences in the verses so far. Printed forms kept as they stand: रथोष्ट्रश्च (7.6.48, checked on a close crop of p.2030).
+Checked so far: pp. 2012–2070 (cantos 1–18 to verse 17). No differences in the verses so far. Printed forms kept as they stand, each checked on a close crop: रथोष्ट्रश्च (7.6.48, p.2030), प्रीतिधर्मश्चैवानुपालितः (7.11.25, p.2048), अन्वेष्वपि (7.18.6, p.2070).
