@@ -97,4 +97,4 @@ All pages checked, pp. 715–928 (3 fixes: p.726 3.5.33, listed under Ayodhyāk�
 
 ## Page-by-page proofread, Kiṣkindhākāṇḍa
 
-Checked so far: pp. 929–930 (no differences; the fixes at p.941, p.942 and p.1019 are listed under Araṇyakāṇḍa above).
+Checked so far: pp. 929–990 (no new differences; the fixes at p.941, p.942 and p.1019 are listed under Araṇyakāṇḍa above, and p.979 4.12.41 under Ayodhyākāṇḍa). Printed forms kept as they stand: सुग्रीवचनात् (4.7.16), र्भातरं (4.9.19), विकान्तं (4.10.22), जम्मुः (4.13.28).
