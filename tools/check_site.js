@@ -97,9 +97,11 @@ const html = (id) => els[id].innerHTML;
     t.S.lang = lang; await show('#/1/1'); const h = html('view-kandas');
     const texts = (h.match(/class="tr-text"/g) || []).length;
     if (!texts) problems.push(`${lang}: canto 1.1 shows no translation`);
-    await show('#/2/1'); const h2 = html('view-kandas');
-    if (!(h2.match(/class="tr-pending"/g) || []).length) problems.push(`${lang}: untranslated canto 2.1 has no pending line`);
-    if (h2.includes('class="tr-en"')) problems.push(`${lang}: canto 2.1 shows the English`);
+    await show('#/2/1'); const h1 = html('view-kandas');
+    if (!(h1.match(/class="tr-text"/g) || []).length) problems.push(`${lang}: canto 2.1 shows no translation`);
+    await show('#/7/1'); const h2 = html('view-kandas');
+    if (!(h2.match(/class="tr-pending"/g) || []).length) problems.push(`${lang}: untranslated canto 7.1 has no pending line`);
+    if (h2.includes('class="tr-en"')) problems.push(`${lang}: canto 7.1 shows the English`);
   }
   console.log(`check_site: ${cantos} canto pages, ${mismatches} verse mismatches, ${problems.length} problem(s)`);
   for (const p of problems.slice(0, 80)) console.log('  ' + p);
