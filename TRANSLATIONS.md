@@ -36,4 +36,4 @@ Two checks run on every batch and must report nothing:
 | Kāṇḍa | Cantos done |
 |---|---|
 | Bālakāṇḍa | 77 of 77 |
-| Ayodhyākāṇḍa | 108 of 119 |
+| Ayodhyākāṇḍa | 109 of 119 |
