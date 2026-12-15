@@ -37,4 +37,4 @@ Two checks run on every batch and must report nothing:
 |---|---|
 | Bālakāṇḍa | 77 of 77 |
 | Ayodhyākāṇḍa | 119 of 119 |
-| Araṇyakāṇḍa | 40 of 75 |
+| Araṇyakāṇḍa | 41 of 75 |
