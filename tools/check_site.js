@@ -92,7 +92,7 @@ const html = (id) => els[id].innerHTML;
     scan(lang, 'chat with key', html('view-chat'));
     t.chatState.msgs = []; delete store.gita_api_key;
   }
-  // translated cantos show their translation; untranslated ones say so, in the tab's language
+  // every canto, first to last, shows its translation in the tab's language, never the English
   for (const lang of ['dev', 'hi', 'kn']) {
     t.S.lang = lang; await show('#/1/1'); const h = html('view-kandas');
     const texts = (h.match(/class="tr-text"/g) || []).length;
@@ -100,7 +100,8 @@ const html = (id) => els[id].innerHTML;
     await show('#/2/1'); const h1 = html('view-kandas');
     if (!(h1.match(/class="tr-text"/g) || []).length) problems.push(`${lang}: canto 2.1 shows no translation`);
     await show('#/7/111'); const h2 = html('view-kandas');
-    if (!(h2.match(/class="tr-pending"/g) || []).length) problems.push(`${lang}: untranslated canto 7.111 has no pending line`);
+    if (!(h2.match(/class="tr-text"/g) || []).length) problems.push(`${lang}: canto 7.111 shows no translation`);
+    if (h2.includes('class="tr-pending"')) problems.push(`${lang}: canto 7.111 still shows a pending line`);
     if (h2.includes('class="tr-en"')) problems.push(`${lang}: canto 7.111 shows the English`);
   }
   console.log(`check_site: ${cantos} canto pages, ${mismatches} verse mismatches, ${problems.length} problem(s)`);
