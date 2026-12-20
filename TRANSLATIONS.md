@@ -40,4 +40,4 @@ Two checks run on every batch and must report nothing:
 | Araṇyakāṇḍa | 76 of 76 (cantos 1 to 75 and 56a) |
 | Kiṣkindhākāṇḍa | 67 of 67 |
 | Sundarakāṇḍa | 68 of 68 |
-| Yuddhakāṇḍa | 75 of 128 |
+| Yuddhakāṇḍa | 76 of 128 |
