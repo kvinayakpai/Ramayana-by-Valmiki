@@ -41,4 +41,4 @@ Two checks run on every batch and must report nothing:
 | Kiṣkindhākāṇḍa | 67 of 67 |
 | Sundarakāṇḍa | 68 of 68 |
 | Yuddhakāṇḍa | 128 of 128 |
-| Uttarakāṇḍa | 99 of 113 |
+| Uttarakāṇḍa | 100 of 113 |
