@@ -13,6 +13,12 @@ native reader yet, and the site says so above every translated canto.
   misses any English block or footnote, adds a key the book does not have, or holds text in another script.
 - Work goes one canto at a time, all three languages, with a commit after each batch.
 
+## The English text
+
+The book's English has been corrected only for printing errors: misspelt words, stray spaces and misplaced
+quotation marks (`tools/fix_english_typos.py`, and by hand in Yuddhakāṇḍa and Uttarakāṇḍa). Its meaning is
+unchanged, and the site's home page carries this note in every language.
+
 ## One language per page
 
 Any text in another language on a language page is contamination (for example English words on the Kannada page).
